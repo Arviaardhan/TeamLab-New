@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talent Profile - TeamLab</title>
+    <link rel="stylesheet" href="Talent Style/TalentProfile.css">
+</head>
+<body>
+    <!-- Halaman Profil Lengkap Mahasiswa (Talent Profile) TeamLab -->
+    <header>
+        <h1>Profil Talent Mahasiswa</h1>
+    </header>
+
+    <main>
+        <!-- Informasi Utama & Tombol Aksi -->
+        <section id="talent-profile-header">
+            <div class="profile-identity">
+                <h2 class="talent-name">Nama Mahasiswa</h2>
+                <p class="talent-university">Universitas / Institusi</p>
+                <p class="talent-major">Jurusan</p>
+            </div>
+
+            <!-- Tombol Aksi: Edit Profile (untuk pemilik profil) & Invite to Team (untuk pengguna lain) -->
+            <div class="profile-actions">
+                <a href="../Auth/Profile.html" id="btn-edit-profile" class="btn-edit-profile">Edit Profile</a>
+                <button type="button" id="btn-invite-to-team" class="btn-invite-team">Invite to Team</button>
+            </div>
+        </section>
+
+        <!-- Daftar Skill Mahasiswa -->
+        <section id="talent-profile-skills">
+            <h3>Skill</h3>
+            <div class="skills-list">
+                <span class="skill-tag">HTML5</span>
+                <span class="skill-tag">CSS3</span>
+                <span class="skill-tag">JavaScript</span>
+            </div>
+        </section>
+
+        <!-- Deskripsi / About -->
+        <section id="talent-profile-about">
+            <h3>About</h3>
+            <p class="about-description">
+                Deskripsi singkat mengenai mahasiswa, minat lomba, dan fokus keahlian.
+            </p>
+        </section>
+
+        <!-- Statistik Tim dan Proyek -->
+        <section id="talent-profile-stats">
+            <h3>Statistik Tim & Proyek</h3>
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-label">Tim Diikuti:</span>
+                    <span class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Proyek / Lomba Selesai:</span>
+                    <span class="stat-value">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daftar Proyek atau Pengalaman -->
+        <section id="talent-profile-projects">
+            <h3>Proyek & Pengalaman</h3>
+            <div class="projects-list">
+                <article class="project-item">
+                    <h4 class="project-title">Judul Proyek / Pengalaman Lomba</h4>
+                    <p class="project-role">Peran / Role dalam Proyek</p>
+                    <p class="project-description">Deskripsi singkat proyek atau pengalaman lomba yang pernah diikuti.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/supabase.js"></script>
+    <script src="../js/talentProfile.js"></script>
+</body>
+</html>

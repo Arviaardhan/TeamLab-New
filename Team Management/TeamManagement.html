@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Management - TeamLab</title>
+    <link rel="stylesheet" href="Team Management Style/TeamManagement.css">
+</head>
+<body>
+    <!-- Halaman Pengelolaan Tim (Team Management) TeamLab -->
+    <header>
+        <h1>Team Management</h1>
+    </header>
+
+    <main>
+        <!-- 1. Informasi Kompetisi dan Tim -->
+        <section id="team-competition-info">
+            <h2>Informasi Kompetisi & Tim</h2>
+            <div class="info-container">
+                <h3 class="team-name">Nama Tim</h3>
+                <p class="competition-name">Nama Kompetisi / Lomba</p>
+                <p class="competition-category">Kategori Lomba</p>
+                <p class="team-description">Deskripsi singkat mengenai tujuan tim dan kompetisi yang diikuti.</p>
+            </div>
+        </section>
+
+        <!-- 2. Team Capacity -->
+        <section id="team-capacity">
+            <h2>Team Capacity</h2>
+            <div class="capacity-info">
+                <p>Anggota Bergabung: <span id="current-members-count">2</span></p>
+                <p>Kapasitas Maksimal: <span id="max-members-capacity">4</span></p>
+            </div>
+        </section>
+
+        <!-- 3. Role Management -->
+        <section id="role-management">
+            <div class="section-header">
+                <h2>Role Management</h2>
+                <button type="button" id="btn-add-role" class="btn-add-role">+ Tambah Role</button>
+            </div>
+
+            <div class="roles-list">
+                <!-- Contoh Role: Frontend Developer -->
+                <article class="role-card">
+                    <h3 class="role-title">Frontend Developer</h3>
+                    <p class="role-member-count">Jumlah Anggota: <span>1 / 1</span></p>
+                    <div class="role-required-skills">
+                        <span>Skill Dibutuhkan:</span>
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS3</span>
+                        <span class="skill-tag">JavaScript</span>
+                    </div>
+                    <div class="role-actions">
+                        <button type="button" class="btn-edit-role">Edit Role</button>
+                        <button type="button" class="btn-delete-role">Hapus Role</button>
+                    </div>
+                </article>
+
+                <!-- Contoh Role: UI/UX Designer -->
+                <article class="role-card">
+                    <h3 class="role-title">UI/UX Designer</h3>
+                    <p class="role-member-count">Jumlah Anggota: <span>0 / 1</span></p>
+                    <div class="role-required-skills">
+                        <span>Skill Dibutuhkan:</span>
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">Wireframing</span>
+                    </div>
+                    <div class="role-actions">
+                        <button type="button" class="btn-edit-role">Edit Role</button>
+                        <button type="button" class="btn-delete-role">Hapus Role</button>
+                    </div>
+                </article>
+
+                <!-- Contoh Role: Backend Developer & Project Manager dapat dirender secara dinamis -->
+            </div>
+        </section>
+
+        <!-- 4. Join Requests -->
+        <section id="join-requests">
+            <h2>Join Requests</h2>
+            <div class="requests-list">
+                <!-- Contoh Permintaan Lamaran -->
+                <article class="request-card">
+                    <h3 class="applicant-name">Nama Mahasiswa Pelamar</h3>
+                    <p class="selected-role">Role yang Dipilih: <span>UI/UX Designer</span></p>
+                    <div class="applicant-skills">
+                        <span>Skill Mahasiswa:</span>
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">Prototyping</span>
+                    </div>
+                    <div class="request-actions">
+                        <button type="button" class="btn-accept">Accept</button>
+                        <button type="button" class="btn-reject">Reject</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. Pengelolaan Anggota (Accepted Members & Role Assignment) -->
+        <section id="member-management">
+            <h2>Pengelolaan Anggota Tim</h2>
+            <div class="members-list">
+                <!-- Contoh Anggota yang Sudah Diterima -->
+                <article class="member-card">
+                    <h3 class="member-name">Nama Anggota Tim</h3>
+                    <div class="member-role-assignment">
+                        <label for="assign-role-1">Penempatan Role:</label>
+                        <select id="assign-role-1" class="select-member-role">
+                            <option value="Frontend Developer">Frontend Developer</option>
+                            <option value="UI/UX Designer">UI/UX Designer</option>
+                            <option value="Backend Developer">Backend Developer</option>
+                            <option value="Project Manager">Project Manager</option>
+                        </select>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/supabase.js"></script>
+    <script src="../js/teamManagement.js"></script>
+</body>
+</html>

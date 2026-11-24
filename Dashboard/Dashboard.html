@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TeamLab</title>
+    <link rel="stylesheet" href="Dashboard Style/Dashboard.css">
+</head>
+<body>
+    <!-- Halaman Dashboard TeamLab -->
+    <header>
+        <h1>Dashboard TeamLab</h1>
+    </header>
+
+    <main>
+        <!-- 1. Bagian Incoming Applications (Permintaan Bergabung Masuk) -->
+        <section id="incoming-applications">
+            <h2>Incoming Applications</h2>
+            <div class="applications-list">
+                <!-- Contoh Item Permintaan Bergabung -->
+                <article class="application-card">
+                    <h3 class="applicant-name">Nama Mahasiswa</h3>
+                    <p class="target-team">Tim Tujuan: <span>Nama Tim Lomba</span></p>
+                    <p class="applied-role">Role yang Dilamar: <span>Frontend Developer</span></p>
+                    <div class="applicant-skills">
+                        <span>Skill:</span>
+                        <span class="skill-tag">HTML/CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                    </div>
+                    <div class="application-actions">
+                        <button type="button" class="btn-approve">Approve</button>
+                        <button type="button" class="btn-decline">Decline</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 2. Bagian My Teams (Daftar Tim yang Dimiliki atau Diikuti) -->
+        <section id="my-teams">
+            <h2>My Teams</h2>
+            <div class="teams-list">
+                <!-- Contoh Item Tim Pengguna -->
+                <article class="team-card">
+                    <h3 class="team-name">Nama Tim Lomba</h3>
+                    <p class="team-members-count">Jumlah Anggota: <span>3 / 4</span></p>
+                    <p class="team-status">Status: <span class="status-badge recruiting">Recruiting</span> <!-- atau Full --></p>
+                    <div class="team-actions">
+                        <a href="../Team Management/TeamManagement.html" class="btn-manage">Manage</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/supabase.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

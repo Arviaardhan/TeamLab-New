@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talent - TeamLab</title>
+    <link rel="stylesheet" href="Talent Style/Talent.css">
+</head>
+<body>
+    <!-- Halaman Pencarian & Daftar Talent Mahasiswa (Talent) TeamLab -->
+    <header>
+        <h1>Explore Talent Mahasiswa</h1>
+    </header>
+
+    <main>
+        <!-- Bagian Pencarian dan Filter Talent -->
+        <section id="talent-search-filter">
+            <h2>Cari & Filter Talent</h2>
+            <!-- Input Pencarian berdasarkan Nama atau Skill -->
+            <div class="search-box">
+                <label for="search-talent">Cari Nama atau Skill:</label>
+                <input type="text" id="search-talent" placeholder="Cari nama mahasiswa atau skill...">
+            </div>
+
+            <!-- Filter berdasarkan Jurusan, Institusi, dan Skill -->
+            <div class="filter-box">
+                <label for="filter-major">Jurusan:</label>
+                <select id="filter-major">
+                    <option value="">Semua Jurusan</option>
+                </select>
+
+                <label for="filter-institution">Institusi / Universitas:</label>
+                <select id="filter-institution">
+                    <option value="">Semua Universitas</option>
+                </select>
+
+                <label for="filter-skill">Skill:</label>
+                <select id="filter-skill">
+                    <option value="">Semua Skill</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Bagian Daftar Kartu Mahasiswa (Talent Cards) -->
+        <section id="talent-list">
+            <h2>Daftar Mahasiswa</h2>
+            <div class="talent-cards-container">
+                <!-- Contoh Struktur Kartu Mahasiswa -->
+                <article class="talent-card">
+                    <h3 class="talent-name">Nama Mahasiswa</h3>
+                    <p class="talent-university">Universitas / Institusi</p>
+                    <p class="talent-major">Jurusan</p>
+                    <div class="talent-skills">
+                        <span class="skill-tag">UI/UX Design</span>
+                        <span class="skill-tag">Frontend Development</span>
+                    </div>
+                    <div class="talent-actions">
+                        <a href="TalentProfile.html" class="btn-view-profile">View Profile</a>
+                        <button type="button" class="btn-invite-team">Invite to Team</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/supabase.js"></script>
+    <script src="../js/talent.js"></script>
+</body>
+</html>
