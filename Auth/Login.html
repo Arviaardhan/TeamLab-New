@@ -1,15 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - TeamLab</title>
-    <link rel="stylesheet" href="Auth Style/Login.css">
-</head>
-<body>
-    <!-- Halaman Login TeamLab -->
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Login - TeamLab</title>
+        <link rel="stylesheet" href="Auth Style/Login.css" />
+    </head>
+    <body>
+        <!-- Halaman Login TeamLab -->
+        <main class="login-container">
+            <!-- BAGIAN KIRI -->
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <!-- LOGO -->
+                    <div class="logo">
+                        <img
+                            src="Auth Style/assets/logo-teamlab.png"
+                            alt="Logo TeamLab"
+                        />
+                    </div>
 
-    <script src="../js/supabase.js"></script>
-    <script src="../js/auth.js"></script>
-</body>
+                    <h1>Selamat Datang Kembali</h1>
+
+                    <p class="description">
+                        Platform kolaborasi mahasiswa untuk mencari anggota tim
+                        lomba, menampilkan profil skill & portofolio, serta
+                        mengelola slot formasi tim secara terstruktur
+                    </p>
+
+                    <!-- FITUR -->
+                    <div class="features">
+                        <div class="feature-item">
+                            <span class="check-icon">✓</span>
+                            Transparansi skill, level & pengalaman lomba
+                        </div>
+
+                        <div class="feature-item">
+                            <span class="check-icon">✓</span>
+                            Indikator slot anggota real-time
+                        </div>
+
+                        <div class="feature-item">
+                            <span class="check-icon">✓</span>
+                            Rekomendasi kandidat berbasis kecocokan skill
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BAGIAN KANAN -->
+            <section class="form-section">
+                <div class="login-box">
+                    <h1>Masuk ke Portal TeamLab</h1>
+
+                    <p class="register-text">
+                        Belum punya akun?
+                        <a href="#">Daftar sekarang</a>
+                    </p>
+
+                    <form action="#" method="POST">
+                        <!-- EMAIL -->
+                        <div class="form-group">
+                            <label for="email">Email</label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="nama@gmail.com"
+                                required
+                            />
+                        </div>
+
+                        <!-- PASSWORD -->
+                        <div class="form-group">
+                            <label for="password">Password</label>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="********"
+                                required
+                            />
+                        </div>
+
+                        <!-- BUTTON LOGIN -->
+                        <button type="submit" class="login-button">
+                            Masuk
+                        </button>
+                    </form>
+
+                    <!-- PEMBATAS -->
+                    <div class="divider">
+                        <span>ATAU</span>
+                    </div>
+
+                    <!-- GOOGLE LOGIN -->
+                    <button class="google-button" type="button">
+                        <span class="google-icon">G</span>
+                        Masuk dengan Google
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- script javascript  -->
+        <script src="../js/supabase.js"></script>
+        <script src="../js/auth.js"></script>
+    </body>
 </html>

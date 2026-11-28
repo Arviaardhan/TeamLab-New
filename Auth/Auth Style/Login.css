@@ -1,0 +1,437 @@
+ 
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+/* CONTAINER UTAMA */
+.login-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* =========================
+   BAGIAN KIRI
+========================= */
+
+.welcome-section {
+    width: 50%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #e2fbfa 0%,
+        #b5e7e8 50%,
+        #68b8bd 100%
+    );
+}
+
+/* BENTUK ABSTRAK */
+.welcome-section::before {
+    content: "";
+    position: absolute;
+
+    width: 650px;
+    height: 650px;
+
+    background: rgba(255, 255, 255, 0.20);
+
+    border-radius: 45% 55% 60% 40%;
+
+    top: -100px;
+    left: -220px;
+
+    transform: rotate(-25deg);
+}
+
+.welcome-section::after {
+    content: "";
+    position: absolute;
+
+    width: 750px;
+    height: 500px;
+
+    background: rgba(255, 255, 255, 0.22);
+
+    border-radius: 50% 40% 45% 55%;
+
+    bottom: -250px;
+    right: -150px;
+
+    transform: rotate(-20deg);
+}
+
+/* KONTEN KIRI */
+.welcome-content {
+    position: relative;
+    z-index: 2;
+
+    width: 400px;
+    max-width: 85%;
+
+    text-align: left;
+}
+
+/* LOGO */
+.logo {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.logo-icon {
+    font-size: 48px;
+    margin-bottom: 5px;
+}
+
+.logo h2 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #12243b;
+}
+
+.logo h2 span {
+    color: #078eaa;
+}
+
+.logo p {
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #24485a;
+}
+
+/* JUDUL KIRI */
+.welcome-content h1 {
+    font-size: 25px;
+    font-weight: 700;
+    color: #10253a;
+
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* DESKRIPSI */
+.description {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #20394a;
+
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* FITUR */
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #087a87;
+
+    gap: 8px;
+}
+
+/* ICON CHECK */
+.check-icon {
+    width: 18px;
+    height: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #087f8c;
+    border-radius: 50%;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================
+   BAGIAN KANAN
+========================= */
+
+.form-section {
+    width: 50%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f4ffff;
+}
+
+/* LOGIN BOX */
+.login-box {
+    width: 460px;
+    max-width: 80%;
+}
+
+/* JUDUL LOGIN */
+.login-box h1 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #111c30;
+
+    margin-bottom: 10px;
+}
+
+/* REGISTER */
+.register-text {
+    font-size: 13px;
+    color: #27364a;
+    margin-bottom: 40px;
+}
+
+.register-text a {
+    color: #0da4b3;
+    text-decoration: none;
+}
+
+.register-text a:hover {
+    text-decoration: underline;
+}
+
+
+/* FORM */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #17253a;
+
+    margin-bottom: 10px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 44px;
+
+    padding: 0 15px;
+
+    border: 1px solid #dce4e8;
+    border-radius: 11px;
+
+    background: white;
+
+    font-family: inherit;
+    font-size: 12px;
+    color: #26364a;
+
+    outline: none;
+
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.16);
+
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #1597a3;
+    box-shadow: 0 0 0 3px rgba(21, 151, 163, 0.12);
+}
+
+.form-group input::placeholder {
+    color: #87909f;
+}
+
+
+/* BUTTON LOGIN */
+.login-button {
+    width: 100%;
+    height: 45px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #138b98;
+    color: white;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.20);
+
+    transition: 0.3s;
+}
+
+.login-button:hover {
+    background: #087985;
+}
+
+
+/* PEMBATAS */
+.divider {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e0e8e9;
+}
+
+.divider span {
+    font-size: 10px;
+    color: #71808b;
+    background: white;
+
+    padding: 3px 8px;
+}
+
+
+/* GOOGLE BUTTON */
+.google-button {
+    width: 100%;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    border: 1px solid #e0e5e8;
+    border-radius: 10px;
+
+    background: white;
+    color: #17243a;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.15);
+
+    transition: 0.3s;
+}
+
+.google-button:hover {
+    background: #f7fbfc;
+}
+
+/* GOOGLE ICON */
+.google-icon {
+    font-size: 17px;
+    font-weight: 800;
+
+    background: conic-gradient(
+        from -45deg,
+        #4285f4 0deg 90deg,
+        #34a853 90deg 180deg,
+        #fbbc05 180deg 270deg,
+        #ea4335 270deg 360deg
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .login-container {
+        flex-direction: column;
+    }
+
+    .welcome-section {
+        width: 100%;
+        min-height: 350px;
+        padding: 50px 20px;
+    }
+
+    .welcome-content {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .welcome-content h1 {
+        font-size: 21px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .feature-item {
+        font-size: 12px;
+    }
+
+    .form-section {
+        width: 100%;
+        min-height: 550px;
+        padding: 50px 20px;
+    }
+
+    .login-box {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .login-box h1 {
+        font-size: 20px;
+    }
+
+    .register-text {
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .welcome-section {
+        min-height: 380px;
+    }
+
+    .feature-item {
+        font-size: 11px;
+    }
+
+    .login-box h1 {
+        font-size: 18px;
+    }
+}
