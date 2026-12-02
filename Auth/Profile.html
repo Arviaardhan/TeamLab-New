@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile - TeamLab</title>
-    <link rel="stylesheet" href="Auth Style/Profile.css"> 
+    <link rel="stylesheet" href="Auth Style/Profile.css">
 </head>
 <body>
     <!-- Halaman Profil Pengguna TeamLab -->
     <!-- NAVBAR -->
   <header class="navbar">
-    <a href="#" class="logo">
+    <a href="../index.html" class="logo">
       <span class="logo-icon">🧩</span>
       <span class="logo-text">
         <strong>Team<span>Lab</span></strong>
@@ -19,84 +19,94 @@
     </a>
 
     <nav class="nav-links">
-      <a href="#">⌂ Home</a>
-      <a href="#">⌕ Explore</a>
-      <a href="#">♟ Talent</a>
-      <a href="#">⊕ Create</a>
-      <a href="#">◷ Dashboard</a>
-      <a href="#" class="active">⚇ Profile</a>
+      <a href="../index.html">⌂ Home</a>
+      <a href="../Explore Teams/ExploreTeams.html">⌕ Explore</a>
+      <a href="../Talent/Talent.html">♟ Talent</a>
+      <a href="../Create Team/CreateTeam.html">⊕ Create</a>
+      <a href="../Dashboard/Dashboard.html">◷ Dashboard</a>
+      <a href="Profile.html" class="active">⚇ Profile</a>
     </nav>
 
     <div class="nav-actions">
-      <button class="bell" aria-label="Notifikasi">🔔<span class="badge">3</span></button>
-      <a href="#" class="login">Log In</a>
-      <a href="#" class="btn-primary">Sign Up</a>
+      <a href="../Notification/Notification.html" class="bell" aria-label="Notifikasi">🔔<span class="badge">3</span></a>
+      <a href="Login.html" class="login">Log In</a>
+      <a href="Register.html" class="btn-primary">Sign Up</a>
     </div>
   </header>
 
   <!-- KONTEN -->
   <main class="container">
 
-    <!-- HERO PROFIL -->
-    <section class="hero">
-      <div class="avatar">AR</div>
+    <!-- STATUS LOADING / ERROR / NOT FOUND -->
+    <div id="profile-status" class="profile-status status-loading" role="status" aria-live="polite">
+      <span class="status-spinner" aria-hidden="true"></span>
+      <span>Memuat data profil...</span>
+    </div>
 
-      <div class="hero-info">
-        <h1>Aulia Rahma Putri</h1>
-        <p class="major">Computer Science</p>
-        <p class="campus">Universitas Indonesia</p>
-        <p class="bio">Passionate UI/UX designer and front-end developer. Love building products that solve real problems. 3x hackathon winner.</p>
-      </div>
+    <div id="profile-content" hidden>
+      <!-- HERO PROFIL -->
+      <section class="hero">
+        <div id="profile-avatar" class="avatar">--</div>
 
-      <button class="btn-edit">✎ Edit Profile</button>
-
-      <div class="stats">
-        <div class="stat"><strong>8</strong><span>Competitions</span></div>
-        <div class="stat"><strong>3</strong><span>Wins</span></div>
-        <div class="stat"><strong>5</strong><span>Teams</span></div>
-      </div>
-    </section>
-
-    <!-- GRID 2 KOLOM -->
-    <div class="grid">
-
-      <div class="col">
-        <section class="card">
-          <h2><span class="icon">📖</span> Skills</h2>
-          <div class="tags">
-            <span>React</span>
-            <span>TypeScript</span>
-            <span>Figma</span>
-            <span>User Research</span>
-            <span>Node.js</span>
-            <span>Python</span>
-            <span>Tailwind CSS</span>
-            <span>Firebase</span>
+        <div class="hero-info">
+          <h1 id="profile-full-name">Memuat...</h1>
+          <p id="profile-study-program" class="major">Belum diisi</p>
+          <p id="profile-university" class="campus">Belum diisi</p>
+          <div class="hero-meta">
+            <span class="meta-pill">Peran Utama: <strong id="profile-primary-role">Belum diisi</strong></span>
+            <span class="meta-pill">Skill Utama: <strong id="profile-primary-skill">Belum diisi</strong></span>
           </div>
-        </section>
+          <p id="profile-bio" class="bio">Belum diisi</p>
+        </div>
 
-        <section class="card">
-          <h2><span class="icon">👥</span> Teams &amp; Projects</h2>
-          <div class="project">
-            <div class="project-icon">◷</div>
-            <div class="project-info">
-              <h3>Hackathon UI/UX 2026</h3>
-              <p>Team Lead · Design</p>
+        <button type="button" class="btn-edit">✎ Edit Profile</button>
+
+        <div class="stats">
+          <div class="stat"><strong>-</strong><span>Competitions</span></div>
+          <div class="stat"><strong>-</strong><span>Wins</span></div>
+          <div class="stat"><strong>-</strong><span>Teams</span></div>
+        </div>
+      </section>
+
+      <!-- GRID 2 KOLOM -->
+      <div class="grid">
+
+        <div class="col">
+          <section class="card">
+            <h2><span class="icon">📖</span> Skills</h2>
+            <div id="profile-skills-list" class="tags">
+              <p class="empty-state">Belum ada skill yang ditambahkan.</p>
             </div>
-            <span class="status">Active</span>
-          </div>
-        </section>
-      </div>
+          </section>
 
-      <div class="col">
-        <section class="card">
-          <h2>Portfolio Links</h2>
-          <a href="#" class="link-item"><span class="link-icon">🐙</span><span>GitHub</span><span class="ext">↗</span></a>
-          <a href="#" class="link-item"><span class="link-icon in">in</span><span>LinkedIn</span><span class="ext">↗</span></a>
-          <a href="#" class="link-item"><span class="link-icon">🌐</span><span>Portfolio</span><span class="ext">↗</span></a>
-        </section>
-      </div>
+          <section class="card">
+            <h2><span class="icon">👥</span> Teams &amp; Projects</h2>
+            <p class="empty-state">Belum ada tim atau proyek yang diikuti.</p>
+          </section>
+        </div>
 
+        <div class="col">
+          <section class="card">
+            <h2>Portfolio Links</h2>
+            <a id="profile-github-link" class="link-item link-empty" aria-disabled="true">
+              <span class="link-icon">🐙</span>
+              <span class="link-label">GitHub</span>
+              <span id="profile-github-status" class="ext">Belum diisi</span>
+            </a>
+            <a id="profile-linkedin-link" class="link-item link-empty" aria-disabled="true">
+              <span class="link-icon in">in</span>
+              <span class="link-label">LinkedIn</span>
+              <span id="profile-linkedin-status" class="ext">Belum diisi</span>
+            </a>
+            <a id="profile-portfolio-link" class="link-item link-empty" aria-disabled="true">
+              <span class="link-icon">🌐</span>
+              <span class="link-label">Portfolio</span>
+              <span id="profile-portfolio-status" class="ext">Belum diisi</span>
+            </a>
+          </section>
+        </div>
+
+      </div>
     </div>
   </main>
 
@@ -104,7 +114,7 @@
   <footer class="footer">
     © 2026 TeamLab. All rights reserved. Empowering collaborative team journeys.
   </footer>
-    <script src="../js/supabase.js"></script>
-    <script src="../js/profile.js"></script>
+
+  <script type="module" src="../js/profile.js"></script>
 </body>
 </html>

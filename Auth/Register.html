@@ -1,250 +1,409 @@
 <!doctype html>
 <html lang="id">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <title>Register - TeamLab</title>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <!-- Google Font -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>Register - TeamLab</title>
 
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-            rel="stylesheet"
-        />
-        <link rel="stylesheet" href="Auth Style/Register.css" />
-    </head>
-    <body>
-        <!-- Halaman Register TeamLab -->
-        <main class="register-container">
-            <!-- BAGIAN KIRI -->
-            <section class="welcome-section">
-                <div class="welcome-content">
-                    <!-- LOGO TEAMLAB -->
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-                    <div class="logo">
-                        <img
-                            src="Auth Style/assets/logo-teamlab.png"
-                            alt="Logo TeamLab"
-                        />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="Auth Style/Register.css" />
+</head>
+
+<body>
+    <!-- Halaman Register TeamLab -->
+    <main class="register-container">
+        <!-- BAGIAN KIRI -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <!-- LOGO TEAMLAB -->
+
+                <div class="logo">
+                    <img src="Auth Style/assets/logo-teamlab.png" alt="Logo TeamLab" />
+                </div>
+
+                <h1>Selamat Datang Kembali</h1>
+
+                <p class="description">
+                    Platform kolaborasi mahasiswa untuk mencari anggota tim
+                    lomba, menampilkan profil skill & portofolio, serta
+                    mengelola slot formasi tim secara terstruktur
+                </p>
+
+                <!-- FITUR TEAMLAB -->
+                <div class="features">
+                    <div class="feature-item">
+                        <span class="check-icon">✓</span>
+                        Transparansi skill, level & pengalaman lomba
                     </div>
 
-                    <h1>Selamat Datang Kembali</h1>
+                    <div class="feature-item">
+                        <span class="check-icon">✓</span>
+                        Indikator slot anggota real-time
+                    </div>
 
-                    <p class="description">
-                        Platform kolaborasi mahasiswa untuk mencari anggota tim
-                        lomba, menampilkan profil skill & portofolio, serta
-                        mengelola slot formasi tim secara terstruktur
-                    </p>
-
-                    <!-- FITUR TEAMLAB -->
-                    <div class="features">
-                        <div class="feature-item">
-                            <span class="check-icon">✓</span>
-                            Transparansi skill, level & pengalaman lomba
-                        </div>
-
-                        <div class="feature-item">
-                            <span class="check-icon">✓</span>
-                            Indikator slot anggota real-time
-                        </div>
-
-                        <div class="feature-item">
-                            <span class="check-icon">✓</span>
-                            Rekomendasi kandidat berbasis kecocokan skill
-                        </div>
+                    <div class="feature-item">
+                        <span class="check-icon">✓</span>
+                        Rekomendasi kandidat berbasis kecocokan skill
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <!-- BAGIAN KANAN -->
-            <section class="form-section">
-                <div class="register-box">
-                    <h1>Registrasi Mahasiswa Baru</h1>
+        <!-- BAGIAN KANAN -->
+        <section class="form-section">
+            <div class="register-box">
+                <h1>Registrasi Mahasiswa Baru</h1>
 
-                    <p class="login-text">
-                        Sudah punya akun?
-                        <a href="login.html">Masuk</a>
-                    </p>
+                <p class="login-text">
+                    Sudah punya akun?
+                    <a href="Login.html">Masuk</a>
+                </p>
 
-                    <!-- FORM REGISTER -->
-                    <form action="#" method="POST">
-                        <div class="form-grid">
-                            <!-- NAMA DEPAN -->
-                            <div class="form-group">
-                                <label for="nama_depan"> Nama Depan </label>
+                <!-- FORM REGISTER -->
+                <form id="register-form" novalidate>
+                    <div class="form-grid">
+                        <!-- NAMA DEPAN -->
+                        <div class="form-group">
+                            <label for="first_name"> Nama Depan </label>
 
-                                <input
-                                    type="text"
-                                    id="nama_depan"
-                                    name="nama_depan"
-                                    placeholder="Andi"
-                                    required
-                                />
-                            </div>
+                            <input type="text" id="first_name" name="first_name" placeholder="Andi" autocomplete="given-name" required />
+                        </div>
 
-                            <!-- NAMA BELAKANG -->
-                            <div class="form-group">
-                                <label for="nama_belakang">
-                                    Nama Belakang
-                                </label>
+                        <!-- NAMA BELAKANG -->
+                        <div class="form-group">
+                            <label for="last_name">
+                                Nama Belakang
+                            </label>
 
-                                <input
-                                    type="text"
-                                    id="nama_belakang"
-                                    name="nama_belakang"
-                                    placeholder="Pratama"
-                                    required
-                                />
-                            </div>
+                            <input type="text" id="last_name" name="last_name" placeholder="Pratama" autocomplete="family-name" required />
+                        </div>
 
-                            <!-- EMAIL -->
-                            <div class="form-group">
-                                <label for="email"> Email </label>
+                        <!-- EMAIL -->
+                        <div class="form-group">
+                            <label for="email"> Email </label>
 
-                                <input
-                                    type="email"
-                                    id="email"
-                                    name="email"
-                                    placeholder="nama@gmail.com"
-                                    required
-                                />
-                            </div>
+                            <input type="email" id="email" name="email" placeholder="nama@gmail.com" autocomplete="email" required />
+                        </div>
 
-                            <!-- UNIVERSITAS -->
-                            <div class="form-group span-2">
-                                <label for="universitas"> Universitas </label>
+                        <!-- PASSWORD -->
+                        <div class="form-group">
+                            <label for="password"> Password </label>
 
-                                <select
-                                    id="universitas"
-                                    name="universitas"
-                                    required
-                                >
-                                    <option value="" disabled selected>
-                                        Pilih Universitas
-                                    </option>
-
-                                    <option value="Universitas Muria Kudus">
-                                        Muria Kudus
-                                    </option>
-
-                                    <option value="Universitas Diponegoro">
-                                        Universitas Diponegoro
-                                    </option>
-
-                                    <option value="Universitas Negeri Semarang">
-                                        Universitas Negeri Semarang
-                                    </option>
-
-                                    <option value="Universitas Sebelas Maret">
-                                        Universitas Sebelas Maret
-                                    </option>
-                                </select>
-                            </div>
-
-                            <!-- PROGRAM STUDI -->
-                            <div class="form-group">
-                                <label for="program_studi">
-                                    Program Studi
-                                </label>
-
-                                <select
-                                    id="program_studi"
-                                    name="program_studi"
-                                    required
-                                >
-                                    <option value="" disabled selected>
-                                        Pilih Program Studi
-                                    </option>
-
-                                    <option value="Sistem Informasi">
-                                        Sistem Informasi
-                                    </option>
-
-                                    <option value="Teknik Informatika">
-                                        Teknik Informatika
-                                    </option>
-
-                                    <option value="Manajemen">Manajemen</option>
-
-                                    <option value="Akuntansi">Akuntansi</option>
-                                </select>
-                            </div>
-
-                            <!-- SKILL UTAMA -->
-                            <div class="form-group">
-                                <label for="skill"> Pilih Skill Utama </label>
-
-                                <select id="skill" name="skill" required>
-                                    <option value="" disabled selected>
-                                        Pilih Skill
-                                    </option>
-
-                                    <option value="UI/UX">UI/UX</option>
-
-                                    <option value="Frontend Developer">
-                                        Frontend Developer
-                                    </option>
-
-                                    <option value="Backend Developer">
-                                        Backend Developer
-                                    </option>
-
-                                    <option value="Database">Database</option>
-
-                                    <option value="Data Analyst">
-                                        Data Analyst
-                                    </option>
-
-                                    <option value="Graphic Design">
-                                        Graphic Design
-                                    </option>
-                                </select>
-                            </div>
-
-                            <!-- PERAN UTAMA -->
-                            <div class="form-group">
-                                <label for="peran"> Peran Utama </label>
-
-                                <select id="peran" name="peran" required>
-                                    <option value="" disabled selected>
-                                        Pilih Peran
-                                    </option>
-
-                                    <option value="Ketua Tim & Perekrut">
-                                        Ketua Tim & Perekrut
-                                    </option>
-
-                                    <option value="Anggota Tim">
-                                        Anggota Tim
-                                    </option>
-
-                                    <option value="UI/UX Designer">
-                                        UI/UX Designer
-                                    </option>
-
-                                    <option value="Programmer">
-                                        Programmer
-                                    </option>
-                                </select>
-                            </div>
-
-                            <!-- BUTTON REGISTER -->
-                            <div class="form-group button-group">
-                                <button type="submit" class="register-button">
-                                    Buat Akun Dan Ke Dashboard
+                            <div class="password-wrapper">
+                                <input type="password" id="password" name="password" placeholder="Minimal 6 karakter" autocomplete="new-password" minlength="6" required />
+                                <button type="button" class="toggle-password" data-target="password" aria-label="Tampilkan password" aria-pressed="false">
+                                    <svg class="eye-icon eye-open" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                    <svg class="eye-icon eye-closed" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                                        <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                                        <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                                        <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                                        <line x1="2" y1="2" x2="22" y2="22" />
+                                    </svg>
                                 </button>
                             </div>
                         </div>
-                    </form>
-                </div>
-            </section>
-        </main>
 
-        <!-- script javascript -->
-        <script src="../js/supabase.js"></script>
-        <script src="../js/auth.js"></script>
-    </body>
+                        <!-- KONFIRMASI PASSWORD -->
+                        <div class="form-group">
+                            <label for="confirm_password"> Konfirmasi Password </label>
+
+                            <div class="password-wrapper">
+                                <input type="password" id="confirm_password" name="confirm_password" placeholder="Ulangi password" autocomplete="new-password" minlength="6" required />
+                                <button type="button" class="toggle-password" data-target="confirm_password" aria-label="Tampilkan konfirmasi password" aria-pressed="false">
+                                    <svg class="eye-icon eye-open" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                    <svg class="eye-icon eye-closed" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                                        <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                                        <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                                        <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                                        <line x1="2" y1="2" x2="22" y2="22" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- UNIVERSITAS -->
+                        <div class="form-group span-2">
+                            <label for="university"> Universitas </label>
+
+                            <select id="university" name="university" required>
+                                <option value="" disabled selected>
+                                    Pilih Universitas
+                                </option>
+
+                                <option value="Universitas Muria Kudus">
+                                    Universitas Muria Kudus
+                                </option>
+
+                                <option value="Universitas Diponegoro">
+                                    Universitas Diponegoro
+                                </option>
+
+                                <option value="Universitas Negeri Semarang">
+                                    Universitas Negeri Semarang
+                                </option>
+
+                                <option value="Universitas Sebelas Maret">
+                                    Universitas Sebelas Maret
+                                </option>
+
+                                <option value="Universitas Gadjah Mada">
+                                    Universitas Gadjah Mada
+                                </option>
+
+                                <option value="Universitas Brawijaya">
+                                    Universitas Brawijaya
+                                </option>
+
+                                <option value="Universitas Jenderal Soedirman">
+                                    Universitas Jenderal Soedirman
+                                </option>
+
+                                <option value="Universitas Pendidikan Indonesia">
+                                    Universitas Pendidikan Indonesia
+                                </option>
+
+                                <option value="Universitas Negeri Yogyakarta">
+                                    Universitas Negeri Yogyakarta
+                                </option>
+
+                                <option value="Universitas Negeri Malang">
+                                    Universitas Negeri Malang
+                                </option>
+
+                                <option value="Universitas Negeri Surabaya">
+                                    Universitas Negeri Surabaya
+                                </option>
+
+                                <option value="Universitas Pandjajaran">
+                                    Universitas Pandjajaran
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- PROGRAM STUDI -->
+                        <div class="form-group">
+                            <label for="study_program_id">
+                                Program Studi
+                            </label>
+
+                            <select id="study_program_id" name="study_program_id" required disabled>
+                                <option value="" disabled selected>
+                                    Memuat program studi...
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- SKILL UTAMA -->
+                        <div class="form-group">
+                            <label for="skill"> Pilih Skill Utama </label>
+
+                            <select id="skill" name="skill">
+                                <option value="" disabled selected>
+                                    Pilih Skill
+                                </option>
+
+                                <option value="UI/UX">
+                                    UI/UX
+                                </option>
+
+                                <option value="Frontend Developer">
+                                    Frontend Developer
+                                </option>
+
+                                <option value="Backend Developer">
+                                    Backend Developer
+                                </option>
+
+                                <option value="Database">
+                                    Database
+                                </option>
+
+                                <option value="Data Analyst">
+                                    Data Analyst
+                                </option>
+
+                                <option value="Mobile App Development">
+                                    Mobile App Development
+                                </option>
+
+                                <option value="System Analysis">
+                                    System Analysis
+                                </option>
+
+                                <option value="Business Plan & Pitching">
+                                    Business Plan & Pitching
+                                </option>
+
+                                <option value="Financial Modeling & Budgeting">
+                                    Financial Modeling & Budgeting
+                                </option>
+
+                                <option value="Akuntansi & Perpajakan">
+                                    Akuntansi & Perpajakan
+                                </option>
+
+                                <option value="Digital Marketing & SEO">
+                                    Digital Marketing & SEO
+                                </option>
+
+                                <option value="Project Management">
+                                    Project Management
+                                </option>
+
+                                <option value="Market Research">
+                                    Market Research
+                                </option>
+
+                                <option value="Internet of Things (IoT) & Mikrokontroler">
+                                    Internet of Things (IoT) & Mikrokontroler
+                                </option>
+
+                                <option value="Desain CAD / 3D Modeling">
+                                    Desain CAD / 3D Modeling
+                                </option>
+
+                                <option value="Electrical / Circuit Design">
+                                    Electrical / Circuit Design
+                                </option>
+
+                                <option value="Perencanaan Struktur & Konstruksi">
+                                    Perencanaan Struktur & Konstruksi
+                                </option>
+
+                                <option value="Prototyping & Manufaktur">
+                                    Prototyping & Manufaktur
+                                </option>
+
+                                <option value="Desain Grafis & Ilustrasi">
+                                    Desain Grafis & Ilustrasi
+                                </option>
+
+                                <option value="Video Editing & Motion Graphics">
+                                    Video Editing & Motion Graphics
+                                </option>
+
+                                <option value="Copywriting & Content Writing">
+                                    Copywriting & Content Writing
+                                </option>
+
+                                <option value="Social Media Management">
+                                    Social Media Management
+                                </option>
+
+                                <option value="Public Speaking & MC">
+                                    Public Speaking & MC
+                                </option>
+
+                                <option value="Fotografi & Videografi">
+                                    Fotografi & Videografi
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- PERAN UTAMA -->
+                        <div class="form-group">
+                            <label for="peran"> Peran Utama </label>
+
+                            <select id="peran" name="peran">
+                                <option value="" disabled selected>
+                                    Pilih Peran
+                                </option>
+
+                                <option value="Ketua Tim & Perekrut">
+                                    Ketua Tim & Perekrut
+                                </option>
+
+                                <option value="Anggota Tim">
+                                    Anggota Tim
+                                </option>
+
+                                <option value="UI/UX Designer">
+                                    UI/UX Designer
+                                </option>
+
+                                <option value="Programmer">
+                                    Programmer
+                                </option>
+
+                                <option value="Graphic Design">
+                                    Graphic Design
+                                </option>
+
+                                <option value="Business Planner">
+                                    Business Planner
+                                </option>
+
+                                <option value="Financial Analyst">
+                                    Financial Analyst
+                                </option>
+
+                                <option value="Marketing & Sales">
+                                    Marketing & Sales
+                                </option>
+
+                                <option value="IoT Engineer">
+                                    IoT Engineer
+                                </option>
+
+                                <option value="Mechanical Designer">
+                                    Mechanical Designer
+                                </option>
+
+                                <option value="Graphic Designer">
+                                    Graphic Designer
+                                </option>
+
+                                <option value="Content Creator & Copywriter">
+                                    Content Creator & Copywriter
+                                </option>
+
+                                <option value="Researcher">
+                                    Researcher
+                                </option>
+
+                                <option value="Legal & Compliance">
+                                    Legal & Compliance
+                                </option>
+
+                                <option value="Cybersecurity Specialist">
+                                    Cybersecurity Specialist
+                                </option>
+
+                                <option value="Civil Planner">
+                                    Civil Planner
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- FEEDBACK PESAN -->
+                        <div id="register-feedback" class="form-feedback" role="alert" aria-live="polite" hidden></div>
+
+                        <!-- BUTTON REGISTER -->
+                        <div class="form-group button-group">
+                            <button type="submit" id="register-submit-btn" class="register-button">
+                                Buat Akun Dan Ke Dashboard
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- script javascript -->
+    <script type="module" src="../js/auth.js"></script>
+</body>
 </html>
