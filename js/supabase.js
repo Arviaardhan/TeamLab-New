@@ -1,5 +1,10 @@
-/**
- * supabase.js
- * Tempat konfigurasi dan inisialisasi koneksi ke Supabase (Authentication & Database).
- * Catatan: Masukkan SUPABASE_URL dan SUPABASE_ANON_KEY asli milik project Anda saat siap diintegrasikan.
- */
+import { createClient } from
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://xrogtvehdifxfuecisci.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_EGOPwMMj_9-ddey2ZrHH_A_WDyGK88M';
+
+export const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
