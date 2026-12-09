@@ -3,11 +3,637 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TeamLab - Cari & Rekrut Anggota Tim Lomba Mahasiswa</title>
+    <title>TeamLab — Connect Skills, Build Teams</title>
+    <meta name="description" content="Platform kolaborasi mahasiswa untuk menemukan anggota tim kompetisi berdasarkan skill, minat, program studi, dan kebutuhan posisi.">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/landing.css">
 </head>
 <body>
-    <!-- Halaman Utama (Landing Page) TeamLab -->
+    <!-- SECTION 1: NAVBAR -->
+    <header class="site-header">
+        <div class="container">
+            <div class="navbar">
+                <a href="#beranda" class="brand" aria-label="TeamLab Beranda">
+                    <span class="brand-mark" aria-hidden="true">
+                        <img src="Auth/Auth%20Style/assets/logo-teamlab.png" alt="">
+                    </span>
+                    <span class="brand-text">
+                        <span class="brand-name">Team<span>Lab</span></span>
+                        <span class="brand-tagline">Connect Skills, Build Teams</span>
+                    </span>
+                </a>
 
-    <script src="js/supabase.js"></script>
+                <nav class="nav-links" aria-label="Navigasi utama">
+                    <a href="#beranda" class="nav-link active">Beranda</a>
+                    <a href="#cara-kerja" class="nav-link">Cara Kerja</a>
+                    <a href="#fitur" class="nav-link">Fitur</a>
+                    <a href="#tentang" class="nav-link">Tentang</a>
+                </nav>
+
+                <div class="nav-actions">
+                    <a href="Auth/Login.html" class="btn btn-ghost">Masuk</a>
+                    <a href="Auth/Register.html" class="btn btn-primary btn-nav-cta">Daftar Sekarang</a>
+                </div>
+
+                <button
+                    type="button"
+                    id="nav-toggle"
+                    class="nav-toggle"
+                    aria-label="Buka menu navigasi"
+                    aria-expanded="false"
+                    aria-controls="mobile-nav"
+                >
+                    <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="4" y1="6" x2="20" y2="6" />
+                        <line x1="4" y1="12" x2="20" y2="12" />
+                        <line x1="4" y1="18" x2="20" y2="18" />
+                    </svg>
+                    <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <nav id="mobile-nav" class="mobile-nav" aria-label="Navigasi mobile" aria-hidden="true">
+            <div class="mobile-nav-inner">
+                <div class="mobile-nav-content">
+                    <div class="mobile-nav-links">
+                        <a href="#beranda" class="mobile-nav-link active">Beranda</a>
+                        <a href="#cara-kerja" class="mobile-nav-link">Cara Kerja</a>
+                        <a href="#fitur" class="mobile-nav-link">Fitur</a>
+                        <a href="#tentang" class="mobile-nav-link">Tentang</a>
+                    </div>
+                    <div class="mobile-nav-actions">
+                        <a href="Auth/Login.html" class="btn btn-secondary">Masuk</a>
+                        <a href="Auth/Register.html" class="btn btn-primary">Daftar Sekarang</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECTION 2: HERO -->
+        <section id="beranda" class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <!-- Left Column -->
+                    <div class="hero-content reveal">
+                        <h1 class="hero-title">
+                            Temukan Tim yang Tepat.<br>
+                            <span class="text-teal">Wujudkan Ide Hebat</span> Bersama.
+                        </h1>
+
+                        <p class="hero-description">
+                            Temukan partner kolaborasi sesuai skill, minat, dan kebutuhan timmu. Bangun tim yang solid untuk mengikuti kompetisi, mengembangkan ide, dan meraih prestasi bersama.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a href="Auth/Register.html" id="hero-primary-cta" class="btn btn-primary">
+                                Temukan Tim
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14" />
+                                    <path d="m12 5 7 7-7 7" />
+                                </svg>
+                            </a>
+                            <a href="#fitur" class="btn btn-secondary">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                                </svg>
+                                Pelajari Fitur
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Visual Mockup -->
+                    <div class="hero-mockup-frame" aria-label="Ilustrasi antarmuka tim kompetisi TeamLab">
+                        <!-- Team Card -->
+                        <div class="mockup-card">
+                            <div class="mockup-team-header">
+                                <div class="mockup-team-title-wrap">
+                                    <div class="mockup-team-icon" aria-hidden="true">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <span class="mockup-comp-label">Smart Innovation Competition</span>
+                                        <h2 class="mockup-team-name">Agrisense Smart Farming</h2>
+                                    </div>
+                                </div>
+                                <span class="slot-badge">1 Slot Tersisa</span>
+                            </div>
+
+                            <div class="mockup-positions">
+                                <div class="position-row">
+                                    <span class="position-role">
+                                        <span class="role-dot" aria-hidden="true"></span>
+                                        UI/UX &amp; Product Designer
+                                    </span>
+                                    <span class="position-status">Terisi (1/1)</span>
+                                </div>
+                                <div class="position-row">
+                                    <span class="position-role">
+                                        <span class="role-dot" aria-hidden="true"></span>
+                                        Frontend Developer
+                                    </span>
+                                    <span class="position-status">Terisi (1/1)</span>
+                                </div>
+                                <div class="position-row is-open">
+                                    <span class="position-role">
+                                        <span class="role-dot" aria-hidden="true"></span>
+                                        IoT &amp; Hardware Engineer
+                                    </span>
+                                    <span class="position-status-open">Dicari</span>
+                                </div>
+                            </div>
+
+                            <div class="mockup-progress-wrap">
+                                <div class="progress-track" aria-hidden="true">
+                                    <div class="progress-fill"></div>
+                                </div>
+                                <div class="progress-meta">
+                                    <span>Progress Anggota: <strong>2/3 Terisi</strong></span>
+                                    <span>67% Lengkap</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Candidate Card -->
+                        <div class="mockup-card">
+                            <div class="candidate-header">
+                                <div class="candidate-profile">
+                                    <img src="assets/images/avatar-rizky.png" alt="Rizky Fadhil" class="candidate-avatar" width="44" height="44">
+                                    <div>
+                                        <div class="candidate-name">Rizky Fadhil</div>
+                                        <div class="candidate-meta">Teknik Elektro • Semester 5</div>
+                                    </div>
+                                </div>
+                                <span class="match-badge">94% Skill Match</span>
+                            </div>
+
+                            <div class="candidate-skills">
+                                <span class="skill-chip is-highlighted">IoT &amp; ESP32</span>
+                                <span class="skill-chip is-highlighted">PCB Design</span>
+                                <span class="skill-chip">Python</span>
+                                <span class="skill-chip">Sensor</span>
+                            </div>
+
+                            <div class="candidate-footer">
+                                <span class="candidate-status">
+                                    <span class="candidate-status-dot" aria-hidden="true"></span>
+                                    Tersedia untuk kompetisi
+                                </span>
+                                <span class="mockup-pill-btn">Lihat Profil</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: PROBLEM STATEMENT -->
+        <section id="tantangan" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow-pill">TANTANGAN MAHASISWA</span>
+                    <h2 class="section-title">Bingung Mencari Anggota Tim yang Cocok?</h2>
+                    <p class="section-description">
+                        Menemukan partner kolaborasi yang tepat sering menjadi tantangan. Skill yang dibutuhkan, komunikasi, hingga pembagian peran perlu dipertimbangkan.
+                    </p>
+                </div>
+
+                <div class="problem-grid">
+                    <article class="problem-card reveal">
+                        <div class="icon-box icon-box-rose" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="m21 21-4.3-4.3" />
+                            </svg>
+                        </div>
+                        <h3>Sulit Menemukan Partner</h3>
+                        <p>
+                            Mahasiswa sering kesulitan menemukan anggota yang memiliki kemampuan dan minat sesuai kebutuhan kompetisi.
+                        </p>
+                        <div class="problem-note">
+                            <span class="problem-note-dot" aria-hidden="true"></span>
+                            Jaringan terbatas di lingkup kelas saja
+                        </div>
+                    </article>
+
+                    <article class="problem-card reveal reveal-delay-1">
+                        <div class="icon-box icon-box-blue" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9" />
+                                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                            </svg>
+                        </div>
+                        <h3>Skill Tidak Terlihat Jelas</h3>
+                        <p>
+                            Tanpa informasi skill yang terstruktur, sulit mengetahui kemampuan calon anggota sebelum membentuk tim.
+                        </p>
+                        <div class="problem-note">
+                            <span class="problem-note-dot" aria-hidden="true"></span>
+                            Minimnya transparansi portofolio &amp; peran
+                        </div>
+                    </article>
+
+                    <article class="problem-card reveal reveal-delay-2">
+                        <div class="icon-box icon-box-teal" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="7" height="7" x="3" y="3" rx="1" />
+                                <rect width="7" height="7" x="14" y="3" rx="1" />
+                                <rect width="7" height="7" x="14" y="14" rx="1" />
+                                <rect width="7" height="7" x="3" y="14" rx="1" />
+                            </svg>
+                        </div>
+                        <h3>Formasi Tidak Terstruktur</h3>
+                        <p>
+                            Pembentukan tim secara informal sering membuat pembagian posisi dan kebutuhan anggota kurang terorganisir.
+                        </p>
+                        <div class="problem-note">
+                            <span class="problem-note-dot" aria-hidden="true"></span>
+                            Slot posisi &amp; status rekrutmen tidak terpantau
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: FEATURE HIGHLIGHTS -->
+        <section id="fitur" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow-pill">FITUR UNGGULAN</span>
+                    <h2 class="section-title">Kolaborasi Lebih Mudah dengan TeamLab</h2>
+                    <p class="section-description">
+                        Temukan partner, bentuk tim, dan kelola kebutuhan kompetisi dalam satu platform.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+                    <article class="feature-card reveal">
+                        <div class="feature-card-top">
+                            <div class="icon-box icon-box-teal" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                                </svg>
+                            </div>
+                            <span class="feature-tag">FILTER TERSTRUKTUR</span>
+                        </div>
+                        <h3>Skill Matching Presisi</h3>
+                        <p>
+                            Temukan kandidat berdasarkan skill, program studi, dan kebutuhan posisi yang dicari oleh tim.
+                        </p>
+                        <div class="feature-preview-strip">
+                            <span>Filter:</span>
+                            <div class="preview-chips">
+                                <span class="preview-chip">UI/UX Design</span>
+                                <span class="preview-chip">Frontend</span>
+                                <span class="preview-chip">Business Plan</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="feature-card reveal reveal-delay-1">
+                        <div class="feature-card-top">
+                            <div class="icon-box icon-box-teal" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                            </div>
+                            <span class="feature-tag">PROFIL TERBUKA</span>
+                        </div>
+                        <h3>Skill &amp; Portofolio Transparan</h3>
+                        <p>
+                            Lihat profil, kemampuan, dan portofolio calon anggota sebelum memutuskan untuk bergabung.
+                        </p>
+                        <div class="feature-preview-strip">
+                            <span>Data terverifikasi di profil mahasiswa</span>
+                            <span class="preview-highlight">Lengkap &amp; Jelas</span>
+                        </div>
+                    </article>
+
+                    <article class="feature-card reveal">
+                        <div class="feature-card-top">
+                            <div class="icon-box icon-box-teal" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg>
+                            </div>
+                            <span class="feature-tag">FORMASI TIM</span>
+                        </div>
+                        <h3>Slot Anggota Real-time</h3>
+                        <p>
+                            Pantau jumlah anggota dan posisi yang masih tersedia agar proses pembentukan tim lebih terorganisir.
+                        </p>
+                        <div class="feature-preview-strip">
+                            <span>Status: <strong>2/4 Anggota</strong></span>
+                            <span class="preview-chip">Recruiting</span>
+                        </div>
+                    </article>
+
+                    <article class="feature-card reveal reveal-delay-1">
+                        <div class="feature-card-top">
+                            <div class="icon-box icon-box-teal" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <circle cx="12" cy="12" r="6" />
+                                    <circle cx="12" cy="12" r="2" />
+                                </svg>
+                            </div>
+                            <span class="feature-tag">PENCARIAN KANDIDAT</span>
+                        </div>
+                        <h3>Rekomendasi Kandidat Relevan</h3>
+                        <p>
+                            Bantu ketua tim menemukan kandidat yang sesuai dengan kebutuhan dan kriteria tim.
+                        </p>
+                        <div class="feature-preview-strip">
+                            <span>Berdasarkan kesesuaian skill &amp; peran</span>
+                            <span class="preview-highlight">Tepat Sasaran</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: HOW IT WORKS -->
+        <section id="cara-kerja" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow-pill">ALUR MUDAH</span>
+                    <h2 class="section-title">Mulai Kolaborasi dalam 3 Langkah</h2>
+                    <p class="section-description">
+                        Dari profil hingga tim terbentuk, proses kolaborasi dibuat lebih sederhana.
+                    </p>
+                </div>
+
+                <div class="steps-grid">
+                    <article class="step-card reveal">
+                        <div class="step-top">
+                            <span class="step-number">01</span>
+                            <svg class="step-outline-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                        </div>
+                        <h3>Buat Profil Mahasiswa</h3>
+                        <p>
+                            Lengkapi informasi diri, universitas, program studi, dan skill yang kamu miliki.
+                        </p>
+                        <div class="step-footer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            Selesai dalam 2 menit
+                        </div>
+                    </article>
+
+                    <article class="step-card reveal reveal-delay-1">
+                        <div class="step-top">
+                            <span class="step-number">02</span>
+                            <svg class="step-outline-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="m21 21-4.3-4.3" />
+                            </svg>
+                        </div>
+                        <h3>Temukan Tim &amp; Kandidat</h3>
+                        <p>
+                            Jelajahi tim yang sedang mencari anggota atau temukan mahasiswa dengan skill yang sesuai.
+                        </p>
+                        <div class="step-footer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            Filter sesuai kebutuhan lomba
+                        </div>
+                    </article>
+
+                    <article class="step-card reveal reveal-delay-2">
+                        <div class="step-top">
+                            <span class="step-number">03</span>
+                            <svg class="step-outline-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                                <path d="M4 22h16" />
+                                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                            </svg>
+                        </div>
+                        <h3>Mulai Kolaborasi &amp; Berprestasi</h3>
+                        <p>
+                            Bergabung dengan tim, bangun kolaborasi, dan persiapkan diri untuk meraih prestasi.
+                        </p>
+                        <div class="step-footer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            Siap bertanding bersama tim
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: ABOUT TEAMLAB -->
+        <section id="tentang" class="section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-media reveal">
+                        <div class="about-floating-stat">
+                            <div class="about-stat-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                                </svg>
+                            </div>
+                            <div class="about-stat-text">
+                                <strong>50+ Kampus</strong>
+                                <span>Terhubung di Indonesia</span>
+                            </div>
+                        </div>
+
+                        <div class="about-photo-wrap">
+                            <img src="assets/images/about-collaboration.png" alt="Mahasiswa Indonesia sedang berdiskusi dan berkolaborasi dalam tim" width="800" height="600" loading="lazy">
+                            <div class="about-photo-overlay">
+                                <span class="about-overlay-tag">KOLABORASI LINTAS PRODI</span>
+                                <p class="about-overlay-quote">
+                                    "Ide hebat lahir ketika talenta dari berbagai disiplin ilmu saling melengkapi dalam satu tim."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-content reveal reveal-delay-1">
+                        <span class="eyebrow-pill">TENTANG TEAMLAB</span>
+                        <h2 class="section-title">
+                            Membangun Ekosistem Kolaborasi Inklusif untuk Talenta Muda Indonesia
+                        </h2>
+                        <p class="section-description">
+                            TeamLab hadir sebagai ruang kolaborasi mahasiswa untuk menemukan partner, membangun tim, dan mengembangkan potensi bersama melalui berbagai kompetisi dan kegiatan.
+                        </p>
+
+                        <ul class="about-points">
+                            <li class="about-point">
+                                <span class="about-check" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <strong>Kolaborasi Lintas Kampus &amp; Disiplin</strong>
+                                    <span>Menghubungkan mahasiswa dari beragam jurusan dan universitas untuk saling melengkapi.</span>
+                                </div>
+                            </li>
+
+                            <li class="about-point">
+                                <span class="about-check" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <strong>Transparansi Skill dan Kebutuhan Tim</strong>
+                                    <span>Informasi peran, keahlian, dan kuota anggota tersaji jelas sejak awal.</span>
+                                </div>
+                            </li>
+
+                            <li class="about-point">
+                                <span class="about-check" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <strong>Mendukung Ajang Prestasi Inovatif</strong>
+                                    <span>Mempermudah persiapan tim untuk mengikuti lomba karya tulis, hackathon, bisnis, maupun riset.</span>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <a href="#fitur" class="about-link">
+                            Pelajari lebih lanjut
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: FINAL CALL TO ACTION -->
+        <section id="mulai" class="section section-cta">
+            <div class="container">
+                <div class="cta-banner reveal">
+                    <img src="Auth/Auth%20Style/assets/logo-teamlab.png" alt="Logo TeamLab" class="cta-logo" width="96" height="98">
+                    <h2 class="cta-title">Siap Menemukan Partner Kolaborasi?</h2>
+                    <p class="cta-description">
+                        Mulai perjalanan kolaborasimu sekarang. Temukan teman satu visi, bentuk tim impian, dan wujudkan ide hebat bersama.
+                    </p>
+
+                    <div class="cta-actions">
+                        <a href="Auth/Register.html" class="btn btn-primary">Daftar Sekarang — Gratis</a>
+                        <a href="Auth/Login.html" class="btn btn-secondary">Masuk ke Akun</a>
+                    </div>
+
+                    <div class="cta-microcopy">
+                        <span class="cta-micro-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            Gratis untuk memulai kolaborasi.
+                        </span>
+                        <span class="cta-micro-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            Temukan partner dengan lebih mudah.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SECTION 8: FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#beranda" class="brand" aria-label="TeamLab Beranda">
+                        <span class="brand-mark" aria-hidden="true">
+                            <img src="Auth/Auth%20Style/assets/logo-teamlab.png" alt="">
+                        </span>
+                        <span class="brand-text">
+                            <span class="brand-name">Team<span>Lab</span></span>
+                            <span class="brand-tagline">Connect Skills, Build Teams</span>
+                        </span>
+                    </a>
+                    <p class="footer-brand-desc">
+                        Platform kolaborasi mahasiswa untuk menemukan anggota tim kompetisi berdasarkan skill, minat, program studi, dan kebutuhan posisi.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title">Navigasi</h3>
+                    <ul class="footer-links">
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#cara-kerja">Cara Kerja</a></li>
+                        <li><a href="#fitur">Fitur</a></li>
+                        <li><a href="#tentang">Tentang TeamLab</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-col-title">Komunitas</h3>
+                    <ul class="footer-links">
+                        <li><a href="Explore%20Teams/ExploreTeams.html">Jelajahi Tim</a></li>
+                        <li><a href="Create%20Team/CreateTeam.html">Buat Tim</a></li>
+                        <li><a href="Auth/Login.html">Masuk</a></li>
+                        <li><a href="Auth/Register.html">Daftar</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 TeamLab. Connect Skills, Build Teams.</p>
+                <div class="footer-legal">
+                    <button type="button" class="footer-legal-btn" data-legal="privacy">Kebijakan Privasi</button>
+                    <button type="button" class="footer-legal-btn" data-legal="terms">Syarat &amp; Ketentuan</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Legal Info Dialog -->
+    <dialog id="legal-dialog" class="legal-modal" aria-labelledby="legal-dialog-title">
+        <div class="legal-modal-header">
+            <h3 id="legal-dialog-title">Informasi</h3>
+            <button type="button" id="legal-dialog-close" class="legal-modal-close" aria-label="Tutup dialog">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+        </div>
+        <p id="legal-dialog-body" class="legal-modal-body"></p>
+    </dialog>
+
+    <script type="module" src="js/landing.js"></script>
 </body>
 </html>
