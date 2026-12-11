@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1262 1123" width="1262" height="1123" font-family="'Inter', 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <filter id="nodeShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+    <marker id="arrow-normal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-yes" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#249C55"/>
+    </marker>
+    <marker id="arrow-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DB4260"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="1258" height="1119" rx="16" ry="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <g transform="translate(-74, -69)">
+    <g id="edges">
+    <g id="edge-start-get_dash">
+      <path d="M 680 153 L 680 185" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-get_dash-calc_sum">
+      <path d="M 680 233 L 680 265" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-calc_sum-get_notif">
+      <path d="M 680 319 L 680 350" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-get_notif-show_dash">
+      <path d="M 680 398 L 680 430" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-show_dash-has_notif">
+      <path d="M 680 482 L 680 515" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-has_notif-other_menu">
+      <path d="M 565 562 L 400 562" fill="none" stroke="#DB4260" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-no)"/>
+      <rect x="457" y="540" width="51" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="482.5" y="550" text-anchor="middle" dominant-baseline="central" fill="#DB4260" font-size="11.5" font-weight="700">TIDAK</text>
+    </g>
+    <g id="edge-other_menu-pick_menu">
+      <path d="M 285 609 L 285 665" fill="none" stroke="#249C55" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-yes)"/>
+      <rect x="289" y="627" width="36" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="307" y="637" text-anchor="middle" dominant-baseline="central" fill="#249C55" font-size="11.5" font-weight="700">YA</text>
+    </g>
+    <g id="edge-pick_menu-end">
+      <path d="M 285 717 L 285 760" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-other_menu-show_dash">
+      <path d="M 285 515 L 285 456 L 575 456" fill="none" stroke="#DB4260" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-no)"/>
+      <rect x="374.5" y="446" width="51" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="400" y="456" text-anchor="middle" dominant-baseline="central" fill="#DB4260" font-size="11.5" font-weight="700">TIDAK</text>
+    </g>
+    <g id="edge-has_notif-pick_notif">
+      <path d="M 680 609 L 680 645" fill="none" stroke="#249C55" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-yes)"/>
+      <rect x="684" y="617" width="36" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="702" y="627" text-anchor="middle" dominant-baseline="central" fill="#249C55" font-size="11.5" font-weight="700">YA</text>
+    </g>
+    <g id="edge-pick_notif-id_notif">
+      <path d="M 680 695 L 680 725" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-id_notif-notif_type">
+      <path d="M 680 777 L 680 805" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-notif_type-b1">
+      <path d="M 565 850 L 205 850 L 205 935" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+      <rect x="359.5" y="828" width="51" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="385" y="838" text-anchor="middle" dominant-baseline="central" fill="#334155" font-size="11.5" font-weight="700">Masuk</text>
+    </g>
+    <g id="edge-notif_type-b2">
+      <path d="M 565 850 L 440 850 L 440 935" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+      <rect x="438.4" y="868" width="73.2" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="475" y="878" text-anchor="middle" dominant-baseline="central" fill="#334155" font-size="11.5" font-weight="700">Diterima</text>
+    </g>
+    <g id="edge-notif_type-b3">
+      <path d="M 680 895 L 680 935" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+      <rect x="647.1" y="902" width="65.80000000000001" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="680" y="912" text-anchor="middle" dominant-baseline="central" fill="#334155" font-size="11.5" font-weight="700">Ditolak</text>
+    </g>
+    <g id="edge-notif_type-b4">
+      <path d="M 795 850 L 920 850 L 920 935" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+      <rect x="848.4" y="868" width="73.2" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="885" y="878" text-anchor="middle" dominant-baseline="central" fill="#334155" font-size="11.5" font-weight="700">Undangan</text>
+    </g>
+    <g id="edge-notif_type-b5">
+      <path d="M 795 850 L 1155 850 L 1155 935" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+      <rect x="934.7" y="828" width="80.60000000000001" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="975" y="838" text-anchor="middle" dominant-baseline="central" fill="#334155" font-size="11.5" font-weight="700">Bergabung</text>
+    </g>
+    <g id="edge-b1-show_detail">
+      <path d="M 205 981 L 205 1056 L 560 1056" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-b2-show_detail">
+      <path d="M 440 981 L 440 1005 L 525 1005 L 525 1056 L 560 1056" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-b3-show_detail">
+      <path d="M 680 981 L 680 1030" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-b4-show_detail">
+      <path d="M 920 981 L 920 1005 L 835 1005 L 835 1056 L 800 1056" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-b5-show_detail">
+      <path d="M 1155 981 L 1155 1056 L 800 1056" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-show_detail-upd_notif">
+      <path d="M 680 1082 L 680 1108" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-upd_notif-show_dash">
+      <path d="M 795 1132 L 1300 1132 L 1300 456 L 785 456" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+      <rect x="1129" y="750" width="162" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="1210" y="760" text-anchor="middle" dominant-baseline="central" fill="#334155" font-size="11.5" font-weight="700">Kembali ke Dashboard</text>
+    </g>
+    </g>
+
+    <g id="nodes">
+    <g id="node-start">
+      <ellipse cx="680" cy="129" rx="80" ry="24" fill="#101A30" stroke="#101A30" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="680" y="129" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="13" font-weight="700">Start</text>
+    </g>
+    <g id="node-get_dash">
+      <rect x="575" y="185" width="210" height="48" rx="4" ry="4" fill="#E0F0FF" stroke="#2685C5" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="680" y="209" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Ambil Data Dashboard</text>
+    </g>
+    <g id="node-calc_sum">
+      <rect x="575" y="265" width="210" height="54" rx="4" ry="4" fill="#E0F0FF" stroke="#2685C5" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="680" y="284" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Hitung Ringkasan</text>
+      <text x="680" y="300" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Tim &amp; Lamaran</text>
+    </g>
+    <g id="node-get_notif">
+      <rect x="575" y="350" width="210" height="48" rx="4" ry="4" fill="#E0F0FF" stroke="#2685C5" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="680" y="374" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Ambil Data Notifikasi</text>
+    </g>
+    <g id="node-show_dash">
+      <polygon points="585,430 795,430 775,482 565,482" fill="#D5F8F1" stroke="#0F9688" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="680" y="456" text-anchor="middle" dominant-baseline="central" fill="#124E4A" font-size="13" font-weight="600">Tampilkan Dashboard</text>
+    </g>
+    <g id="node-has_notif">
+      <polygon points="680,515 795,562 680,609 565,562" fill="#FFF1C9" stroke="#D99420" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="680" y="554" text-anchor="middle" dominant-baseline="central" fill="#80500C" font-size="12.5" font-weight="700">Ada Notifikasi</text>
+      <text x="680" y="570" text-anchor="middle" dominant-baseline="central" fill="#80500C" font-size="12.5" font-weight="700">yang Dipilih?</text>
+    </g>
+    <g id="node-other_menu">
+      <polygon points="285,515 400,562 285,609 170,562" fill="#FFF1C9" stroke="#D99420" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="285" y="554" text-anchor="middle" dominant-baseline="central" fill="#80500C" font-size="12.5" font-weight="700">Pengguna Memilih</text>
+      <text x="285" y="570" text-anchor="middle" dominant-baseline="central" fill="#80500C" font-size="12.5" font-weight="700">Menu Lain?</text>
+    </g>
+    <g id="node-pick_menu">
+      <polygon points="190,665 400,665 380,717 170,717" fill="#D5F8F1" stroke="#0F9688" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="285" y="691" text-anchor="middle" dominant-baseline="central" fill="#124E4A" font-size="13" font-weight="600">Pilih Menu Navigasi</text>
+    </g>
+    <g id="node-end">
+      <ellipse cx="285" cy="784" rx="80" ry="24" fill="#101A30" stroke="#101A30" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="285" y="784" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="13" font-weight="700">End</text>
+    </g>
+    <g id="node-pick_notif">
+      <polygon points="585,645 795,645 775,695 565,695" fill="#D5F8F1" stroke="#0F9688" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="680" y="670" text-anchor="middle" dominant-baseline="central" fill="#124E4A" font-size="13" font-weight="600">Pilih Notifikasi</text>
+    </g>
+    <g id="node-id_notif">
+      <rect x="575" y="725" width="210" height="52" rx="4" ry="4" fill="#E0F0FF" stroke="#2685C5" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="680" y="743" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Identifikasi Jenis</text>
+      <text x="680" y="759" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Notifikasi</text>
+    </g>
+    <g id="node-notif_type">
+      <polygon points="680,805 795,850 680,895 565,850" fill="#FFF1C9" stroke="#D99420" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="680" y="850" text-anchor="middle" dominant-baseline="central" fill="#80500C" font-size="12.5" font-weight="700">Jenis Notifikasi?</text>
+    </g>
+    <g id="node-b1">
+      <rect x="110" y="935" width="190" height="46" rx="4" ry="4" fill="#E0F0FF" stroke="#2685C5" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="205" y="958" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Lamaran Masuk</text>
+    </g>
+    <g id="node-b2">
+      <rect x="345" y="935" width="190" height="46" rx="4" ry="4" fill="#E0F0FF" stroke="#2685C5" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="440" y="958" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Lamaran Diterima</text>
+    </g>
+    <g id="node-b3">
+      <rect x="585" y="935" width="190" height="46" rx="4" ry="4" fill="#E0F0FF" stroke="#2685C5" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="680" y="958" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Lamaran Ditolak</text>
+    </g>
+    <g id="node-b4">
+      <rect x="825" y="935" width="190" height="46" rx="4" ry="4" fill="#E0F0FF" stroke="#2685C5" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="920" y="958" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Undangan Tim</text>
+    </g>
+    <g id="node-b5">
+      <rect x="1060" y="935" width="190" height="46" rx="4" ry="4" fill="#E0F0FF" stroke="#2685C5" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="1155" y="958" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Anggota Bergabung</text>
+    </g>
+    <g id="node-show_detail">
+      <polygon points="570,1030 810,1030 790,1082 550,1082" fill="#D5F8F1" stroke="#0F9688" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="680" y="1056" text-anchor="middle" dominant-baseline="central" fill="#124E4A" font-size="13" font-weight="600">Tampilkan Detail Aktivitas</text>
+    </g>
+    <g id="node-upd_notif">
+      <rect x="565" y="1108" width="230" height="48" rx="4" ry="4" fill="#DDF8E6" stroke="#249C55" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="680" y="1132" text-anchor="middle" dominant-baseline="central" fill="#176A38" font-size="13" font-weight="600">Perbarui Status Notifikasi</text>
+    </g>
+    </g>
+  </g>
+</svg>

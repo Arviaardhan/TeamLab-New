@@ -1,0 +1,81 @@
+@startuml 01-general-use-case
+title General Use Case Diagram: Sistem TeamLab
+left to right direction
+skinparam actorStyle stickman
+
+actor "Mahasiswa" as mahasiswa
+actor "Ketua Tim" as ketua_tim
+
+rectangle "TeamLab — Platform Kolaborasi Mahasiswa" {
+  usecase "Register" as register
+  usecase "Login" as login
+  usecase "Logout" as logout
+  usecase "Melihat Profil" as view_prof
+  usecase "Mengelola Profil" as edit_prof
+  usecase "Mengelola Skill" as edit_skill
+  usecase "Melihat Daftar Tim" as list_team
+  usecase "Mencari Tim" as search_team
+  usecase "Memfilter Tim" as filter_team
+  usecase "Melihat Detail Tim" as detail_team
+  usecase "Mengirim Lamaran" as send_app
+  usecase "Melihat Lamaran Saya" as my_app
+  usecase "Melihat Status Lamaran" as app_status
+  usecase "Melihat Dashboard" as dash
+  usecase "Melihat Ringkasan Tim" as sum_team
+  usecase "Melihat Notifikasi" as notif
+  usecase "Membuat Tim" as create_team
+  usecase "Mengelola Informasi Tim" as edit_team
+  usecase "Mengelola Posisi dan Skill" as edit_pos
+  usecase "Melihat Anggota Tim" as view_mem
+  usecase "Melihat Lamaran Masuk" as view_in_app
+  usecase "Menerima Lamaran" as acc_app
+  usecase "Menolak Lamaran" as rej_app
+  usecase "Mengatur Anggota" as manage_mem
+  usecase "Menempatkan Anggota ke Posisi" as place_mem
+  usecase "Mengelola Waiting List" as manage_wl
+  usecase "Melihat Dashboard Ketua Tim" as dash_lead
+  usecase "Melihat Aktivitas Tim" as act_team
+  usecase "Melihat Profil Mahasiswa" as view_tal
+  usecase "Mencari Mahasiswa" as search_tal
+  usecase "Mengundang Kandidat" as invite_cand
+}
+
+mahasiswa -- register
+mahasiswa -- login
+mahasiswa -- logout
+mahasiswa -- view_prof
+mahasiswa -- edit_prof
+mahasiswa -- list_team
+mahasiswa -- detail_team
+mahasiswa -- send_app
+mahasiswa -- my_app
+mahasiswa -- dash
+mahasiswa -- view_tal
+ketua_tim -- register
+ketua_tim -- login
+ketua_tim -- logout
+ketua_tim -- create_team
+ketua_tim -- edit_team
+ketua_tim -- view_mem
+ketua_tim -- view_in_app
+ketua_tim -- manage_mem
+ketua_tim -- dash_lead
+ketua_tim -- search_tal
+ketua_tim -- invite_cand
+register ..> login : <<extend>> [belum punya akun]
+edit_skill ..> edit_prof : <<extend>>
+search_team ..> list_team : <<extend>>
+filter_team ..> list_team : <<extend>>
+my_app ..> app_status : <<include>>
+dash ..> sum_team : <<include>>
+dash ..> notif : <<include>>
+create_team ..> edit_pos : <<include>>
+edit_team ..> edit_pos : <<include>>
+acc_app ..> view_in_app : <<extend>>
+rej_app ..> view_in_app : <<extend>>
+manage_mem ..> place_mem : <<include>>
+manage_wl ..> manage_mem : <<extend>>
+dash_lead ..> act_team : <<include>>
+search_tal ..> view_tal : <<include>>
+invite_cand ..> view_tal : <<include>>
+@enduml

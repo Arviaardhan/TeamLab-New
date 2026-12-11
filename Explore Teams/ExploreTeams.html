@@ -1,15 +1,186 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Explore Teams - TeamLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="Explore Teams Style/ExploreTeams.css">
 </head>
-<body>
-    <!-- Halaman Pencarian Tim Lomba (Explore Teams) TeamLab -->
 
-    <script src="../js/supabase.js"></script>
-    <script src="../js/exploreTeams.js"></script>
+<body>
+    <!-- NAVBAR -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="../index.html" class="brand" aria-label="TeamLab Beranda">
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="../Auth/Auth%20Style/assets/logo-teamlab.png" alt="">
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">Team<span>Lab</span></span>
+                    <span class="brand-tagline">Connect Skills, Build Teams</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="ExploreTeams.html" class="nav-link active" aria-current="page">Explore</a>
+                <a href="../Create%20Team/CreateTeam.html" class="nav-link">Create Team</a>
+                <a href="../Dashboard/Dashboard.html" class="nav-link">Dashboard</a>
+                <a href="../Auth/Profile.html" class="nav-link">Profile</a>
+            </nav>
+
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Buka menu navigasi"
+                aria-expanded="false" aria-controls="mobile-nav">
+                <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <line x1="4" y1="6" x2="20" y2="6" />
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                    <line x1="4" y1="18" x2="20" y2="18" />
+                </svg>
+                <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+        </div>
+
+        <nav id="mobile-nav" class="mobile-nav" aria-label="Navigasi mobile" aria-hidden="true">
+            <div class="mobile-nav-inner">
+                <div class="mobile-nav-content">
+                    <a href="../index.html" class="mobile-nav-link">Home</a>
+                    <a href="ExploreTeams.html" class="mobile-nav-link active">Explore</a>
+                    <a href="../Create%20Team/CreateTeam.html" class="mobile-nav-link">Create Team</a>
+                    <a href="../Dashboard/Dashboard.html" class="mobile-nav-link">Dashboard</a>
+                    <a href="../Auth/Profile.html" class="mobile-nav-link">Profile</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <div id="auth-guard-status" class="status-banner" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="auth-guard-text">Memeriksa sesi login...</span>
+        </div>
+
+        <section id="explore-teams-app" hidden>
+            <div class="explore-header">
+                <div>
+                    <h1>Explore Teams</h1>
+                    <p>Temukan tim kompetisi yang sedang mencari anggota sesuai skill dan minatmu.</p>
+                </div>
+                <a href="../Create%20Team/CreateTeam.html" class="btn btn-primary">+ Create Team</a>
+            </div>
+
+            <!-- SEARCH & FILTER -->
+            <div class="filter-bar">
+                <div class="search-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="search" id="explore-search"
+                        placeholder="Cari kompetisi, nama tim, posisi, atau skill...">
+                </div>
+                <button type="button" id="filter-toggle-btn" class="btn-filter-toggle" title="Tampilkan panel filter" aria-expanded="false" aria-controls="explore-filter-panel">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="21" y1="4" x2="14" y2="4"></line>
+                        <line x1="10" y1="4" x2="3" y2="4"></line>
+                        <line x1="21" y1="12" x2="12" y2="12"></line>
+                        <line x1="8" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="20" x2="16" y2="20"></line>
+                        <line x1="12" y1="20" x2="3" y2="20"></line>
+                        <line x1="14" y1="2" x2="14" y2="6"></line>
+                        <line x1="8" y1="10" x2="8" y2="14"></line>
+                        <line x1="16" y1="18" x2="16" y2="22"></line>
+                    </svg>
+                    <span>Filters</span>
+                    <span id="filter-active-count" class="filter-count-badge" hidden>0</span>
+                </button>
+            </div>
+
+            <div id="filter-backdrop" class="filter-backdrop" hidden></div>
+
+            <div id="explore-body" class="explore-body">
+                <aside id="explore-filter-panel" class="filter-sidebar" aria-label="Filter tim">
+                    <div class="filter-sidebar-head">
+                        <h3>Filters</h3>
+                        <div class="filter-head-actions">
+                            <button type="button" id="filter-reset-btn" class="filter-reset-btn" hidden>Reset</button>
+                            <button type="button" id="filter-collapse-btn" class="filter-collapse-btn" title="Sembunyikan Filter" aria-label="Sembunyikan panel filter">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="9" y1="3" x2="9" y2="21"></line>
+                                    <path d="m16 15-3-3 3-3"></path>
+                                </svg>
+                            </button>
+                            <button type="button" id="filter-close-btn" class="filter-close-btn" aria-label="Tutup filter">×</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-sidebar-body">
+                        <div id="fg-category" class="filter-group">
+                            <h4>Category</h4>
+                            <div id="filter-category-list" class="filter-check-list"></div>
+                        </div>
+
+                        <div id="fg-skills" class="filter-group">
+                            <h4>Skills Needed</h4>
+                            <div id="filter-skill-list" class="filter-chip-list"></div>
+                        </div>
+
+                        <div id="fg-roles" class="filter-group">
+                            <h4>Role Needed</h4>
+                            <div id="filter-role-list" class="filter-chip-list"></div>
+                        </div>
+
+                        <div id="fg-university" class="filter-group">
+                            <h4>University</h4>
+                            <div id="filter-university-list" class="filter-check-list"></div>
+                        </div>
+
+                        <div id="fg-availability" class="filter-group">
+                            <h4>Team Availability</h4>
+                            <label class="filter-cat-option">
+                                <input type="checkbox" id="filter-available-only">
+                                <span>Hanya tim dengan slot terbuka</span>
+                            </label>
+                        </div>
+
+                        <div id="fg-deadline" class="filter-group">
+                            <h4>Application Deadline</h4>
+                            <div id="filter-deadline-list" class="filter-check-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="filter-drawer-footer">
+                        <button type="button" id="filter-drawer-reset" class="btn btn-secondary">Reset</button>
+                        <button type="button" id="filter-drawer-apply" class="btn btn-primary">Apply Filters</button>
+                    </div>
+                </aside>
+
+                <div class="explore-results">
+                    <p id="explore-teams-count" class="teams-count" hidden></p>
+                    <div id="active-filters-bar" class="active-filters-bar" hidden></div>
+                    <div id="explore-feedback" class="empty-state" hidden></div>
+                    <div id="teams-grid" class="teams-grid"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../js/exploreTeams.js"></script>
 </body>
+
 </html>
