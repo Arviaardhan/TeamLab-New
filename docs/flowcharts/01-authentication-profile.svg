@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1297 1616" width="1297" height="1616" font-family="'Inter', 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <filter id="nodeShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+    <marker id="arrow-normal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-yes" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#249C55"/>
+    </marker>
+    <marker id="arrow-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DB4260"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="1293" height="1612" rx="16" ry="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <g transform="translate(-4, -69)">
+    <g id="edges">
+    <g id="edge-start-open_web">
+      <path d="M 660 153 L 660 185" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-open_web-has_acc">
+      <path d="M 660 237 L 660 270" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-has_acc-in_reg">
+      <path d="M 545 318 L 380 318" fill="none" stroke="#DB4260" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-no)"/>
+      <rect x="442.5" y="290" width="51" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="468" y="300" text-anchor="middle" dominant-baseline="central" fill="#DB4260" font-size="11.5" font-weight="700">TIDAK</text>
+    </g>
+    <g id="edge-in_reg-val_reg">
+      <path d="M 275 344 L 275 385" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-val_reg-reg_valid">
+      <path d="M 275 437 L 275 472" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-reg_valid-err_reg_val">
+      <path d="M 380 517 L 440 517" fill="none" stroke="#DB4260" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-no)"/>
+      <rect x="384.5" y="495" width="51" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="410" y="505" text-anchor="middle" dominant-baseline="central" fill="#DB4260" font-size="11.5" font-weight="700">TIDAK</text>
+    </g>
+    <g id="edge-err_reg_val-in_reg">
+      <path d="M 525 491 L 525 330 L 405 330 L 405 318 L 380 318" fill="none" stroke="#DB4260" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-no)"/>
+      <rect x="428.4" y="306" width="73.2" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="465" y="316" text-anchor="middle" dominant-baseline="central" fill="#DB4260" font-size="11.5" font-weight="700">Perbaiki</text>
+    </g>
+    <g id="edge-reg_valid-reg_supa">
+      <path d="M 275 562 L 275 600" fill="none" stroke="#249C55" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-yes)"/>
+      <rect x="279" y="571" width="36" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="297" y="581" text-anchor="middle" dominant-baseline="central" fill="#249C55" font-size="11.5" font-weight="700">YA</text>
+    </g>
+    <g id="edge-reg_supa-reg_ok">
+      <path d="M 275 654 L 275 690" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-reg_ok-err_reg_supa">
+      <path d="M 380 737 L 440 737" fill="none" stroke="#DB4260" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-no)"/>
+      <rect x="384.5" y="715" width="51" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="410" y="725" text-anchor="middle" dominant-baseline="central" fill="#DB4260" font-size="11.5" font-weight="700">TIDAK</text>
+    </g>
+    <g id="edge-err_reg_supa-in_reg">
+      <path d="M 525 711 L 525 670 L 95 670 L 95 318 L 170 318" fill="none" stroke="#DB4260" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-no)"/>
+      <rect x="65.8" y="485" width="58.400000000000006" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="95" y="495" text-anchor="middle" dominant-baseline="central" fill="#DB4260" font-size="11.5" font-weight="700">Ulangi</text>
+    </g>
+    <g id="edge-reg_ok-trig_prof">
+      <path d="M 275 784 L 275 825" fill="none" stroke="#249C55" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-yes)"/>
+      <rect x="279" y="794.5" width="36" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="297" y="804.5" text-anchor="middle" dominant-baseline="central" fill="#249C55" font-size="11.5" font-weight="700">YA</text>
+    </g>
+    <g id="edge-trig_prof-ver_cred">
+      <path d="M 375 852 L 545 852" fill="none" stroke="#249C55" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-yes)"/>
+    </g>
+    <g id="edge-has_acc-in_login">
+      <path d="M 775 318 L 852.5 318 L 852.5 319 L 930 319" fill="none" stroke="#249C55" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-yes)"/>
+      <rect x="795.75" y="296" width="36" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="813.75" y="306" text-anchor="middle" dominant-baseline="central" fill="#249C55" font-size="11.5" font-weight="700">YA</text>
+    </g>
+    <g id="edge-in_login-ver_cred">
+      <path d="M 1035 346 L 1035 852 L 775 852" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-ver_cred-login_ok">
+      <path d="M 660 879 L 660 915" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-login_ok-err_login">
+      <path d="M 770 961 L 945 961" fill="none" stroke="#DB4260" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-no)"/>
+      <rect x="832" y="939" width="51" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="857.5" y="949" text-anchor="middle" dominant-baseline="central" fill="#DB4260" font-size="11.5" font-weight="700">TIDAK</text>
+    </g>
+    <g id="edge-err_login-in_login">
+      <path d="M 1125 961 L 1210 961 L 1210 319 L 1140 319" fill="none" stroke="#DB4260" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-no)"/>
+      <rect x="1162.3" y="630" width="95.4" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="1210" y="640" text-anchor="middle" dominant-baseline="central" fill="#DB4260" font-size="11.5" font-weight="700">Retry Login</text>
+    </g>
+    <g id="edge-login_ok-get_sess">
+      <path d="M 660 1007 L 660 1045" fill="none" stroke="#249C55" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-yes)"/>
+      <rect x="664" y="1016" width="36" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="682" y="1026" text-anchor="middle" dominant-baseline="central" fill="#249C55" font-size="11.5" font-weight="700">YA</text>
+    </g>
+    <g id="edge-get_sess-get_prof">
+      <path d="M 660 1093 L 660 1125" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-get_prof-prof_found">
+      <path d="M 660 1173 L 660 1205" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-prof_found-err_notfound">
+      <path d="M 770 1251 L 852.5 1251 L 852.5 1252 L 935 1252" fill="none" stroke="#DB4260" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-no)"/>
+      <rect x="785.75" y="1229" width="51" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="811.25" y="1239" text-anchor="middle" dominant-baseline="central" fill="#DB4260" font-size="11.5" font-weight="700">TIDAK</text>
+    </g>
+    <g id="edge-err_notfound-end">
+      <path d="M 1035 1279 L 1035 1410 L 940 1410 L 940 1476" fill="none" stroke="#DB4260" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-no)"/>
+    </g>
+    <g id="edge-prof_found-prof_complete">
+      <path d="M 660 1297 L 660 1330" fill="none" stroke="#249C55" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-yes)"/>
+      <rect x="664" y="1303.5" width="36" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="682" y="1313.5" text-anchor="middle" dominant-baseline="central" fill="#249C55" font-size="11.5" font-weight="700">YA</text>
+    </g>
+    <g id="edge-prof_complete-go_dash">
+      <path d="M 660 1422 L 660 1475" fill="none" stroke="#249C55" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-yes)"/>
+      <rect x="664" y="1438.5" width="36" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="682" y="1448.5" text-anchor="middle" dominant-baseline="central" fill="#249C55" font-size="11.5" font-weight="700">YA</text>
+    </g>
+    <g id="edge-prof_complete-in_prof">
+      <path d="M 550 1376 L 462.5 1376 L 462.5 1377 L 375 1377" fill="none" stroke="#DB4260" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-no)"/>
+      <rect x="480.75" y="1354" width="51" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="506.25" y="1364" text-anchor="middle" dominant-baseline="central" fill="#DB4260" font-size="11.5" font-weight="700">TIDAK</text>
+    </g>
+    <g id="edge-in_prof-save_prof">
+      <path d="M 275 1404 L 275 1440" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-save_prof-save_ok">
+      <path d="M 275 1494 L 275 1525" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-normal)"/>
+    </g>
+    <g id="edge-save_ok-err_prof">
+      <path d="M 380 1571 L 430 1571" fill="none" stroke="#DB4260" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-no)"/>
+      <rect x="379.5" y="1549" width="51" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="405" y="1559" text-anchor="middle" dominant-baseline="central" fill="#DB4260" font-size="11.5" font-weight="700">GAGAL</text>
+    </g>
+    <g id="edge-err_prof-in_prof">
+      <path d="M 512.5 1545 L 512 1512 L 110 1512 L 110 1377 L 175 1377" fill="none" stroke="#DB4260" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-no)"/>
+      <rect x="73.4" y="1435" width="73.2" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="110" y="1445" text-anchor="middle" dominant-baseline="central" fill="#DB4260" font-size="11.5" font-weight="700">Perbaiki</text>
+    </g>
+    <g id="edge-save_ok-go_dash">
+      <path d="M 275 1617 L 275 1635 L 660 1635 L 660 1525" fill="none" stroke="#249C55" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-yes)"/>
+      <rect x="428.4" y="1625" width="73.2" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="465" y="1635" text-anchor="middle" dominant-baseline="central" fill="#249C55" font-size="11.5" font-weight="700">BERHASIL</text>
+    </g>
+    <g id="edge-go_dash-end">
+      <path d="M 760 1500 L 860 1500" fill="none" stroke="#249C55" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-yes)"/>
+    </g>
+    </g>
+
+    <g id="nodes">
+    <g id="node-start">
+      <ellipse cx="660" cy="129" rx="80" ry="24" fill="#101A30" stroke="#101A30" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="660" y="129" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="13" font-weight="700">Start</text>
+    </g>
+    <g id="node-open_web">
+      <polygon points="560,185 780,185 760,237 540,237" fill="#D5F8F1" stroke="#0F9688" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="660" y="211" text-anchor="middle" dominant-baseline="central" fill="#124E4A" font-size="13" font-weight="600">Buka Website TeamLab</text>
+    </g>
+    <g id="node-has_acc">
+      <polygon points="660,270 775,318 660,366 545,318" fill="#FFF1C9" stroke="#D99420" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="660" y="310" text-anchor="middle" dominant-baseline="central" fill="#80500C" font-size="12.5" font-weight="700">Sudah Memiliki</text>
+      <text x="660" y="326" text-anchor="middle" dominant-baseline="central" fill="#80500C" font-size="12.5" font-weight="700">Akun?</text>
+    </g>
+    <g id="node-in_reg">
+      <polygon points="180,292 390,292 370,344 160,344" fill="#D5F8F1" stroke="#0F9688" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="275" y="318" text-anchor="middle" dominant-baseline="central" fill="#124E4A" font-size="13" font-weight="600">Input Data Registrasi</text>
+    </g>
+    <g id="node-val_reg">
+      <rect x="175" y="385" width="200" height="52" rx="4" ry="4" fill="#E0F0FF" stroke="#2685C5" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="275" y="403" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Validasi Data</text>
+      <text x="275" y="419" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Registrasi</text>
+    </g>
+    <g id="node-reg_valid">
+      <polygon points="275,472 380,517 275,562 170,517" fill="#FFF1C9" stroke="#D99420" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="275" y="517" text-anchor="middle" dominant-baseline="central" fill="#80500C" font-size="12.5" font-weight="700">Data Valid?</text>
+    </g>
+    <g id="node-err_reg_val">
+      <polygon points="450,491 620,491 600,543 430,543" fill="#FFE2E6" stroke="#DB4260" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="525" y="509" text-anchor="middle" dominant-baseline="central" fill="#A51F3D" font-size="13" font-weight="600">Output Pesan</text>
+      <text x="525" y="525" text-anchor="middle" dominant-baseline="central" fill="#A51F3D" font-size="13" font-weight="600">Kesalahan</text>
+    </g>
+    <g id="node-reg_supa">
+      <rect x="175" y="600" width="200" height="54" rx="4" ry="4" fill="#E0F0FF" stroke="#2685C5" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="275" y="619" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Registrasi</text>
+      <text x="275" y="635" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Supabase Auth</text>
+    </g>
+    <g id="node-reg_ok">
+      <polygon points="275,690 380,737 275,784 170,737" fill="#FFF1C9" stroke="#D99420" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="275" y="729" text-anchor="middle" dominant-baseline="central" fill="#80500C" font-size="12.5" font-weight="700">Registrasi</text>
+      <text x="275" y="745" text-anchor="middle" dominant-baseline="central" fill="#80500C" font-size="12.5" font-weight="700">Berhasil?</text>
+    </g>
+    <g id="node-err_reg_supa">
+      <polygon points="450,711 620,711 600,763 430,763" fill="#FFE2E6" stroke="#DB4260" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="525" y="737" text-anchor="middle" dominant-baseline="central" fill="#A51F3D" font-size="13" font-weight="600">Output Pesan Error</text>
+    </g>
+    <g id="node-trig_prof">
+      <rect x="175" y="825" width="200" height="54" rx="4" ry="4" fill="#E0F0FF" stroke="#2685C5" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="275" y="844" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Trigger Membuat</text>
+      <text x="275" y="860" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Profil Otomatis</text>
+    </g>
+    <g id="node-in_login">
+      <polygon points="940,292 1150,292 1130,346 920,346" fill="#D5F8F1" stroke="#0F9688" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="1035" y="311" text-anchor="middle" dominant-baseline="central" fill="#124E4A" font-size="13" font-weight="600">Input Email &amp;</text>
+      <text x="1035" y="327" text-anchor="middle" dominant-baseline="central" fill="#124E4A" font-size="13" font-weight="600">Password</text>
+    </g>
+    <g id="node-ver_cred">
+      <rect x="545" y="825" width="230" height="54" rx="4" ry="4" fill="#E0F0FF" stroke="#2685C5" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="660" y="844" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Verifikasi Kredensial</text>
+      <text x="660" y="860" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Supabase Auth</text>
+    </g>
+    <g id="node-login_ok">
+      <polygon points="660,915 770,961 660,1007 550,961" fill="#FFF1C9" stroke="#D99420" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="660" y="961" text-anchor="middle" dominant-baseline="central" fill="#80500C" font-size="12.5" font-weight="700">Login Berhasil?</text>
+    </g>
+    <g id="node-err_login">
+      <polygon points="955,935 1135,935 1115,987 935,987" fill="#FFE2E6" stroke="#DB4260" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="1035" y="953" text-anchor="middle" dominant-baseline="central" fill="#A51F3D" font-size="13" font-weight="600">Output Pesan</text>
+      <text x="1035" y="969" text-anchor="middle" dominant-baseline="central" fill="#A51F3D" font-size="13" font-weight="600">Login Gagal</text>
+    </g>
+    <g id="node-get_sess">
+      <rect x="560" y="1045" width="200" height="48" rx="4" ry="4" fill="#E0F0FF" stroke="#2685C5" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="660" y="1069" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Ambil Session</text>
+    </g>
+    <g id="node-get_prof">
+      <rect x="560" y="1125" width="200" height="48" rx="4" ry="4" fill="#E0F0FF" stroke="#2685C5" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="660" y="1149" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Get Profile</text>
+    </g>
+    <g id="node-prof_found">
+      <polygon points="660,1205 770,1251 660,1297 550,1251" fill="#FFF1C9" stroke="#D99420" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="660" y="1243" text-anchor="middle" dominant-baseline="central" fill="#80500C" font-size="12.5" font-weight="700">Profil</text>
+      <text x="660" y="1259" text-anchor="middle" dominant-baseline="central" fill="#80500C" font-size="12.5" font-weight="700">Ditemukan?</text>
+    </g>
+    <g id="node-err_notfound">
+      <polygon points="945,1225 1145,1225 1125,1279 925,1279" fill="#FFE2E6" stroke="#DB4260" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="1035" y="1244" text-anchor="middle" dominant-baseline="central" fill="#A51F3D" font-size="13" font-weight="600">Output Pesan Profil</text>
+      <text x="1035" y="1260" text-anchor="middle" dominant-baseline="central" fill="#A51F3D" font-size="13" font-weight="600">Tidak Ditemukan</text>
+    </g>
+    <g id="node-prof_complete">
+      <polygon points="660,1330 770,1376 660,1422 550,1376" fill="#FFF1C9" stroke="#D99420" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="660" y="1368" text-anchor="middle" dominant-baseline="central" fill="#80500C" font-size="12.5" font-weight="700">Profil Sudah</text>
+      <text x="660" y="1384" text-anchor="middle" dominant-baseline="central" fill="#80500C" font-size="12.5" font-weight="700">Lengkap?</text>
+    </g>
+    <g id="node-in_prof">
+      <polygon points="185,1350 385,1350 365,1404 165,1404" fill="#D5F8F1" stroke="#0F9688" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="275" y="1369" text-anchor="middle" dominant-baseline="central" fill="#124E4A" font-size="13" font-weight="600">Input Informasi</text>
+      <text x="275" y="1385" text-anchor="middle" dominant-baseline="central" fill="#124E4A" font-size="13" font-weight="600">Profil &amp; Skill</text>
+    </g>
+    <g id="node-save_prof">
+      <rect x="175" y="1440" width="200" height="54" rx="4" ry="4" fill="#E0F0FF" stroke="#2685C5" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="275" y="1459" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Validasi &amp; Simpan</text>
+      <text x="275" y="1475" text-anchor="middle" dominant-baseline="central" fill="#17466B" font-size="13" font-weight="600">Profil</text>
+    </g>
+    <g id="node-save_ok">
+      <polygon points="275,1525 380,1571 275,1617 170,1571" fill="#FFF1C9" stroke="#D99420" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="275" y="1563" text-anchor="middle" dominant-baseline="central" fill="#80500C" font-size="12.5" font-weight="700">Berhasil</text>
+      <text x="275" y="1579" text-anchor="middle" dominant-baseline="central" fill="#80500C" font-size="12.5" font-weight="700">Disimpan?</text>
+    </g>
+    <g id="node-err_prof">
+      <polygon points="440,1545 605,1545 585,1597 420,1597" fill="#FFE2E6" stroke="#DB4260" stroke-width="2" stroke-linejoin="round" filter="url(#nodeShadow)"/>
+      <text x="512.5" y="1563" text-anchor="middle" dominant-baseline="central" fill="#A51F3D" font-size="13" font-weight="600">Output Pesan</text>
+      <text x="512.5" y="1579" text-anchor="middle" dominant-baseline="central" fill="#A51F3D" font-size="13" font-weight="600">Kesalahan</text>
+    </g>
+    <g id="node-go_dash">
+      <rect x="560" y="1475" width="200" height="50" rx="4" ry="4" fill="#DDF8E6" stroke="#249C55" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="660" y="1500" text-anchor="middle" dominant-baseline="central" fill="#176A38" font-size="13" font-weight="600">Masuk Dashboard</text>
+    </g>
+    <g id="node-end">
+      <ellipse cx="940" cy="1500" rx="80" ry="24" fill="#101A30" stroke="#101A30" stroke-width="2" filter="url(#nodeShadow)"/>
+      <text x="940" y="1500" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="13" font-weight="700">End</text>
+    </g>
+    </g>
+  </g>
+</svg>

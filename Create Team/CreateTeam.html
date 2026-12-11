@@ -1,15 +1,455 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Team - TeamLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="Create Team Style/CreateTeam.css">
 </head>
-<body>
-    <!-- Halaman Buat Tim Baru (Create Team) TeamLab -->
 
-    <script src="../js/supabase.js"></script>
-    <script src="../js/createTeam.js"></script>
+<body>
+    <!-- NAVBAR -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="../index.html" class="brand" aria-label="TeamLab Beranda">
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="../Auth/Auth%20Style/assets/logo-teamlab.png" alt="">
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">Team<span>Lab</span></span>
+                    <span class="brand-tagline">Connect Skills, Build Teams</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../Explore%20Teams/ExploreTeams.html" class="nav-link">Explore</a>
+                <a href="CreateTeam.html" class="nav-link active" aria-current="page">Create Team</a>
+                <a href="../Dashboard/Dashboard.html" class="nav-link">Dashboard</a>
+                <a href="../Auth/Profile.html" class="nav-link">Profile</a>
+            </nav>
+
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Buka menu navigasi"
+                aria-expanded="false" aria-controls="mobile-nav">
+                <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <line x1="4" y1="6" x2="20" y2="6" />
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                    <line x1="4" y1="18" x2="20" y2="18" />
+                </svg>
+                <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+        </div>
+
+        <nav id="mobile-nav" class="mobile-nav" aria-label="Navigasi mobile" aria-hidden="true">
+            <div class="mobile-nav-inner">
+                <div class="mobile-nav-content">
+                    <a href="../index.html" class="mobile-nav-link">Home</a>
+                    <a href="../Explore%20Teams/ExploreTeams.html" class="mobile-nav-link">Explore</a>
+                    <a href="CreateTeam.html" class="mobile-nav-link active">Create Team</a>
+                    <a href="../Dashboard/Dashboard.html" class="mobile-nav-link">Dashboard</a>
+                    <a href="../Auth/Profile.html" class="mobile-nav-link">Profile</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <!-- SESSION GUARD STATUS -->
+        <div id="auth-guard-status" class="status-banner" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="auth-guard-text">Memeriksa sesi login...</span>
+        </div>
+
+        <!-- CREATE TEAM WIZARD -->
+        <section id="create-team-app" class="wizard-shell" hidden>
+            <div class="page-header">
+                <h1>Create Recruitment</h1>
+                <p>Bentuk tim kompetisi impianmu dalam 4 langkah mudah dan terstruktur.</p>
+            </div>
+
+            <!-- PROGRESS STEPPER -->
+            <ol id="wizard-stepper" class="stepper" aria-label="Tahapan pembuatan tim">
+                <li class="stepper-item is-active" data-step-indicator="1">
+                    <span class="stepper-circle">
+                        <svg class="step-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                            <path d="M4 22h16" />
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                        </svg>
+                        <svg class="step-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </span>
+                    <span class="stepper-label">Competition</span>
+                </li>
+                <li class="stepper-line" data-step-line="1" aria-hidden="true"></li>
+                <li class="stepper-item" data-step-indicator="2">
+                    <span class="stepper-circle">
+                        <svg class="step-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                        </svg>
+                        <svg class="step-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </span>
+                    <span class="stepper-label">Details</span>
+                </li>
+                <li class="stepper-line" data-step-line="2" aria-hidden="true"></li>
+                <li class="stepper-item" data-step-indicator="3">
+                    <span class="stepper-circle">
+                        <svg class="step-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                        <svg class="step-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </span>
+                    <span class="stepper-label">Roles</span>
+                </li>
+                <li class="stepper-line" data-step-line="3" aria-hidden="true"></li>
+                <li class="stepper-item" data-step-indicator="4">
+                    <span class="stepper-circle">
+                        <svg class="step-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="9 11 12 14 22 4" />
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                        </svg>
+                        <svg class="step-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </span>
+                    <span class="stepper-label">Review</span>
+                </li>
+            </ol>
+
+            <form id="create-team-form" class="wizard-card" novalidate>
+                <!-- STEP 1: COMPETITION -->
+                <div id="step-1" class="wizard-step">
+                    <div class="step-head">
+                        <h2>1. Competition Information</h2>
+                        <p>Lengkapi identitas tim dan informasi kompetisi yang akan diikuti.</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group span-2">
+                            <label for="team-name">Team Name <span class="req">*</span></label>
+                            <input type="text" id="team-name" name="team_name" placeholder="e.g., Garuda Innovation"
+                                maxlength="120" required>
+                            <p class="field-error" id="error-team-name" role="alert" hidden></p>
+                        </div>
+
+                        <div class="form-group span-2">
+                            <label for="competition-category">Category <span class="req">*</span></label>
+                            <select id="competition-category" name="competition_category" required>
+                                <option value="">Pilih kategori kompetisi</option>
+                            </select>
+                            <p class="field-error" id="error-competition-category" role="alert" hidden></p>
+                        </div>
+
+                        <div class="deadline-panel span-2">
+                            <div class="deadline-panel-header">
+                                <div class="deadline-panel-title">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                    <span>Jadwal &amp; Batas Waktu Rekrutmen</span>
+                                </div>
+                                <span class="deadline-timeline" id="deadline-timeline-summary">Pilih tanggal lomba &amp; batas lamaran</span>
+                            </div>
+
+                            <div class="deadline-grid">
+                                <div class="deadline-card">
+                                    <div class="form-group">
+                                        <label for="competition-deadline">Competition Deadline <span class="req">*</span></label>
+                                        <div class="date-input-wrap" data-date-wrap="competition-deadline">
+                                            <span class="date-input-icon" aria-hidden="true">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                                </svg>
+                                            </span>
+                                            <input type="date" id="competition-deadline" name="competition_deadline" required>
+                                        </div>
+                                        <div class="date-preview-row">
+                                            <span class="date-preview-pill" id="competition-deadline-preview">Belum dipilih</span>
+                                        </div>
+                                        <div class="date-presets" role="group" aria-label="Pilih cepat tanggal lomba">
+                                            <button type="button" class="preset-chip" data-comp-preset="7">+7 Hari</button>
+                                            <button type="button" class="preset-chip" data-comp-preset="14">+14 Hari</button>
+                                            <button type="button" class="preset-chip" data-comp-preset="30">+30 Hari</button>
+                                        </div>
+                                        <p class="helper-text">Batas akhir pengumpulan/pendaftaran ke penyelenggara lomba.</p>
+                                        <p class="field-error" id="error-competition-deadline" role="alert" hidden></p>
+                                    </div>
+                                </div>
+
+                                <div class="deadline-card">
+                                    <div class="form-group">
+                                        <label for="application-deadline">Application Deadline <span class="req">*</span></label>
+                                        <div class="date-input-wrap" data-date-wrap="application-deadline">
+                                            <span class="date-input-icon" aria-hidden="true">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <circle cx="12" cy="12" r="10"></circle>
+                                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                                </svg>
+                                            </span>
+                                            <input type="date" id="application-deadline" name="application_deadline" required>
+                                        </div>
+                                        <div class="date-preview-row">
+                                            <span class="date-preview-pill" id="application-deadline-preview">Belum dipilih</span>
+                                        </div>
+                                        <div class="date-presets" role="group" aria-label="Pilih cepat batas lamaran">
+                                            <button type="button" class="preset-chip" data-app-preset="7">H-7 Lomba</button>
+                                            <button type="button" class="preset-chip" data-app-preset="3">H-3 Lomba</button>
+                                            <button type="button" class="preset-chip" data-app-preset="0">Sama dgn Lomba</button>
+                                        </div>
+                                        <p class="helper-text">Batas akhir mahasiswa mengajukan lamaran (maks. Competition
+                                            Deadline).</p>
+                                        <p class="field-error" id="error-application-deadline" role="alert" hidden></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group span-2">
+                            <label for="competition-title">Competition Title <span class="req">*</span></label>
+                            <input type="text" id="competition-title" name="competition_title"
+                                placeholder="e.g., GEMASTIK XVII — Smart City" maxlength="160" required>
+                            <p class="field-error" id="error-competition-title" role="alert" hidden></p>
+                        </div>
+
+                        <div class="form-group span-2">
+                            <label for="competition-link">Competition Link <span class="opt">(Opsional)</span></label>
+                            <input type="url" id="competition-link" name="competition_link"
+                                placeholder="https://kompetisi.kemdikbud.go.id/...">
+                            <p class="field-error" id="error-competition-link" role="alert" hidden></p>
+                        </div>
+
+                        <div class="form-group span-2">
+                            <label for="whatsapp-link">
+                                WhatsApp Group / Contact Link
+                                <span class="private-badge">Privat</span>
+                                <span class="opt">(Opsional)</span>
+                            </label>
+                            <input type="url" id="whatsapp-link" name="whatsapp_link"
+                                placeholder="https://chat.whatsapp.com/...">
+                            <p class="helper-text">Disimpan secara privat dan tidak ditampilkan secara publik di halaman
+                                Explore Teams.</p>
+                            <p class="field-error" id="error-whatsapp-link" role="alert" hidden></p>
+                        </div>
+
+                        <div class="form-group span-2">
+                            <label for="resource-link">Guidebook / Resource Link <span
+                                    class="opt">(Opsional)</span></label>
+                            <input type="url" id="resource-link" name="resource_link"
+                                placeholder="https://drive.google.com/...">
+                            <p class="field-error" id="error-resource-link" role="alert" hidden></p>
+                        </div>
+                    </div>
+
+                    <div class="step-actions step-actions-end">
+                        <button type="button" class="btn btn-primary" data-next-step="2">
+                            Next: Project Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: DETAILS -->
+                <div id="step-2" class="wizard-step" hidden>
+                    <div class="step-head">
+                        <h2>2. Project Details</h2>
+                        <p>Jelaskan proyek dan tujuan tim agar calon anggota memahami visi kolaborasi.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="project-description">Project Description <span class="req">*</span></label>
+                            <span id="description-counter" class="char-counter">0/500</span>
+                        </div>
+                        <textarea id="project-description" name="project_description" rows="6" maxlength="500"
+                            placeholder="Ceritakan gambaran proyek, tujuan tim, masalah yang ingin diselesaikan, serta target kompetisi..."
+                            required></textarea>
+                        <p class="helper-text">
+                            Tips: Sertakan gambaran proyek, tujuan tim, masalah yang ingin diselesaikan, dan visi/target
+                            kompetisi (maksimal 500 karakter).
+                        </p>
+                        <p class="field-error" id="error-project-description" role="alert" hidden></p>
+                    </div>
+
+                    <div class="section-divider"></div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label>Team Goals <span class="req">*</span></label>
+                            <span id="goals-count-badge" class="count-pill">1 / 7 Goals</span>
+                        </div>
+                        <p class="helper-text">Tambahkan 1–7 target singkat tim (contoh: "Menyelesaikan prototype
+                            aplikasi sebelum batas pengumpulan.").</p>
+                        <div id="goals-list" class="goals-list"></div>
+                        <button type="button" id="add-goal-btn" class="btn btn-add-role">+ Add Goal</button>
+                        <p class="field-error" id="error-team-goals" role="alert" hidden></p>
+                    </div>
+
+                    <div class="step-actions">
+                        <button type="button" class="btn btn-secondary" data-prev-step="1">← Back</button>
+                        <button type="button" class="btn btn-primary" data-next-step="3">Next: Needed Roles →</button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: ROLES -->
+                <div id="step-3" class="wizard-step" hidden>
+                    <div class="step-head step-head-row">
+                        <div>
+                            <h2>3. Needed Roles</h2>
+                            <p>Tambahkan posisi yang dibutuhkan beserta jumlah slot dan skill aktif.</p>
+                        </div>
+                        <span id="roles-count-badge" class="count-pill">1 / 20 Posisi</span>
+                    </div>
+
+                    <div id="skills-load-status" class="inline-alert" role="status" hidden></div>
+                    <div id="roles-list" class="roles-list"></div>
+
+                    <button type="button" id="add-role-btn" class="btn btn-add-role">
+                        + Add Role
+                    </button>
+                    <p class="field-error" id="error-roles-step" role="alert" hidden></p>
+
+                    <div class="step-actions">
+                        <button type="button" class="btn btn-secondary" data-prev-step="2">← Back</button>
+                        <button type="button" class="btn btn-primary" data-next-step="4">Next: Review →</button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: REVIEW -->
+                <div id="step-4" class="wizard-step" hidden>
+                    <div class="step-head">
+                        <h2>4. Review &amp; Post Recruitment</h2>
+                        <p>Periksa kembali seluruh informasi sebelum memublikasikan tim Anda.</p>
+                    </div>
+
+                    <div id="review-summary" class="review-sections"></div>
+
+                    <div id="submit-feedback" class="form-feedback" role="alert" aria-live="polite" hidden></div>
+
+                    <div class="step-actions">
+                        <button type="button" id="review-back-btn" class="btn btn-secondary" data-prev-step="3">←
+                            Back</button>
+                        <button type="submit" id="submit-team-btn" class="btn btn-primary">
+                            Post Recruitment
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- SUCCESS STATE -->
+        <section id="create-team-success" class="success-card" hidden>
+            <div class="success-badge-wrap">
+                <div class="success-icon" aria-hidden="true">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline class="success-check-path" points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            </div>
+
+            <h2>Tim Berhasil Dipublikasikan!</h2>
+            <p id="success-message" class="success-desc">
+                Selamat! Tim kamu sudah berhasil dipublikasikan dan sekarang dapat ditemukan oleh mahasiswa lain yang ingin bergabung.
+            </p>
+
+            <div class="success-summary-box">
+                <div class="success-summary-head">
+                    <span class="success-summary-title">Ringkasan Tim</span>
+                    <span id="success-publish-status" class="status-pill is-published">Published</span>
+                </div>
+
+                <div class="success-info-grid">
+                    <div class="success-info-item">
+                        <span class="success-info-label">Nama Tim</span>
+                        <strong id="success-team-name" class="success-info-value">-</strong>
+                    </div>
+                    <div class="success-info-item">
+                        <span class="success-info-label">ID Tim</span>
+                        <strong id="success-team-id" class="success-info-value">-</strong>
+                    </div>
+                    <div class="success-info-item">
+                        <span class="success-info-label">Status Rekrutmen</span>
+                        <div class="success-info-value">
+                            <span id="success-recruitment-status" class="status-pill is-open">Open</span>
+                        </div>
+                    </div>
+                    <div class="success-info-item">
+                        <span class="success-info-label">Posisi Dibuka</span>
+                        <strong id="success-positions-count" class="success-info-value">-</strong>
+                    </div>
+                    <div class="success-info-item">
+                        <span class="success-info-label">Deadline Lamaran</span>
+                        <strong id="success-app-deadline" class="success-info-value">-</strong>
+                    </div>
+                    <div class="success-info-item">
+                        <span class="success-info-label">Status Publikasi</span>
+                        <strong class="success-info-value">Published</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-actions">
+                <a href="../Explore%20Teams/TeamDetail.html" id="success-detail-link" class="btn btn-primary">
+                    <span>Lihat Detail Tim</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+                <a href="../Explore%20Teams/ExploreTeams.html" class="btn btn-outline">Explore Teams</a>
+                <button type="button" id="create-another-btn" class="btn btn-ghost">Buat Tim Baru</button>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../js/createTeam.js"></script>
 </body>
+
 </html>
