@@ -4,6 +4,8 @@
  */
 
 import { supabase } from './supabase.js';
+import { initLogoutButtons } from './logoutModal.js';
+import { initMobileBottomNav } from './mobileBottomNav.js';
 
 const EMPTY_PLACEHOLDER = 'Belum diisi';
 const LOGIN_PAGE_URL = 'Login.html';
@@ -364,8 +366,31 @@ export async function loadCurrentUserProfile() {
     }
 }
 
+function initMobileNav() {
+    const toggleBtn = document.getElementById('nav-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (!toggleBtn || !mobileNav) return;
+
+    const setOpen = (open) => {
+        mobileNav.classList.toggle('is-open', open);
+        mobileNav.setAttribute('aria-hidden', String(!open));
+        toggleBtn.setAttribute('aria-expanded', String(open));
+    };
+
+    toggleBtn.addEventListener('click', () => setOpen(!mobileNav.classList.contains('is-open')));
+    mobileNav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+}
+
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadCurrentUserProfile);
+    document.addEventListener('DOMContentLoaded', () => {
+        initMobileNav();
+        initMobileBottomNav();
+        initLogoutButtons(supabase);
+        loadCurrentUserProfile();
+    });
 } else {
+    initMobileNav();
+    initMobileBottomNav();
+    initLogoutButtons(supabase);
     loadCurrentUserProfile();
 }

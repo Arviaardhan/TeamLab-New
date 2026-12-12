@@ -5,6 +5,7 @@
  */
 
 import { supabase } from './supabase.js';
+import { initMobileBottomNav } from './mobileBottomNav.js';
 
 function initHeaderScroll() {
     const header = document.querySelector('.site-header');
@@ -132,16 +133,13 @@ function initRevealAnimations() {
 }
 
 async function initAuthAwareCta() {
-    const primaryCta = document.getElementById('hero-primary-cta');
-    if (!primaryCta) return;
-
     try {
         const { data, error } = await supabase.auth.getSession();
-        if (!error && data?.session) {
-            primaryCta.setAttribute('href', 'Explore%20Teams/ExploreTeams.html');
+        if (!error && data?.session?.user) {
+            window.location.replace('Explore%20Teams/ExploreTeams.html');
         }
     } catch {
-        // Tetap gunakan fallback default ke Auth/Register.html jika pengecekan sesi gagal.
+        // Tetap tampilkan landing page jika pengecekan sesi gagal.
     }
 }
 
@@ -193,6 +191,7 @@ function initLegalDialog() {
 function initLandingPage() {
     initHeaderScroll();
     initMobileNav();
+    initMobileBottomNav();
     initScrollSpy();
     initRevealAnimations();
     initAuthAwareCta();

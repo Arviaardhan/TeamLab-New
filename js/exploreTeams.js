@@ -5,6 +5,8 @@
  */
 
 import { supabase } from './supabase.js';
+import { initLogoutButtons } from './logoutModal.js';
+import { initMobileBottomNav } from './mobileBottomNav.js';
 
 const LOGIN_PAGE_URL = '../Auth/Login.html';
 
@@ -304,7 +306,7 @@ async function initExploreTeamsPage() {
         return Math.round((new Date(`${team.application_deadline}T00:00:00`) - todayDate) / (1000 * 60 * 60 * 24));
     };
 
-    const filterState = {
+    const appliedState = {
         categories: new Set(),
         skills: new Set(),
         roles: new Set(),
@@ -314,84 +316,143 @@ async function initExploreTeamsPage() {
         query: '',
     };
 
-    const toggleBtn = document.getElementById('filter-toggle-btn');
-    const exploreBody = document.getElementById('explore-body');
-    const filterPanel = document.getElementById('explore-filter-panel');
-    const collapseBtn = document.getElementById('filter-collapse-btn');
+    const draftState = {
+        categories: new Set(),
+        skills: new Set(),
+        roles: new Set(),
+        universities: new Set(),
+        availableOnly: false,
+        deadline: 'all',
+    };
+
+    const floatingBtn = document.getElementById('filter-floating-btn');
+    const floatingLabel = document.getElementById('filter-floating-label');
+    const filterModal = document.getElementById('filter-modal');
     const backdropEl = document.getElementById('filter-backdrop');
     const closeBtn = document.getElementById('filter-close-btn');
-    const drawerApplyBtn = document.getElementById('filter-drawer-apply');
-    const drawerResetBtn = document.getElementById('filter-drawer-reset');
-    const resetBtn = document.getElementById('filter-reset-btn');
-    const activeCountBadge = document.getElementById('filter-active-count');
+    const modalApplyBtn = document.getElementById('filter-modal-apply');
+    const modalResetBtn = document.getElementById('filter-modal-reset');
     const activeFiltersBar = document.getElementById('active-filters-bar');
 
-    let isDesktopCollapsed = false;
+    const getStateCount = (st) => (
+        st.categories.size
+        + st.skills.size
+        + st.roles.size
+        + st.universities.size
+        + (st.availableOnly ? 1 : 0)
+        + (st.deadline !== 'all' ? 1 : 0)
+    );
 
-    const syncDesktopSidebarUI = () => {
-        if (exploreBody) exploreBody.classList.toggle('is-sidebar-collapsed', isDesktopCollapsed);
-        if (toggleBtn) {
-            toggleBtn.classList.toggle('is-visible-desktop', isDesktopCollapsed);
-            if (window.innerWidth > 1024) {
-                toggleBtn.setAttribute('aria-expanded', String(!isDesktopCollapsed));
+    const filterTeamsByState = (st) => {
+        const q = appliedState.query.trim().toLowerCase();
+        return allTeams.filter((team) => {
+            if (st.categories.size > 0 && !st.categories.has(team.competition_category)) return false;
+            if (st.universities.size > 0 && !st.universities.has(team.profiles?.university || '')) return false;
+            if (st.availableOnly && team.openPositions.length === 0) return false;
+            if (st.deadline !== 'all') {
+                const diff = getDeadlineDiffDays(team);
+                if (st.deadline === 'open' && (diff === null || diff < 0)) return false;
+                if (st.deadline === 'closing_soon' && (diff === null || diff < 0 || diff > 3)) return false;
+                if (st.deadline === 'closed' && (diff === null || diff >= 0)) return false;
             }
+            if (st.roles.size > 0) {
+                const teamRoles = new Set(team.positions.map((p) => p.role_name));
+                if (![...st.roles].some((r) => teamRoles.has(r))) return false;
+            }
+            if (st.skills.size > 0) {
+                const teamSkills = new Set(team.positions.flatMap((p) => p.skills.map((s) => s.name)));
+                if (![...st.skills].some((sk) => teamSkills.has(sk))) return false;
+            }
+            if (!q) return true;
+            const roleText = team.positions.map((p) => p.role_name).join(' ');
+            const skillText = team.positions.flatMap((p) => p.skills.map((s) => s.name)).join(' ');
+            const uniText = team.profiles?.university || '';
+            const haystack = `${team.name} ${team.competition_name} ${team.description} ${team.competition_category} ${uniText} ${roleText} ${skillText}`.toLowerCase();
+            return haystack.includes(q);
+        });
+    };
+
+    const syncModalInputsFromDraft = () => {
+        filterModal?.querySelectorAll('#filter-category-list input[type="checkbox"]').forEach((cb) => {
+            cb.checked = draftState.categories.has(cb.value);
+        });
+        filterModal?.querySelectorAll('#filter-university-list input[type="checkbox"]').forEach((cb) => {
+            cb.checked = draftState.universities.has(cb.value);
+        });
+        filterModal?.querySelectorAll('#filter-skill-list .filter-skill-chip').forEach((btn) => {
+            btn.classList.toggle('is-selected', draftState.skills.has(btn.textContent));
+        });
+        filterModal?.querySelectorAll('#filter-role-list .filter-skill-chip').forEach((btn) => {
+            btn.classList.toggle('is-selected', draftState.roles.has(btn.textContent));
+        });
+        const availEl = document.getElementById('filter-available-only');
+        if (availEl) availEl.checked = draftState.availableOnly;
+        filterModal?.querySelectorAll('input[name="deadline-filter"]').forEach((r) => {
+            r.checked = r.value === draftState.deadline;
+        });
+
+        if (modalApplyBtn) {
+            const previewCount = filterTeamsByState(draftState).length;
+            modalApplyBtn.textContent = `Apply Filters (${previewCount})`;
         }
     };
 
-    const setDrawerOpen = (open) => {
-        if (!filterPanel) return;
-        filterPanel.classList.toggle('is-open', open);
+    const copyState = (from, to) => {
+        to.categories = new Set(from.categories);
+        to.skills = new Set(from.skills);
+        to.roles = new Set(from.roles);
+        to.universities = new Set(from.universities);
+        to.availableOnly = from.availableOnly;
+        to.deadline = from.deadline;
+    };
+
+    let skillsQuery = '';
+    let skillsExpanded = false;
+    let rolesQuery = '';
+    let rolesExpanded = false;
+
+    const setModalOpen = (open) => {
+        if (!filterModal) return;
+        if (open) {
+            skillsQuery = '';
+            skillsExpanded = false;
+            rolesQuery = '';
+            rolesExpanded = false;
+            const skInput = document.getElementById('filter-skill-search');
+            const rlInput = document.getElementById('filter-role-search');
+            if (skInput) skInput.value = '';
+            if (rlInput) rlInput.value = '';
+            copyState(appliedState, draftState);
+            renderSkillsAndRoles();
+            syncModalInputsFromDraft();
+        }
+        filterModal.hidden = !open;
         if (backdropEl) backdropEl.hidden = !open;
-        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(open));
+        if (floatingBtn) floatingBtn.setAttribute('aria-expanded', String(open));
+        document.documentElement.style.overflow = open ? 'hidden' : '';
         document.body.style.overflow = open ? 'hidden' : '';
     };
 
-    collapseBtn?.addEventListener('click', () => {
-        isDesktopCollapsed = true;
-        syncDesktopSidebarUI();
-    });
-
-    toggleBtn?.addEventListener('click', () => {
-        if (window.innerWidth > 1024) {
-            isDesktopCollapsed = false;
-            syncDesktopSidebarUI();
-        } else {
-            setDrawerOpen(!filterPanel?.classList.contains('is-open'));
-        }
-    });
-    closeBtn?.addEventListener('click', () => setDrawerOpen(false));
-    backdropEl?.addEventListener('click', () => setDrawerOpen(false));
-    drawerApplyBtn?.addEventListener('click', () => setDrawerOpen(false));
+    floatingBtn?.addEventListener('click', () => setModalOpen(filterModal?.hidden !== false));
+    closeBtn?.addEventListener('click', () => setModalOpen(false));
+    backdropEl?.addEventListener('click', () => setModalOpen(false));
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && filterPanel?.classList.contains('is-open')) setDrawerOpen(false);
+        if (e.key === 'Escape' && filterModal && !filterModal.hidden) setModalOpen(false);
     });
-
-    const getActiveCount = () => (
-        filterState.categories.size
-        + filterState.skills.size
-        + filterState.roles.size
-        + filterState.universities.size
-        + (filterState.availableOnly ? 1 : 0)
-        + (filterState.deadline !== 'all' ? 1 : 0)
-    );
 
     const resetAllFilters = () => {
-        filterState.categories.clear();
-        filterState.skills.clear();
-        filterState.roles.clear();
-        filterState.universities.clear();
-        filterState.availableOnly = false;
-        filterState.deadline = 'all';
-        filterState.query = '';
+        appliedState.categories.clear();
+        appliedState.skills.clear();
+        appliedState.roles.clear();
+        appliedState.universities.clear();
+        appliedState.availableOnly = false;
+        appliedState.deadline = 'all';
+        appliedState.query = '';
 
         const searchEl = document.getElementById('explore-search');
         if (searchEl) searchEl.value = '';
-        const availEl = document.getElementById('filter-available-only');
-        if (availEl) availEl.checked = false;
-        filterPanel?.querySelectorAll('input[type="checkbox"]').forEach((cb) => { cb.checked = false; });
-        const allRadio = filterPanel?.querySelector('input[name="deadline-filter"][value="all"]');
-        if (allRadio) allRadio.checked = true;
-        filterPanel?.querySelectorAll('.filter-skill-chip').forEach((chip) => chip.classList.remove('is-selected'));
+        copyState(appliedState, draftState);
+        syncModalInputsFromDraft();
         applyFilters();
     };
 
@@ -400,46 +461,32 @@ async function initExploreTeamsPage() {
         const chips = [];
         const addChip = (label, onRemove) => chips.push({ label, onRemove });
 
-        filterState.categories.forEach((c) => addChip(c, () => {
-            filterState.categories.delete(c);
-            const cb = filterPanel?.querySelector(`#filter-category-list input[value="${CSS.escape(c)}"]`);
-            if (cb) cb.checked = false;
+        appliedState.categories.forEach((c) => addChip(c, () => {
+            appliedState.categories.delete(c);
             applyFilters();
         }));
-        filterState.skills.forEach((s) => addChip(s, () => {
-            filterState.skills.delete(s);
-            filterPanel?.querySelectorAll('#filter-skill-list .filter-skill-chip').forEach((el) => {
-                if (el.textContent === s) el.classList.remove('is-selected');
-            });
+        appliedState.skills.forEach((s) => addChip(s, () => {
+            appliedState.skills.delete(s);
             applyFilters();
         }));
-        filterState.roles.forEach((r) => addChip(r, () => {
-            filterState.roles.delete(r);
-            filterPanel?.querySelectorAll('#filter-role-list .filter-skill-chip').forEach((el) => {
-                if (el.textContent === r) el.classList.remove('is-selected');
-            });
+        appliedState.roles.forEach((r) => addChip(r, () => {
+            appliedState.roles.delete(r);
             applyFilters();
         }));
-        filterState.universities.forEach((u) => addChip(u, () => {
-            filterState.universities.delete(u);
-            const cb = filterPanel?.querySelector(`#filter-university-list input[value="${CSS.escape(u)}"]`);
-            if (cb) cb.checked = false;
+        appliedState.universities.forEach((u) => addChip(u, () => {
+            appliedState.universities.delete(u);
             applyFilters();
         }));
-        if (filterState.availableOnly) {
+        if (appliedState.availableOnly) {
             addChip('Slot Terbuka', () => {
-                filterState.availableOnly = false;
-                const availEl = document.getElementById('filter-available-only');
-                if (availEl) availEl.checked = false;
+                appliedState.availableOnly = false;
                 applyFilters();
             });
         }
-        if (filterState.deadline !== 'all') {
+        if (appliedState.deadline !== 'all') {
             const dlLabels = { open: 'Masih Dibuka', closing_soon: 'Segera Ditutup', closed: 'Sudah Ditutup' };
-            addChip(`Deadline: ${dlLabels[filterState.deadline] || filterState.deadline}`, () => {
-                filterState.deadline = 'all';
-                const allRadio = filterPanel?.querySelector('input[name="deadline-filter"][value="all"]');
-                if (allRadio) allRadio.checked = true;
+            addChip(`Deadline: ${dlLabels[appliedState.deadline] || appliedState.deadline}`, () => {
+                appliedState.deadline = 'all';
                 applyFilters();
             });
         }
@@ -473,48 +520,10 @@ async function initExploreTeamsPage() {
     };
 
     const applyFilters = () => {
-        const q = filterState.query.trim().toLowerCase();
-
-        const filtered = allTeams.filter((team) => {
-            if (filterState.categories.size > 0 && !filterState.categories.has(team.competition_category)) {
-                return false;
-            }
-            if (filterState.universities.size > 0 && !filterState.universities.has(team.profiles?.university || '')) {
-                return false;
-            }
-            if (filterState.availableOnly && team.openPositions.length === 0) {
-                return false;
-            }
-            if (filterState.deadline !== 'all') {
-                const diff = getDeadlineDiffDays(team);
-                if (filterState.deadline === 'open' && (diff === null || diff < 0)) return false;
-                if (filterState.deadline === 'closing_soon' && (diff === null || diff < 0 || diff > 3)) return false;
-                if (filterState.deadline === 'closed' && (diff === null || diff >= 0)) return false;
-            }
-            if (filterState.roles.size > 0) {
-                const teamRoles = new Set(team.positions.map((p) => p.role_name));
-                if (![...filterState.roles].some((r) => teamRoles.has(r))) return false;
-            }
-            if (filterState.skills.size > 0) {
-                const teamSkills = new Set(team.positions.flatMap((p) => p.skills.map((s) => s.name)));
-                if (![...filterState.skills].some((sk) => teamSkills.has(sk))) return false;
-            }
-            if (!q) return true;
-            const roleText = team.positions.map((p) => p.role_name).join(' ');
-            const skillText = team.positions.flatMap((p) => p.skills.map((s) => s.name)).join(' ');
-            const uniText = team.profiles?.university || '';
-            const haystack = `${team.name} ${team.competition_name} ${team.description} ${team.competition_category} ${uniText} ${roleText} ${skillText}`.toLowerCase();
-            return haystack.includes(q);
-        });
-
-        const totalActive = getActiveCount();
-        if (activeCountBadge) {
-            activeCountBadge.textContent = String(totalActive);
-            activeCountBadge.hidden = totalActive === 0;
-        }
-        if (resetBtn) resetBtn.hidden = totalActive === 0;
-        if (drawerApplyBtn) {
-            drawerApplyBtn.textContent = totalActive > 0 ? `Apply Filters (${filtered.length})` : 'Apply Filters';
+        const filtered = filterTeamsByState(appliedState);
+        const totalActive = getStateCount(appliedState);
+        if (floatingLabel) {
+            floatingLabel.textContent = totalActive > 0 ? `Filters (${totalActive})` : 'Filters';
         }
 
         renderActiveChips();
@@ -527,7 +536,7 @@ async function initExploreTeamsPage() {
         }
     };
 
-    const renderCheckboxGroup = (containerId, groupId, items, targetSet) => {
+    const renderCheckboxGroup = (containerId, groupId, items, targetKey) => {
         const listEl = document.getElementById(containerId);
         const groupEl = document.getElementById(groupId);
         if (!listEl || !groupEl) return;
@@ -544,9 +553,9 @@ async function initExploreTeamsPage() {
             input.type = 'checkbox';
             input.value = val;
             input.addEventListener('change', () => {
-                if (input.checked) targetSet.add(val);
-                else targetSet.delete(val);
-                applyFilters();
+                if (input.checked) draftState[targetKey].add(val);
+                else draftState[targetKey].delete(val);
+                syncModalInputsFromDraft();
             });
             const text = document.createElement('span');
             text.textContent = val;
@@ -555,7 +564,7 @@ async function initExploreTeamsPage() {
         });
     };
 
-    const renderChipGroup = (containerId, groupId, items, targetSet) => {
+    const renderChipGroup = (containerId, groupId, items, targetKey) => {
         const listEl = document.getElementById(containerId);
         const groupEl = document.getElementById(groupId);
         if (!listEl || !groupEl) return;
@@ -571,14 +580,12 @@ async function initExploreTeamsPage() {
             btn.className = 'filter-skill-chip';
             btn.textContent = val;
             btn.addEventListener('click', () => {
-                if (targetSet.has(val)) {
-                    targetSet.delete(val);
-                    btn.classList.remove('is-selected');
+                if (draftState[targetKey].has(val)) {
+                    draftState[targetKey].delete(val);
                 } else {
-                    targetSet.add(val);
-                    btn.classList.add('is-selected');
+                    draftState[targetKey].add(val);
                 }
-                applyFilters();
+                syncModalInputsFromDraft();
             });
             listEl.appendChild(btn);
         });
@@ -590,14 +597,114 @@ async function initExploreTeamsPage() {
     const teamSkillSet = new Set(allTeams.flatMap((t) => t.positions.flatMap((p) => p.skills.map((s) => s.name))));
     const skills = (skillsRes.data || []).map((s) => s.name).filter((name) => teamSkillSet.has(name));
 
-    renderCheckboxGroup('filter-category-list', 'fg-category', categories, filterState.categories);
-    renderChipGroup('filter-skill-list', 'fg-skills', skills, filterState.skills);
-    renderChipGroup('filter-role-list', 'fg-roles', roles, filterState.roles);
-    renderCheckboxGroup('filter-university-list', 'fg-university', universities, filterState.universities);
+    const renderSearchableChipGroup = ({ listId, groupId, moreBtnId, items, targetKey, query, expanded, emptyText, onToggleExpand }) => {
+        const listEl = document.getElementById(listId);
+        const groupEl = document.getElementById(groupId);
+        const moreBtn = document.getElementById(moreBtnId);
+        if (!listEl || !groupEl) return;
+        if (items.length === 0) {
+            groupEl.hidden = true;
+            return;
+        }
+        groupEl.hidden = false;
+        const q = query.trim().toLowerCase();
+        const filteredItems = q ? items.filter((item) => item.toLowerCase().includes(q)) : items;
+        const visibleItems = q || expanded ? filteredItems : filteredItems.slice(0, 5);
+
+        listEl.innerHTML = '';
+        if (visibleItems.length === 0) {
+            const note = document.createElement('p');
+            note.className = 'filter-empty-note';
+            note.textContent = emptyText;
+            listEl.appendChild(note);
+        } else {
+            visibleItems.forEach((val) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'filter-skill-chip';
+                btn.classList.toggle('is-selected', draftState[targetKey].has(val));
+                btn.textContent = val;
+                btn.addEventListener('click', () => {
+                    if (draftState[targetKey].has(val)) {
+                        draftState[targetKey].delete(val);
+                    } else {
+                        draftState[targetKey].add(val);
+                    }
+                    syncModalInputsFromDraft();
+                });
+                listEl.appendChild(btn);
+            });
+        }
+
+        if (moreBtn) {
+            if (q || filteredItems.length <= 5) {
+                moreBtn.hidden = true;
+            } else {
+                moreBtn.hidden = false;
+                moreBtn.textContent = expanded ? 'Show Less' : `Show More (${filteredItems.length - 5})`;
+                moreBtn.onclick = onToggleExpand;
+            }
+        }
+    };
+
+    function renderSkillsAndRoles() {
+        renderSearchableChipGroup({
+            listId: 'filter-skill-list',
+            groupId: 'fg-skills',
+            moreBtnId: 'filter-skill-more-btn',
+            items: skills,
+            targetKey: 'skills',
+            query: skillsQuery,
+            expanded: skillsExpanded,
+            emptyText: 'Skill tidak ditemukan',
+            onToggleExpand: () => {
+                skillsExpanded = !skillsExpanded;
+                renderSkillsAndRoles();
+            },
+        });
+        renderSearchableChipGroup({
+            listId: 'filter-role-list',
+            groupId: 'fg-roles',
+            moreBtnId: 'filter-role-more-btn',
+            items: roles,
+            targetKey: 'roles',
+            query: rolesQuery,
+            expanded: rolesExpanded,
+            emptyText: 'Role tidak ditemukan',
+            onToggleExpand: () => {
+                rolesExpanded = !rolesExpanded;
+                renderSkillsAndRoles();
+            },
+        });
+    }
+
+    let skillSearchTimer = null;
+    document.getElementById('filter-skill-search')?.addEventListener('input', (e) => {
+        clearTimeout(skillSearchTimer);
+        const val = e.target.value || '';
+        skillSearchTimer = setTimeout(() => {
+            skillsQuery = val;
+            renderSkillsAndRoles();
+        }, 150);
+    });
+
+    let roleSearchTimer = null;
+    document.getElementById('filter-role-search')?.addEventListener('input', (e) => {
+        clearTimeout(roleSearchTimer);
+        const val = e.target.value || '';
+        roleSearchTimer = setTimeout(() => {
+            rolesQuery = val;
+            renderSkillsAndRoles();
+        }, 150);
+    });
+
+    renderCheckboxGroup('filter-category-list', 'fg-category', categories, 'categories');
+    renderSkillsAndRoles();
+    renderCheckboxGroup('filter-university-list', 'fg-university', universities, 'universities');
 
     document.getElementById('filter-available-only')?.addEventListener('change', (e) => {
-        filterState.availableOnly = Boolean(e.target.checked);
-        applyFilters();
+        draftState.availableOnly = Boolean(e.target.checked);
+        syncModalInputsFromDraft();
     });
 
     const dlListEl = document.getElementById('filter-deadline-list');
@@ -624,8 +731,8 @@ async function initExploreTeamsPage() {
             input.checked = opt.value === 'all';
             input.addEventListener('change', () => {
                 if (input.checked) {
-                    filterState.deadline = opt.value;
-                    applyFilters();
+                    draftState.deadline = opt.value;
+                    syncModalInputsFromDraft();
                 }
             });
             const text = document.createElement('span');
@@ -635,15 +742,28 @@ async function initExploreTeamsPage() {
         });
     }
 
-    resetBtn?.addEventListener('click', resetAllFilters);
-    drawerResetBtn?.addEventListener('click', resetAllFilters);
+    modalResetBtn?.addEventListener('click', () => {
+        draftState.categories.clear();
+        draftState.skills.clear();
+        draftState.roles.clear();
+        draftState.universities.clear();
+        draftState.availableOnly = false;
+        draftState.deadline = 'all';
+        syncModalInputsFromDraft();
+    });
+
+    modalApplyBtn?.addEventListener('click', () => {
+        copyState(draftState, appliedState);
+        applyFilters();
+        setModalOpen(false);
+    });
 
     let searchTimer = null;
     document.getElementById('explore-search')?.addEventListener('input', (e) => {
         clearTimeout(searchTimer);
         const val = e.target.value || '';
         searchTimer = setTimeout(() => {
-            filterState.query = val;
+            appliedState.query = val;
             applyFilters();
         }, 220);
     });
@@ -879,6 +999,8 @@ async function initTeamDetailPage(sessionUserId) {
 
 async function init() {
     initMobileNav();
+    initMobileBottomNav();
+    initLogoutButtons(supabase);
     const guardText = document.getElementById('auth-guard-text');
 
     try {

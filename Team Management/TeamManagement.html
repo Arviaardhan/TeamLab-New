@@ -4,121 +4,264 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Team Management - TeamLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="Team Management Style/TeamManagement.css">
 </head>
 <body>
-    <!-- Halaman Pengelolaan Tim (Team Management) TeamLab -->
-    <header>
-        <h1>Team Management</h1>
+    <!-- NAVBAR -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="../Explore%20Teams/ExploreTeams.html" class="brand" aria-label="TeamLab Explore">
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="../Auth/Auth%20Style/assets/logo-teamlab.png" alt="">
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">Team<span>Lab</span></span>
+                    <span class="brand-tagline">Connect Skills, Build Teams</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="../Explore%20Teams/ExploreTeams.html" class="nav-link">Explore</a>
+                <a href="../Create%20Team/CreateTeam.html" class="nav-link">Create Team</a>
+                <a href="../Dashboard/Dashboard.html" class="nav-link">Dashboard</a>
+                <a href="../Auth/Profile.html" class="nav-link">Profile</a>
+            </nav>
+
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-nav">
+                <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="4" y1="6" x2="20" y2="6" />
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                    <line x1="4" y1="18" x2="20" y2="18" />
+                </svg>
+                <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+        </div>
+
+        <nav id="mobile-nav" class="mobile-nav" aria-label="Navigasi mobile" aria-hidden="true">
+            <div class="mobile-nav-inner">
+                <div class="mobile-nav-content">
+                    <a href="../Explore%20Teams/ExploreTeams.html" class="mobile-nav-link">Explore</a>
+                    <a href="../Create%20Team/CreateTeam.html" class="mobile-nav-link">Create Team</a>
+                    <a href="../Dashboard/Dashboard.html" class="mobile-nav-link">Dashboard</a>
+                    <a href="../Auth/Profile.html" class="mobile-nav-link">Profile</a>
+                </div>
+            </div>
+        </nav>
     </header>
 
-    <main>
-        <!-- 1. Informasi Kompetisi dan Tim -->
-        <section id="team-competition-info">
-            <h2>Informasi Kompetisi & Tim</h2>
-            <div class="info-container">
-                <h3 class="team-name">Nama Tim</h3>
-                <p class="competition-name">Nama Kompetisi / Lomba</p>
-                <p class="competition-category">Kategori Lomba</p>
-                <p class="team-description">Deskripsi singkat mengenai tujuan tim dan kompetisi yang diikuti.</p>
-            </div>
-        </section>
+    <main class="main-container">
+        <a href="../Dashboard/Dashboard.html" class="back-link">← Kembali ke Dashboard</a>
 
-        <!-- 2. Team Capacity -->
-        <section id="team-capacity">
-            <h2>Team Capacity</h2>
-            <div class="capacity-info">
-                <p>Anggota Bergabung: <span id="current-members-count">2</span></p>
-                <p>Kapasitas Maksimal: <span id="max-members-capacity">4</span></p>
-            </div>
-        </section>
+        <div id="auth-guard-status" class="status-banner" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="auth-guard-text">Memuat halaman Team Management...</span>
+        </div>
 
-        <!-- 3. Role Management -->
-        <section id="role-management">
-            <div class="section-header">
-                <h2>Role Management</h2>
-                <button type="button" id="btn-add-role" class="btn-add-role">+ Tambah Role</button>
+        <div id="tm-error-banner" class="status-banner is-error" hidden></div>
+
+        <section id="tm-app" hidden>
+            <div class="tm-header-card">
+                <div>
+                    <div class="tm-badges">
+                        <span id="tm-status-badge" class="status-badge">-</span>
+                        <span id="tm-capacity-badge" class="count-pill">-</span>
+                    </div>
+                    <h1 id="tm-team-title">-</h1>
+                    <p id="tm-comp-subtitle">-</p>
+                </div>
+                <a id="tm-detail-link" href="../Explore%20Teams/TeamDetail.html" class="btn btn-secondary">Lihat Detail Tim ↗</a>
             </div>
 
-            <div class="roles-list">
-                <!-- Contoh Role: Frontend Developer -->
-                <article class="role-card">
-                    <h3 class="role-title">Frontend Developer</h3>
-                    <p class="role-member-count">Jumlah Anggota: <span>1 / 1</span></p>
-                    <div class="role-required-skills">
-                        <span>Skill Dibutuhkan:</span>
-                        <span class="skill-tag">HTML5</span>
-                        <span class="skill-tag">CSS3</span>
-                        <span class="skill-tag">JavaScript</span>
-                    </div>
-                    <div class="role-actions">
-                        <button type="button" class="btn-edit-role">Edit Role</button>
-                        <button type="button" class="btn-delete-role">Hapus Role</button>
-                    </div>
-                </article>
-
-                <!-- Contoh Role: UI/UX Designer -->
-                <article class="role-card">
-                    <h3 class="role-title">UI/UX Designer</h3>
-                    <p class="role-member-count">Jumlah Anggota: <span>0 / 1</span></p>
-                    <div class="role-required-skills">
-                        <span>Skill Dibutuhkan:</span>
-                        <span class="skill-tag">Figma</span>
-                        <span class="skill-tag">Wireframing</span>
-                    </div>
-                    <div class="role-actions">
-                        <button type="button" class="btn-edit-role">Edit Role</button>
-                        <button type="button" class="btn-delete-role">Hapus Role</button>
-                    </div>
-                </article>
-
-                <!-- Contoh Role: Backend Developer & Project Manager dapat dirender secara dinamis -->
+            <!-- TABS -->
+            <div class="tm-tabs" role="tablist" aria-label="Menu Pengelolaan Tim">
+                <button type="button" class="tm-tab is-active" data-tab="info" role="tab" aria-selected="true">Team Information</button>
+                <button type="button" class="tm-tab" data-tab="members" role="tab" aria-selected="false">Team Members <span id="tab-members-count" class="tab-pill">0</span></button>
+                <button type="button" class="tm-tab" data-tab="positions" role="tab" aria-selected="false">Positions &amp; Skills</button>
+                <button type="button" class="tm-tab" data-tab="requests" role="tab" aria-selected="false">Join Requests <span id="tab-requests-count" class="tab-pill" hidden>0</span></button>
+                <button type="button" class="tm-tab" data-tab="settings" role="tab" aria-selected="false">Settings</button>
             </div>
-        </section>
 
-        <!-- 4. Join Requests -->
-        <section id="join-requests">
-            <h2>Join Requests</h2>
-            <div class="requests-list">
-                <!-- Contoh Permintaan Lamaran -->
-                <article class="request-card">
-                    <h3 class="applicant-name">Nama Mahasiswa Pelamar</h3>
-                    <p class="selected-role">Role yang Dipilih: <span>UI/UX Designer</span></p>
-                    <div class="applicant-skills">
-                        <span>Skill Mahasiswa:</span>
-                        <span class="skill-tag">Figma</span>
-                        <span class="skill-tag">Prototyping</span>
+            <!-- TAB 1: TEAM INFORMATION -->
+            <div id="panel-info" class="tm-panel">
+                <form id="tm-info-form" class="tm-card" novalidate>
+                    <h2>Informasi Tim &amp; Kompetisi</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="tm-name">Nama Tim <span class="req">*</span></label>
+                            <input type="text" id="tm-name" maxlength="120" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tm-category">Kategori Kompetisi <span class="req">*</span></label>
+                            <select id="tm-category" required></select>
+                        </div>
+                        <div class="form-group span-2">
+                            <label for="tm-comp-name">Nama Kompetisi <span class="req">*</span></label>
+                            <input type="text" id="tm-comp-name" maxlength="160" required>
+                        </div>
+                        <div class="form-group span-2">
+                            <label for="tm-description">Deskripsi Proyek <span class="req">*</span></label>
+                            <textarea id="tm-description" rows="4" maxlength="500" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="tm-app-deadline">Application Deadline <span class="req">*</span></label>
+                            <input type="date" id="tm-app-deadline" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tm-comp-deadline">Competition Deadline <span class="req">*</span></label>
+                            <input type="date" id="tm-comp-deadline" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tm-reg-link">Competition Link <span class="opt">(Opsional)</span></label>
+                            <input type="url" id="tm-reg-link" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label for="tm-res-link">Guidebook / Resource Link <span class="opt">(Opsional)</span></label>
+                            <input type="url" id="tm-res-link" placeholder="https://...">
+                        </div>
+                        <div class="form-group span-2">
+                            <label for="tm-wa-link">WhatsApp Group / Contact Link <span class="private-badge">Privat</span></label>
+                            <input type="url" id="tm-wa-link" placeholder="https://chat.whatsapp.com/...">
+                            <p class="helper-text">Hanya dapat dilihat oleh Ketua Tim dan anggota tim yang disetujui.</p>
+                        </div>
                     </div>
-                    <div class="request-actions">
-                        <button type="button" class="btn-accept">Accept</button>
-                        <button type="button" class="btn-reject">Reject</button>
+
+                    <div class="section-divider"></div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label>Team Goals (1–7 poin) <span class="req">*</span></label>
+                            <button type="button" id="tm-add-goal-btn" class="btn btn-secondary btn-sm">+ Add Goal</button>
+                        </div>
+                        <div id="tm-goals-list" class="goals-list"></div>
                     </div>
-                </article>
+
+                    <div id="tm-info-feedback" class="form-feedback" hidden></div>
+                    <div class="form-actions">
+                        <button type="submit" id="tm-save-info-btn" class="btn btn-primary">Simpan Perubahan</button>
+                    </div>
+                </form>
             </div>
-        </section>
 
-        <!-- 5. Pengelolaan Anggota (Accepted Members & Role Assignment) -->
-        <section id="member-management">
-            <h2>Pengelolaan Anggota Tim</h2>
-            <div class="members-list">
-                <!-- Contoh Anggota yang Sudah Diterima -->
-                <article class="member-card">
-                    <h3 class="member-name">Nama Anggota Tim</h3>
-                    <div class="member-role-assignment">
-                        <label for="assign-role-1">Penempatan Role:</label>
-                        <select id="assign-role-1" class="select-member-role">
-                            <option value="Frontend Developer">Frontend Developer</option>
-                            <option value="UI/UX Designer">UI/UX Designer</option>
-                            <option value="Backend Developer">Backend Developer</option>
-                            <option value="Project Manager">Project Manager</option>
-                        </select>
+            <!-- TAB 2: TEAM MEMBERS -->
+            <div id="panel-members" class="tm-panel" hidden>
+                <div class="tm-card">
+                    <div class="section-head">
+                        <h2>Anggota Tim Aktif</h2>
+                        <span id="tm-members-summary" class="count-pill">-</span>
                     </div>
-                </article>
+                    <div id="tm-members-feedback" class="form-feedback" hidden></div>
+                    <div id="tm-members-list" class="stack-list"></div>
+                </div>
+            </div>
+
+            <!-- TAB 3: POSITIONS & SKILLS -->
+            <div id="panel-positions" class="tm-panel" hidden>
+                <div class="tm-card">
+                    <div class="section-head">
+                        <h2>Kelola Posisi &amp; Skill</h2>
+                        <button type="button" id="tm-new-pos-btn" class="btn btn-primary btn-sm">+ Tambah Posisi</button>
+                    </div>
+
+                    <div id="tm-pos-form-wrap" class="sub-card" hidden>
+                        <h3 id="tm-pos-form-title">Tambah Posisi Baru</h3>
+                        <form id="tm-pos-form" novalidate>
+                            <input type="hidden" id="tm-pos-id">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="tm-pos-name">Nama Posisi <span class="req">*</span></label>
+                                    <input type="text" id="tm-pos-name" maxlength="80" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tm-pos-cap">Kapasitas Anggota (1–5) <span class="req">*</span></label>
+                                    <input type="number" id="tm-pos-cap" min="1" max="5" value="1" required>
+                                </div>
+                                <div class="form-group span-2">
+                                    <label for="tm-pos-desc">Deskripsi Tugas (maks. 250 karakter) <span class="req">*</span></label>
+                                    <textarea id="tm-pos-desc" rows="2" maxlength="250" required></textarea>
+                                </div>
+                                <div class="form-group span-2">
+                                    <label>Skill Dibutuhkan (min. 1 skill aktif) <span class="req">*</span></label>
+                                    <div id="tm-pos-skills-picker" class="skills-picker-grid"></div>
+                                </div>
+                            </div>
+                            <div id="tm-pos-feedback" class="form-feedback" hidden></div>
+                            <div class="form-actions">
+                                <button type="button" id="tm-pos-cancel-btn" class="btn btn-secondary">Batal</button>
+                                <button type="submit" id="tm-pos-save-btn" class="btn btn-primary">Simpan Posisi</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="tm-positions-list" class="stack-list"></div>
+                </div>
+            </div>
+
+            <!-- TAB 4: JOIN REQUESTS -->
+            <div id="panel-requests" class="tm-panel" hidden>
+                <div class="tm-card">
+                    <h2>Permintaan Bergabung (Pending)</h2>
+                    <div id="tm-requests-list" class="stack-list"></div>
+                </div>
+            </div>
+
+            <!-- TAB 5: SETTINGS (RECRUITMENT STATUS) -->
+            <div id="panel-settings" class="tm-panel" hidden>
+                <div class="tm-card">
+                    <h2>Status Rekrutmen Tim</h2>
+                    <p class="helper-text" style="margin-bottom: 16px;">
+                        Mengubah status rekrutmen tidak akan menghapus riwayat lamaran atau daftar anggota tim.
+                    </p>
+                    <div class="status-options-grid">
+                        <label class="status-option-card">
+                            <input type="radio" name="tm-recruitment-status" value="open">
+                            <div>
+                                <strong>Open</strong>
+                                <span>Tim tampil di Explore Teams dan menerima lamaran baru (selama deadline belum lewat).</span>
+                            </div>
+                        </label>
+                        <label class="status-option-card">
+                            <input type="radio" name="tm-recruitment-status" value="closed">
+                            <div>
+                                <strong>Closed</strong>
+                                <span>Rekrutmen ditutup sementara dan tidak menerima lamaran baru.</span>
+                            </div>
+                        </label>
+                        <label class="status-option-card">
+                            <input type="radio" name="tm-recruitment-status" value="completed">
+                            <div>
+                                <strong>Completed</strong>
+                                <span>Kompetisi/proyek telah selesai. Rekrutmen ditutup permanen.</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div id="tm-status-feedback" class="form-feedback" hidden></div>
+                    <div class="form-actions">
+                        <button type="button" id="tm-save-status-btn" class="btn btn-primary">Simpan Status</button>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
-    <script src="../js/supabase.js"></script>
-    <script src="../js/teamManagement.js"></script>
+    <!-- CONFIRMATION MODAL -->
+    <div id="tm-confirm-backdrop" class="confirm-backdrop" hidden>
+        <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="tm-confirm-title">
+            <h3 id="tm-confirm-title">Konfirmasi</h3>
+            <p id="tm-confirm-desc">-</p>
+            <p id="tm-confirm-error" class="confirm-error" hidden></p>
+            <div class="confirm-actions">
+                <button type="button" id="tm-confirm-cancel" class="btn btn-secondary">Batal</button>
+                <button type="button" id="tm-confirm-submit" class="btn btn-primary">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/teamManagement.js"></script>
 </body>
 </html>
