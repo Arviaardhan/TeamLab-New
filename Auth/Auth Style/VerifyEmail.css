@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Verify Email OTP Stylesheet — TeamLab
+   ========================================================================== */
+
+:root {
+    --color-primary: #0F766E;
+    --color-primary-hover: #0D5E58;
+    --color-light-teal: #CCFBF1;
+    --color-tint-teal: #F0FDFA;
+    --color-bg: #F8FAFC;
+    --color-surface: #FFFFFF;
+    --color-text: #1E293B;
+    --color-text-secondary: #64748B;
+    --color-border: #E2E8F0;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+a { color: inherit; text-decoration: none; }
+button, input { font-family: inherit; }
+
+.verify-page {
+    width: 100%;
+    max-width: 460px;
+}
+
+.verify-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    padding: 36px 32px;
+    box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+    text-align: center;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.brand-mark { width: 38px; height: 38px; overflow: hidden; position: relative; flex-shrink: 0; }
+.brand-mark img { position: absolute; width: 70px; max-width: none; height: auto; left: -15px; top: -1.5px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; text-align: left; }
+.brand-name { font-size: 1.2rem; font-weight: 800; color: #0F172A; }
+.brand-name span { color: #0284C7; }
+.brand-tagline { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; color: var(--color-text-secondary); text-transform: uppercase; margin-top: 2px; }
+
+.verify-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: var(--color-light-teal);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 8px;
+}
+
+.verify-desc {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+    margin-bottom: 24px;
+}
+
+.verify-desc strong {
+    display: block;
+    margin-top: 4px;
+    color: #0F172A;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.otp-inputs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.otp-digit {
+    width: 100%;
+    height: 54px;
+    border: 1.5px solid var(--color-border);
+    border-radius: 12px;
+    background: #F8FAFC;
+    font-size: 1.375rem;
+    font-weight: 700;
+    text-align: center;
+    color: #0F172A;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.otp-digit:focus {
+    outline: none;
+    background: #FFFFFF;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.form-feedback {
+    margin-bottom: 16px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    font-weight: 500;
+    text-align: left;
+}
+.form-feedback[hidden] { display: none; }
+.form-feedback.feedback-error { background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; }
+.form-feedback.feedback-success { background: #ECFDF3; border: 1px solid #ABEFC6; color: #067647; }
+.form-feedback.feedback-info { background: var(--color-tint-teal); border: 1px solid var(--color-light-teal); color: var(--color-primary); }
+
+.verify-button {
+    width: 100%;
+    height: 46px;
+    border: none;
+    border-radius: 10px;
+    background: var(--color-primary);
+    color: #FFFFFF;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+.verify-button:hover:not(:disabled) { background: var(--color-primary-hover); }
+.verify-button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.resend-section {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #F1F5F9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.resend-countdown {
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+}
+
+.resend-button {
+    background: none;
+    border: none;
+    color: var(--color-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+.resend-button:hover:not(:disabled) { text-decoration: underline; }
+.resend-button:disabled { color: #94A3B8; cursor: not-allowed; }
+
+.verify-footer {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+}
+.verify-footer a:hover { color: var(--color-primary); text-decoration: underline; }
+
+@media (max-width: 420px) {
+    .verify-card { padding: 28px 18px; }
+    .otp-inputs { gap: 6px; }
+    .otp-digit { height: 48px; font-size: 1.2rem; }
+}

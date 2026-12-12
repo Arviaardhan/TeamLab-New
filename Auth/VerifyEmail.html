@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifikasi Email - TeamLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Auth Style/VerifyEmail.css">
+</head>
+<body>
+    <main class="verify-page">
+        <section class="verify-card">
+            <a href="../index.html" class="brand" aria-label="TeamLab Beranda">
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="Auth%20Style/assets/logo-teamlab.png" alt="">
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">Team<span>Lab</span></span>
+                    <span class="brand-tagline">Connect Skills, Build Teams</span>
+                </span>
+            </a>
+
+            <div class="verify-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+            </div>
+
+            <h1>Verifikasi Email</h1>
+            <p class="verify-desc">
+                Kami telah mengirimkan kode OTP 6 digit ke alamat email:
+                <strong id="verify-email-display">-</strong>
+            </p>
+
+            <form id="verify-otp-form" novalidate>
+                <div class="otp-inputs" role="group" aria-label="Masukkan 6 digit kode OTP">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit" autocomplete="one-time-code" aria-label="Digit 1" required>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit" aria-label="Digit 2" required>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit" aria-label="Digit 3" required>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit" aria-label="Digit 4" required>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit" aria-label="Digit 5" required>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit" aria-label="Digit 6" required>
+                </div>
+
+                <div id="verify-feedback" class="form-feedback" role="alert" aria-live="polite" hidden></div>
+
+                <button type="submit" id="verify-submit-btn" class="verify-button" disabled>
+                    Verifikasi
+                </button>
+            </form>
+
+            <div class="resend-section">
+                <p id="resend-countdown" class="resend-countdown">Kirim ulang kode dalam 01:00</p>
+                <button type="button" id="resend-otp-btn" class="resend-button" disabled>
+                    Kirim Ulang Kode
+                </button>
+            </div>
+
+            <div class="verify-footer">
+                <a href="Login.html">← Kembali ke Login</a>
+                <span>•</span>
+                <a href="Register.html">Daftar Ulang</a>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../js/verifyEmail.js"></script>
+</body>
+</html>

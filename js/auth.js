@@ -438,6 +438,8 @@ async function handleRegisterSubmit(event) {
 
     clearFeedback(feedbackEl);
     clearInvalidStates(formEl);
+    const resendWrap = document.getElementById('resend-verification-wrap');
+    if (resendWrap) resendWrap.hidden = true;
 
     const firstName = (formEl.elements.namedItem('first_name')?.value || '').trim();
     const lastName = (formEl.elements.namedItem('last_name')?.value || '').trim();
@@ -496,6 +498,20 @@ async function handleRegisterSubmit(event) {
         });
 
         if (error) {
+            const rawMsg = String(error.message || '').toLowerCase();
+            if (error.code === 'email_not_confirmed' || rawMsg.includes('email not confirmed')) {
+                showFeedback(
+                    feedbackEl,
+                    'error',
+                    'Email Anda belum diverifikasi. Silakan masukkan kode OTP 6 digit untuk mengaktifkan akun.'
+                );
+                const goVerifyLink = document.getElementById('go-verify-link');
+                if (goVerifyLink) {
+                    goVerifyLink.href = `VerifyEmail.html?email=${encodeURIComponent(email)}`;
+                }
+                if (resendWrap) resendWrap.hidden = false;
+                return;
+            }
             showFeedback(feedbackEl, 'error', formatSupabaseAuthError(error));
             return;
         }
@@ -518,31 +534,32 @@ async function handleRegisterSubmit(event) {
 
         formEl.reset();
 
-        // Jangan menganggap user otomatis login jika Supabase membutuhkan konfirmasi email (session === null).
         if (data?.session) {
             willRedirect = true;
-            // Akhiri session awal agar pengguna masuk secara eksplisit dari halaman Login.
-            try {
-                await supabase.auth.signOut();
-            } catch {
-                // Abaikan error signOut agar redirect ke halaman Login tetap berjalan.
-            }
-
             showFeedback(
                 feedbackEl,
                 'success',
-                'Registrasi berhasil! Akun dan profil Anda telah dibuat. Mengalihkan ke halaman Login...'
+                'Registrasi berhasil! Mengalihkan ke halaman Profil...'
             );
 
             window.setTimeout(() => {
-                window.location.href = 'Login.html';
+                window.location.replace('Profile.html');
             }, REDIRECT_DELAY_MS);
         } else {
+            willRedirect = true;
+            try {
+                sessionStorage.setItem('teamlab_pending_verify_email', email);
+            } catch {
+                // Abaikan jika sessionStorage tidak tersedia
+            }
             showFeedback(
                 feedbackEl,
                 'info',
-                'Registrasi berhasil! Silakan periksa kotak masuk atau folder spam email Anda untuk verifikasi akun sebelum masuk.'
+                'Registrasi berhasil! Mengalihkan ke halaman verifikasi kode OTP...'
             );
+            window.setTimeout(() => {
+                window.location.href = `VerifyEmail.html?email=${encodeURIComponent(email)}`;
+            }, REDIRECT_DELAY_MS);
         }
     } catch (err) {
         showFeedback(feedbackEl, 'error', formatSupabaseAuthError(err));
@@ -573,6 +590,8 @@ async function handleLoginSubmit(event) {
 
     clearFeedback(feedbackEl);
     clearInvalidStates(formEl);
+    const resendWrap = document.getElementById('resend-verification-wrap');
+    if (resendWrap) resendWrap.hidden = true;
 
     const email = (formEl.elements.namedItem('email')?.value || '').trim();
     const password = formEl.elements.namedItem('password')?.value || '';
@@ -596,6 +615,20 @@ async function handleLoginSubmit(event) {
         });
 
         if (error) {
+            const rawMsg = String(error.message || '').toLowerCase();
+            if (error.code === 'email_not_confirmed' || rawMsg.includes('email not confirmed')) {
+                showFeedback(
+                    feedbackEl,
+                    'error',
+                    'Email Anda belum diverifikasi. Silakan masukkan kode OTP 6 digit untuk mengaktifkan akun.'
+                );
+                const goVerifyLink = document.getElementById('go-verify-link');
+                if (goVerifyLink) {
+                    goVerifyLink.href = `VerifyEmail.html?email=${encodeURIComponent(email)}`;
+                }
+                if (resendWrap) resendWrap.hidden = false;
+                return;
+            }
             showFeedback(feedbackEl, 'error', formatSupabaseAuthError(error));
             return;
         }
