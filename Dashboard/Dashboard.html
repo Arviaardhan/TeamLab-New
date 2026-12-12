@@ -4,55 +4,197 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - TeamLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="Dashboard Style/Dashboard.css">
 </head>
 <body>
-    <!-- Halaman Dashboard TeamLab -->
-    <header>
-        <h1>Dashboard TeamLab</h1>
+    <!-- NAVBAR -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="../Explore%20Teams/ExploreTeams.html" class="brand" aria-label="TeamLab Explore">
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="../Auth/Auth%20Style/assets/logo-teamlab.png" alt="">
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">Team<span>Lab</span></span>
+                    <span class="brand-tagline">Connect Skills, Build Teams</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="../Explore%20Teams/ExploreTeams.html" class="nav-link">Explore</a>
+                <a href="../Create%20Team/CreateTeam.html" class="nav-link">Create Team</a>
+                <a href="Dashboard.html" class="nav-link active" aria-current="page">Dashboard</a>
+                <a href="../Auth/Profile.html" class="nav-link">Profile</a>
+            </nav>
+
+            <button
+                type="button"
+                id="nav-toggle"
+                class="nav-toggle"
+                aria-label="Buka menu navigasi"
+                aria-expanded="false"
+                aria-controls="mobile-nav"
+            >
+                <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="4" y1="6" x2="20" y2="6" />
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                    <line x1="4" y1="18" x2="20" y2="18" />
+                </svg>
+                <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+        </div>
+
+        <nav id="mobile-nav" class="mobile-nav" aria-label="Navigasi mobile" aria-hidden="true">
+            <div class="mobile-nav-inner">
+                <div class="mobile-nav-content">
+                    <a href="../Explore%20Teams/ExploreTeams.html" class="mobile-nav-link">Explore</a>
+                    <a href="../Create%20Team/CreateTeam.html" class="mobile-nav-link">Create Team</a>
+                    <a href="Dashboard.html" class="mobile-nav-link active">Dashboard</a>
+                    <a href="../Auth/Profile.html" class="mobile-nav-link">Profile</a>
+                </div>
+            </div>
+        </nav>
     </header>
 
-    <main>
-        <!-- 1. Bagian Incoming Applications (Permintaan Bergabung Masuk) -->
-        <section id="incoming-applications">
-            <h2>Incoming Applications</h2>
-            <div class="applications-list">
-                <!-- Contoh Item Permintaan Bergabung -->
-                <article class="application-card">
-                    <h3 class="applicant-name">Nama Mahasiswa</h3>
-                    <p class="target-team">Tim Tujuan: <span>Nama Tim Lomba</span></p>
-                    <p class="applied-role">Role yang Dilamar: <span>Frontend Developer</span></p>
-                    <div class="applicant-skills">
-                        <span>Skill:</span>
-                        <span class="skill-tag">HTML/CSS</span>
-                        <span class="skill-tag">JavaScript</span>
-                    </div>
-                    <div class="application-actions">
-                        <button type="button" class="btn-approve">Approve</button>
-                        <button type="button" class="btn-decline">Decline</button>
-                    </div>
-                </article>
-            </div>
-        </section>
+    <main class="main-container">
+        <div id="auth-guard-status" class="status-banner" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="auth-guard-text">Memuat dashboard...</span>
+        </div>
 
-        <!-- 2. Bagian My Teams (Daftar Tim yang Dimiliki atau Diikuti) -->
-        <section id="my-teams">
-            <h2>My Teams</h2>
-            <div class="teams-list">
-                <!-- Contoh Item Tim Pengguna -->
-                <article class="team-card">
-                    <h3 class="team-name">Nama Tim Lomba</h3>
-                    <p class="team-members-count">Jumlah Anggota: <span>3 / 4</span></p>
-                    <p class="team-status">Status: <span class="status-badge recruiting">Recruiting</span> <!-- atau Full --></p>
-                    <div class="team-actions">
-                        <a href="../Team Management/TeamManagement.html" class="btn-manage">Manage</a>
+        <div id="dashboard-error" class="status-banner" hidden></div>
+
+        <section id="dashboard-app" hidden>
+            <div class="page-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Pantau permintaan bergabung, notifikasi aktivitas, tim yang kamu buat, dan tim yang kamu ikuti.</p>
+                </div>
+                <a href="../Create%20Team/CreateTeam.html" class="btn btn-primary">+ Create Team</a>
+            </div>
+
+            <!-- A. SUMMARY CARDS -->
+            <div class="summary-grid" aria-label="Ringkasan Dashboard">
+                <article class="summary-card">
+                    <div class="summary-icon is-teal" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="summary-meta">
+                        <strong id="stat-my-teams">0</strong>
+                        <span>My Teams</span>
+                    </div>
+                </article>
+
+                <article class="summary-card">
+                    <div class="summary-icon is-amber" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="summary-meta">
+                        <strong id="stat-pending-requests">0</strong>
+                        <span>Pending Requests</span>
+                    </div>
+                </article>
+
+                <article class="summary-card">
+                    <div class="summary-icon is-blue" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <polyline points="16 11 18 13 22 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="summary-meta">
+                        <strong id="stat-teams-in">0</strong>
+                        <span>Teams I'm In</span>
+                    </div>
+                </article>
+
+                <article class="summary-card">
+                    <div class="summary-icon is-rose" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                    </div>
+                    <div class="summary-meta">
+                        <strong id="stat-unread-notifs">0</strong>
+                        <span>Notifications</span>
                     </div>
                 </article>
             </div>
+
+            <!-- B & C. JOIN REQUESTS & NOTIFICATIONS TABS -->
+            <section class="dash-section">
+                <div class="tab-bar">
+                    <div class="segmented-control" role="tablist" aria-label="Aktivitas Dashboard">
+                        <button type="button" id="tab-requests-btn" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-requests">
+                            <span>Join Requests</span>
+                            <span id="tab-requests-badge" class="tab-pill" hidden>0</span>
+                        </button>
+                        <button type="button" id="tab-notifications-btn" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-notifications">
+                            <span>Notifications</span>
+                            <span id="tab-notifs-badge" class="tab-pill" hidden>0</span>
+                        </button>
+                    </div>
+                    <button type="button" id="mark-all-read-btn" class="btn-text" hidden>Tandai Semua Dibaca</button>
+                </div>
+
+                <div id="panel-requests" class="tab-panel" role="tabpanel" aria-labelledby="tab-requests-btn">
+                    <div id="join-requests-list" class="stack-list"></div>
+                </div>
+
+                <div id="panel-notifications" class="tab-panel" role="tabpanel" aria-labelledby="tab-notifications-btn" hidden>
+                    <div id="notifications-list" class="stack-list"></div>
+                </div>
+            </section>
+
+            <!-- D. MY TEAMS -->
+            <section class="dash-section">
+                <div class="section-head">
+                    <h2>My Teams</h2>
+                    <span id="my-teams-count-pill" class="count-pill">0 Tim</span>
+                </div>
+                <div id="my-teams-list" class="teams-grid"></div>
+            </section>
+
+            <!-- E. TEAMS I'M IN -->
+            <section class="dash-section">
+                <div class="section-head">
+                    <h2>Teams I'm In</h2>
+                    <span id="teams-in-count-pill" class="count-pill">0 Tim</span>
+                </div>
+                <div id="teams-in-list" class="teams-grid"></div>
+            </section>
         </section>
     </main>
 
-    <script src="../js/supabase.js"></script>
-    <script src="../js/dashboard.js"></script>
+    <!-- CONFIRM APPROVE / DECLINE MODAL -->
+    <div id="dash-confirm-backdrop" class="confirm-backdrop" hidden>
+        <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="dash-confirm-title">
+            <h3 id="dash-confirm-title">Konfirmasi Keputusan</h3>
+            <p id="dash-confirm-desc">-</p>
+            <p id="dash-confirm-error" class="confirm-error" hidden></p>
+            <div class="confirm-actions">
+                <button type="button" id="dash-confirm-cancel" class="btn btn-secondary">Batal</button>
+                <button type="button" id="dash-confirm-submit" class="btn btn-primary">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/dashboard.js"></script>
 </body>
 </html>

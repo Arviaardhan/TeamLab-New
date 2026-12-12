@@ -374,3 +374,25 @@ Seluruh 11 tabel pada schema `public` memiliki **RLS aktif (`true`)**.
 | `public.position_skills` | `Authenticated users can view position skills of visible teams` | `SELECT` | `authenticated` | `EXISTS (SELECT 1 FROM team_positions tp JOIN teams t ON t.id = tp.team_id WHERE tp.id = position_skills.position_id AND (t.status = 'open' OR t.created_by = (SELECT auth.uid())))` | - |
 
 > Tabel `public.team_private_contacts`, `public.team_members`, dan `public.applications` sengaja berstatus **RLS aktif (`true`), `0` policy, `0` privilege (`NONE`)** (*fail-closed*).
+
+
+---
+
+## Pembaruan Dashboard & Team Management (12 Desember 2026)
+
+1. **`public.notifications`**:
+   - Kolom: `id`, `user_id`, `type`, `title`, `message`, `related_team_id`, `related_application_id`, `action_url`, `is_read`, `read_at`, `created_at`.
+   - RLS aktif: `SELECT` dan `UPDATE (is_read, read_at)` hanya untuk `user_id = auth.uid()`. Tidak ada `INSERT`/`DELETE` langsung dari client.
+2. **Policy `SELECT` Terbatas**:
+   - `public.team_members`: `team_members_select_own` (`profile_id = auth.uid()`) dan `team_members_select_by_leader` (Ketua Tim pemilik tim).
+   - `public.applications`: `applications_select_applicant_or_leader` (pelamar atau Ketua Tim pemilik tim).
+   - `public.team_private_contacts`: tetap *fail-closed* (`NONE`).
+3. **RPC Baru (`SECURITY DEFINER`, `SET search_path = ''`, `EXECUTE` hanya `authenticated`)**:
+   - `public.apply_to_team(p_team_id, p_position_id, p_message)`
+   - `public.review_application(p_application_id, p_decision)`
+   - `public.get_team_private_contact_for_leader(p_team_id)`
+   - `public.update_team_info(...)`
+   - `public.update_team_status(p_team_id, p_status)`
+   - `public.upsert_team_position(...)`
+   - `public.delete_team_position(p_team_id, p_position_id)`
+   - `public.manage_team_member(p_team_id, p_member_id, p_action, p_new_position_id)`

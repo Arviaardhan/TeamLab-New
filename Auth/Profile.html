@@ -4,35 +4,64 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile - TeamLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="Auth Style/Profile.css">
 </head>
 <body>
     <!-- Halaman Profil Pengguna TeamLab -->
     <!-- NAVBAR -->
-  <header class="navbar">
-    <a href="../index.html" class="logo">
-      <span class="logo-icon">🧩</span>
-      <span class="logo-text">
-        <strong>Team<span>Lab</span></strong>
-        <small>TEAM COLLABORATE</small>
-      </span>
-    </a>
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="../Explore%20Teams/ExploreTeams.html" class="brand" aria-label="TeamLab Explore">
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="Auth%20Style/assets/logo-teamlab.png" alt="">
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">Team<span>Lab</span></span>
+                    <span class="brand-tagline">Connect Skills, Build Teams</span>
+                </span>
+            </a>
 
-    <nav class="nav-links">
-      <a href="../index.html">⌂ Home</a>
-      <a href="../Explore Teams/ExploreTeams.html">⌕ Explore</a>
-      <a href="../Talent/Talent.html">♟ Talent</a>
-      <a href="../Create Team/CreateTeam.html">⊕ Create</a>
-      <a href="../Dashboard/Dashboard.html">◷ Dashboard</a>
-      <a href="Profile.html" class="active">⚇ Profile</a>
-    </nav>
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="../Explore%20Teams/ExploreTeams.html" class="nav-link">Explore</a>
+                <a href="../Create%20Team/CreateTeam.html" class="nav-link">Create Team</a>
+                <a href="../Dashboard/Dashboard.html" class="nav-link">Dashboard</a>
+                <a href="Profile.html" class="nav-link active" aria-current="page">Profile</a>
+            </nav>
 
-    <div class="nav-actions">
-      <a href="../Notification/Notification.html" class="bell" aria-label="Notifikasi">🔔<span class="badge">3</span></a>
-      <a href="Login.html" class="login">Log In</a>
-      <a href="Register.html" class="btn-primary">Sign Up</a>
-    </div>
-  </header>
+            <button
+                type="button"
+                id="nav-toggle"
+                class="nav-toggle"
+                aria-label="Buka menu navigasi"
+                aria-expanded="false"
+                aria-controls="mobile-nav"
+            >
+                <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="4" y1="6" x2="20" y2="6" />
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                    <line x1="4" y1="18" x2="20" y2="18" />
+                </svg>
+                <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+        </div>
+
+        <nav id="mobile-nav" class="mobile-nav" aria-label="Navigasi mobile" aria-hidden="true">
+            <div class="mobile-nav-inner">
+                <div class="mobile-nav-content">
+                    <a href="../Explore%20Teams/ExploreTeams.html" class="mobile-nav-link">Explore</a>
+                    <a href="../Create%20Team/CreateTeam.html" class="mobile-nav-link">Create Team</a>
+                    <a href="../Dashboard/Dashboard.html" class="mobile-nav-link">Dashboard</a>
+                    <a href="Profile.html" class="mobile-nav-link active">Profile</a>
+                </div>
+            </div>
+        </nav>
+    </header>
 
   <!-- KONTEN -->
   <main class="container">
@@ -59,7 +88,10 @@
           <p id="profile-bio" class="bio">Belum diisi</p>
         </div>
 
-        <button type="button" class="btn-edit">✎ Edit Profile</button>
+        <div class="hero-actions">
+          <button type="button" class="btn-edit">✎ Edit Profile</button>
+          <button type="button" class="btn-logout" data-logout-btn>Logout</button>
+        </div>
 
         <div class="stats">
           <div class="stat"><strong>-</strong><span>Competitions</span></div>

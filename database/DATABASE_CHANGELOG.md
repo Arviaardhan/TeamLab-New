@@ -202,3 +202,10 @@ Dokumen ini mencatat seluruh perubahan dan migration yang telah diterapkan serta
 - **Verifikasi:**
   - Hasil pemeriksaan struktur, data, GRANT, RLS, dan Security/Performance Advisor.
 ```
+
+
+---
+
+## 2026-12-12 — Dashboard & Team Management
+- **Migration `add_dashboard_notifications_and_application_rpcs`**: Menambahkan tabel `public.notifications`, policy `SELECT` terbatas pada `team_members` & `applications`, serta RPC `apply_to_team()` dan `review_application()`.
+- **Migration `add_team_management_rpcs_and_leader_policy`**: Menambahkan policy `team_members_select_by_leader` serta RPC `get_team_private_contact_for_leader()`, `update_team_info()`, `update_team_status()`, `upsert_team_position()`, `delete_team_position()`, dan `manage_team_member()`.

@@ -5,6 +5,8 @@
  */
 
 import { supabase } from './supabase.js';
+import { initLogoutButtons } from './logoutModal.js';
+import { initMobileBottomNav } from './mobileBottomNav.js';
 
 export const COMPETITION_CATEGORIES = [
     'Teknologi & IT',
@@ -930,6 +932,8 @@ async function initCreateTeamPage() {
     if (!guardEl || !appEl) return;
 
     initMobileNav();
+    initMobileBottomNav();
+    initLogoutButtons(supabase);
     populateCategories();
     bindWizardEvents();
 
