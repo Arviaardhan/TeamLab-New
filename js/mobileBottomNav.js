@@ -6,9 +6,18 @@
 
 import { supabase } from './supabase.js';
 
+const NAV_ICONS = {
+    home: '<svg class="tl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+    explore: '<svg class="tl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+    talent: '<svg class="tl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    create: '<svg class="tl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>',
+    dashboard: '<svg class="tl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>',
+    profile: '<svg class="tl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>',
+};
+
 function getPathPrefix() {
     const path = decodeURIComponent(window.location.pathname || '').toLowerCase();
-    const subfolders = ['/explore teams/', '/create team/', '/auth/', '/dashboard/', '/talent/'];
+    const subfolders = ['/explore teams/', '/create team/', '/auth/', '/dashboard/', '/talent/', '/team management/'];
     return subfolders.some((dir) => path.includes(dir)) ? '../' : '';
 }
 
@@ -17,6 +26,7 @@ function detectActiveKey() {
     if (path.includes('exploreteams.html') || path.includes('teamdetail.html')) return 'explore';
     if (path.includes('talent.html') || path.includes('talentprofile.html')) return 'talent';
     if (path.includes('createteam.html')) return 'create';
+    if (path.includes('dashboard.html') || path.includes('teammanagement.html')) return 'dashboard';
     if (path.includes('profile.html')) return 'profile';
     return 'home';
 }
@@ -27,6 +37,16 @@ function ensureBottomNavStyles() {
     const style = document.createElement('style');
     style.id = 'teamlab-mobile-bottom-nav-style';
     style.textContent = `
+        .site-header .nav-links .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .site-header .nav-links .nav-link .tl-nav-icon {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
         .tl-bottom-nav {
             display: none;
         }
@@ -100,6 +120,51 @@ function ensureBottomNavStyles() {
     document.head.appendChild(style);
 }
 
+function enhanceDesktopNavbar(prefix, activeKey) {
+    const navLinks = document.querySelector('.site-header .nav-links');
+    if (!navLinks) return;
+
+    const links = Array.from(navLinks.querySelectorAll('.nav-link'));
+    const isLandingPage = links.length > 0 && links.every((a) => (a.getAttribute('href') || '').startsWith('#'));
+    if (isLandingPage) return;
+
+    const hasTalent = links.some((a) => (a.getAttribute('href') || '').toLowerCase().includes('talent.html'));
+    if (!hasTalent) {
+        const talentLink = document.createElement('a');
+        talentLink.href = `${prefix}Talent/Talent.html`;
+        talentLink.className = `nav-link${activeKey === 'talent' ? ' active' : ''}`;
+        if (activeKey === 'talent') talentLink.setAttribute('aria-current', 'page');
+        talentLink.textContent = 'Talent';
+
+        const exploreLink = links.find((a) => (a.getAttribute('href') || '').toLowerCase().includes('exploreteams.html'));
+        if (exploreLink && exploreLink.nextSibling) {
+            navLinks.insertBefore(talentLink, exploreLink.nextSibling);
+        } else if (exploreLink) {
+            navLinks.appendChild(talentLink);
+        } else {
+            navLinks.prepend(talentLink);
+        }
+    }
+
+    navLinks.querySelectorAll('.nav-link').forEach((link) => {
+        if (link.querySelector('.tl-nav-icon')) return;
+        const href = (link.getAttribute('href') || '').toLowerCase();
+        const text = (link.textContent || '').trim().toLowerCase();
+
+        let iconKey = null;
+        if (href.includes('index.html') || text === 'home' || text === 'beranda') iconKey = 'home';
+        else if (href.includes('exploreteams.html') || text === 'explore') iconKey = 'explore';
+        else if (href.includes('talent.html') || text === 'talent') iconKey = 'talent';
+        else if (href.includes('createteam.html') || text.includes('create')) iconKey = 'create';
+        else if (href.includes('dashboard.html') || text === 'dashboard') iconKey = 'dashboard';
+        else if (href.includes('profile.html') || text === 'profile') iconKey = 'profile';
+
+        if (iconKey && NAV_ICONS[iconKey]) {
+            link.insertAdjacentHTML('afterbegin', NAV_ICONS[iconKey]);
+        }
+    });
+}
+
 export async function initMobileBottomNav() {
     if (typeof document === 'undefined') return;
     if (document.getElementById('tl-mobile-bottom-nav')) return;
@@ -108,6 +173,8 @@ export async function initMobileBottomNav() {
 
     const prefix = getPathPrefix();
     const activeKey = detectActiveKey();
+
+    enhanceDesktopNavbar(prefix, activeKey);
 
     let isLoggedIn = false;
     try {
@@ -123,32 +190,38 @@ export async function initMobileBottomNav() {
                 key: 'home',
                 label: 'Home',
                 href: `${prefix}index.html`,
-                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+                icon: NAV_ICONS.home,
             }]
             : []),
         {
             key: 'explore',
             label: 'Explore',
             href: `${prefix}Explore%20Teams/ExploreTeams.html`,
-            icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+            icon: NAV_ICONS.explore,
         },
         {
             key: 'talent',
             label: 'Talent',
             href: `${prefix}Talent/Talent.html`,
-            icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+            icon: NAV_ICONS.talent,
         },
         {
             key: 'create',
             label: 'Create',
             href: isLoggedIn ? `${prefix}Create%20Team/CreateTeam.html` : `${prefix}Auth/Login.html`,
-            icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>',
+            icon: NAV_ICONS.create,
+        },
+        {
+            key: 'dashboard',
+            label: 'Dashboard',
+            href: isLoggedIn ? `${prefix}Dashboard/Dashboard.html` : `${prefix}Auth/Login.html`,
+            icon: NAV_ICONS.dashboard,
         },
         {
             key: 'profile',
             label: 'Profile',
             href: isLoggedIn ? `${prefix}Auth/Profile.html` : `${prefix}Auth/Login.html`,
-            icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>',
+            icon: NAV_ICONS.profile,
         },
     ];
 
