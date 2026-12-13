@@ -867,11 +867,9 @@ async function initTeamDetailPage(sessionUserId) {
         joinBtn.textContent = isFull ? 'Tim Sudah Penuh' : 'Rekrutmen Ditutup';
     } else {
         joinBtn.addEventListener('click', () => {
-            if (joinNote) {
-                joinNote.textContent = 'Pilih posisi terbuka di bawah untuk mengajukan lamaran bergabung.';
-                joinNote.hidden = false;
+            if (typeof window.__openTeamApplyModal === 'function') {
+                window.__openTeamApplyModal(team.openPositions[0]?.id);
             }
-            document.getElementById('detail-open-roles')?.scrollIntoView({ behavior: 'smooth' });
         });
     }
 
@@ -915,9 +913,137 @@ async function initTeamDetailPage(sessionUserId) {
                     <div class="skill-chips">
                         ${pos.skills.map((s) => `<span class="skill-chip">${escapeHtml(s.name)}</span>`).join('')}
                     </div>
+                    ${(!isLeader && !isClosed && !isRoleFull) ? `<button type="button" class="btn btn-primary btn-apply-role" data-apply-pos-id="${pos.id}" data-apply-pos-name="${escapeHtml(pos.role_name)}">Apply Posisi Ini</button>` : ''}
                 </div>
             `;
         }).join('');
+
+        // Wire Apply Modal
+        const applyBackdrop = document.getElementById('apply-modal-backdrop');
+        const applyModalTitle = document.getElementById('apply-modal-title');
+        const applyPositionSelect = document.getElementById('apply-position-select');
+        const applyForm = document.getElementById('apply-form');
+        const applyMsg = document.getElementById('apply-message');
+        const applyCharCounter = document.getElementById('apply-char-counter');
+        const applyFeedback = document.getElementById('apply-feedback');
+        const applyCloseBtn = document.getElementById('apply-close-btn');
+        const applyCancel = document.getElementById('apply-cancel-btn');
+        const applySubmit = document.getElementById('apply-submit-btn');
+        const applySubmitLabel = applySubmit?.querySelector('span');
+        const successToast = document.getElementById('apply-success-toast');
+        let isSubmitting = false;
+        let toastTimer = null;
+
+        const syncCharAndButton = () => {
+            const val = applyMsg?.value || '';
+            const trimmedLen = val.trim().length;
+            if (applyCharCounter) applyCharCounter.textContent = `${val.length}/200`;
+            if (applySubmit && !isSubmitting) {
+                applySubmit.disabled = trimmedLen === 0 || !applyPositionSelect?.value;
+            }
+        };
+
+        const closeApplyModal = () => {
+            if (isSubmitting) return;
+            if (applyBackdrop) applyBackdrop.hidden = true;
+            if (applyMsg) applyMsg.value = '';
+            if (applyFeedback) applyFeedback.hidden = true;
+            syncCharAndButton();
+        };
+
+        const showSuccessToast = () => {
+            if (!successToast) return;
+            successToast.hidden = false;
+            if (toastTimer) window.clearTimeout(toastTimer);
+            toastTimer = window.setTimeout(() => {
+                successToast.hidden = true;
+            }, 5000);
+        };
+
+        const openApplyModal = (preferredPositionId = null) => {
+            if (!applyBackdrop || !applyPositionSelect) return;
+            if (applyModalTitle) {
+                applyModalTitle.textContent = `Join ${team.competition_name || team.name}`;
+            }
+            applyPositionSelect.innerHTML = team.positions.map((p) => {
+                const filled = Number(p.filled_slots ?? 0);
+                const required = Number(p.required_members ?? 1);
+                const isRoleFull = Number(p.remaining_slots ?? (required - filled)) <= 0;
+                const label = `${escapeHtml(p.role_name)} (${filled}/${required})${isRoleFull ? ' - Penuh' : ''}`;
+                return `<option value="${p.id}"${isRoleFull ? ' disabled' : ''}>${label}</option>`;
+            }).join('');
+            const defaultPosId = (preferredPositionId && team.openPositions.some((p) => Number(p.id) === Number(preferredPositionId)))
+                ? preferredPositionId
+                : team.openPositions[0]?.id;
+            if (defaultPosId) {
+                applyPositionSelect.value = String(defaultPosId);
+            }
+            if (applyMsg) applyMsg.value = '';
+            if (applyFeedback) applyFeedback.hidden = true;
+            syncCharAndButton();
+            applyBackdrop.hidden = false;
+            applyMsg?.focus();
+        };
+
+        window.__openTeamApplyModal = openApplyModal;
+
+        rolesContainer.querySelectorAll('[data-apply-pos-id]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                openApplyModal(Number(btn.getAttribute('data-apply-pos-id')));
+            });
+        });
+
+        applyMsg?.addEventListener('input', syncCharAndButton);
+        applyPositionSelect?.addEventListener('change', syncCharAndButton);
+        applyCloseBtn?.addEventListener('click', closeApplyModal);
+        applyCancel?.addEventListener('click', closeApplyModal);
+        applyBackdrop?.addEventListener('click', (e) => {
+            if (e.target === applyBackdrop) closeApplyModal();
+        });
+
+        applyForm?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const posId = Number(applyPositionSelect?.value);
+            const intro = (applyMsg?.value || '').trim();
+            if (!posId || !intro || isSubmitting) return;
+
+            isSubmitting = true;
+            if (applySubmit) applySubmit.disabled = true;
+            if (applySubmitLabel) applySubmitLabel.textContent = 'Sending...';
+            if (applyFeedback) applyFeedback.hidden = true;
+
+            try {
+                const { data: appId, error: rpcErr } = await supabase.rpc('apply_to_team', {
+                    p_team_id: team.id,
+                    p_position_id: posId,
+                    p_message: intro,
+                });
+                if (rpcErr) throw rpcErr;
+
+                // Non-blocking email notification via Edge Function
+                try {
+                    await supabase.functions.invoke('notify-new-application', {
+                        body: { application_id: appId },
+                    });
+                } catch (emailErr) {
+                    console.warn('[TeamLab] Email notification skipped/failed:', emailErr);
+                }
+
+                isSubmitting = false;
+                if (applySubmitLabel) applySubmitLabel.textContent = 'Send Application';
+                closeApplyModal();
+                showSuccessToast();
+            } catch (err) {
+                isSubmitting = false;
+                if (applySubmitLabel) applySubmitLabel.textContent = 'Send Application';
+                syncCharAndButton();
+                if (applyFeedback) {
+                    applyFeedback.textContent = err?.message || 'Gagal mengirim lamaran.';
+                    applyFeedback.className = 'apply-feedback is-error';
+                    applyFeedback.hidden = false;
+                }
+            }
+        });
     }
 
     // E. Competition Resources
