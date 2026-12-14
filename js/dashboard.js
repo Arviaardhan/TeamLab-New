@@ -187,20 +187,20 @@ function renderJoinRequests(requests) {
             <div class="request-actions">
                 <a href="../Talent/TalentProfile.html?id=${encodeURIComponent(req.applicant_id)}" class="btn btn-secondary">Lihat Profil</a>
                 <button type="button" class="btn btn-danger-outline" data-action="decline">Decline</button>
-                <button type="button" class="btn btn-primary" data-action="approve">Approve</button>
+                <button type="button" class="btn btn-primary" data-action="shortlist">Shortlist</button>
             </div>
         `;
 
-        card.querySelector('[data-action="approve"]')?.addEventListener('click', () => {
+        card.querySelector('[data-action="shortlist"]')?.addEventListener('click', () => {
             openConfirmModal({
-                title: 'Setujui Permintaan Bergabung?',
-                desc: `${fullName} akan langsung bergabung sebagai ${req.team_positions?.role_name || 'anggota'} di tim ${req.teams?.name || ''}.`,
-                confirmLabel: 'Ya, Approve',
+                title: 'Masukkan ke Candidate Pool?',
+                desc: `${fullName} akan lolos seleksi awal dan masuk Candidate Pool tim ${req.teams?.name || ''}. Penentuan role & finalisasi dilakukan di Team Management.`,
+                confirmLabel: 'Ya, Shortlist',
                 isDanger: false,
                 onConfirm: async () => {
-                    const { error } = await supabase.rpc('review_application', {
+                    const { error } = await supabase.rpc('screen_application', {
                         p_application_id: req.id,
-                        p_decision: 'accepted',
+                        p_decision: 'shortlist',
                     });
                     if (error) throw error;
                 },
@@ -214,9 +214,9 @@ function renderJoinRequests(requests) {
                 confirmLabel: 'Ya, Decline',
                 isDanger: true,
                 onConfirm: async () => {
-                    const { error } = await supabase.rpc('review_application', {
+                    const { error } = await supabase.rpc('screen_application', {
                         p_application_id: req.id,
-                        p_decision: 'rejected',
+                        p_decision: 'reject',
                     });
                     if (error) throw error;
                 },
@@ -401,7 +401,7 @@ async function loadDashboardData() {
             `)
             .eq('profile_id', currentUserId)
             .eq('is_leader', false)
-            .in('member_status', ['provisional', 'active']),
+            .eq('member_status', 'active'),
         supabase
             .from('notifications')
             .select('id, type, title, message, related_team_id, action_url, is_read, created_at')

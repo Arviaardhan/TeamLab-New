@@ -266,6 +266,7 @@ async function initExploreTeamsPage() {
                 )
             `)
             .eq('status', 'open')
+            .is('recruitment_finalized_at', null)
             .order('created_at', { ascending: false }),
         supabase
             .from('skills')

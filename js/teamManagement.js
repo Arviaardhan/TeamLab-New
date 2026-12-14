@@ -15,10 +15,12 @@ let teamData = null;
 let activeSkills = [];
 let positionsData = [];
 let membersData = [];
+let allAppsData = [];
 let capMap = new Map();
 let goalsState = [];
 let selectedPosSkills = new Set();
 let pendingConfirmFn = null;
+let toastTimer = null;
 
 function escapeHtml(str) {
     return String(str ?? '')
@@ -29,6 +31,35 @@ function escapeHtml(str) {
         .replace(/'/g, '&#39;');
 }
 
+function getInitials(firstName, lastName) {
+    const f = (firstName || '').trim().charAt(0);
+    const l = (lastName || '').trim().charAt(0);
+    return (f + l).toUpperCase() || 'ML';
+}
+
+function formatRelativeTime(isoDate) {
+    if (!isoDate) return '';
+    const diffMs = Date.now() - new Date(isoDate).getTime();
+    const mins = Math.max(1, Math.floor(diffMs / 60000));
+    if (mins < 60) return `${mins} menit lalu`;
+    const hours = Math.floor(mins / 60);
+    if (hours < 24) return `${hours} jam lalu`;
+    const days = Math.floor(hours / 24);
+    return `${days} hari lalu`;
+}
+
+function showToast(isSuccess, msg) {
+    const el = document.getElementById('tm-toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = `tm-toast ${isSuccess ? 'is-success' : 'is-error'}`;
+    el.hidden = false;
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+        el.hidden = true;
+    }, 4500);
+}
+
 function showFeedback(elId, isSuccess, msg) {
     const el = document.getElementById(elId);
     if (!el) return;
@@ -37,22 +68,62 @@ function showFeedback(elId, isSuccess, msg) {
     el.hidden = false;
 }
 
+const TAB_TO_HASH = {
+    info: 'information',
+    members: 'members',
+    positions: 'positions',
+    requests: 'recruitment',
+    settings: 'settings',
+};
+
+const HASH_TO_TAB = {
+    information: 'info',
+    info: 'info',
+    members: 'members',
+    positions: 'positions',
+    recruitment: 'requests',
+    requests: 'requests',
+    settings: 'settings',
+};
+
 function initTabs() {
     const tabs = document.querySelectorAll('.tm-tab');
     const panels = document.querySelectorAll('.tm-panel');
+
+    const activateTab = (tabKey, updateHash = false) => {
+        const resolved = TAB_TO_HASH[tabKey] ? tabKey : 'info';
+        tabs.forEach((t) => {
+            const active = t.getAttribute('data-tab') === resolved;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => {
+            p.hidden = p.id !== `panel-${resolved}`;
+        });
+        if (updateHash) {
+            const hashName = TAB_TO_HASH[resolved];
+            const nextUrl = `${window.location.pathname}${window.location.search}#${hashName}`;
+            window.history.replaceState(null, '', nextUrl);
+        }
+    };
+
+    const getTabFromHash = () => {
+        const raw = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+        return HASH_TO_TAB[raw] || 'info';
+    };
+
     tabs.forEach((tab) => {
         tab.addEventListener('click', () => {
             const target = tab.getAttribute('data-tab');
-            tabs.forEach((t) => {
-                const active = t === tab;
-                t.classList.toggle('is-active', active);
-                t.setAttribute('aria-selected', String(active));
-            });
-            panels.forEach((p) => {
-                p.hidden = p.id !== `panel-${target}`;
-            });
+            activateTab(target, true);
         });
     });
+
+    window.addEventListener('hashchange', () => {
+        activateTab(getTabFromHash(), false);
+    });
+
+    activateTab(getTabFromHash(), false);
 }
 
 function initConfirmModal() {
@@ -150,8 +221,8 @@ function renderMembersList() {
     const tabCount = document.getElementById('tab-members-count');
     if (!list) return;
 
-    const activeMembers = membersData.filter((m) => m.member_status !== 'removed');
-    if (summary) summary.textContent = `${activeMembers.length} Anggota Aktif`;
+    const activeMembers = membersData.filter((m) => m.member_status === 'active');
+    if (summary) summary.textContent = `${activeMembers.length} Anggota Resmi`;
     if (tabCount) tabCount.textContent = String(activeMembers.length);
 
     if (activeMembers.length === 0) {
@@ -318,67 +389,385 @@ function renderPositionsList() {
     });
 }
 
+function getRoleDraftCounts(posId) {
+    const activeCount = membersData.filter((m) => !m.is_leader && m.member_status === 'active' && Number(m.position_id) === Number(posId)).length;
+    const draftCount = membersData.filter((m) => !m.is_leader && m.member_status === 'provisional' && Number(m.position_id) === Number(posId)).length;
+    return { activeCount, draftCount, total: activeCount + draftCount };
+}
+
+function buildRoleSelectOptions(selectedPosId = null, excludeProfileId = null) {
+    return positionsData.map((p) => {
+        const used = membersData.filter((m) => (
+            !m.is_leader
+            && Number(m.position_id) === Number(p.id)
+            && (m.member_status === 'active' || m.member_status === 'provisional')
+            && m.profile_id !== excludeProfileId
+        )).length;
+        const isFull = used >= Number(p.required_members);
+        const isSelected = selectedPosId !== null && Number(p.id) === Number(selectedPosId);
+        return `<option value="${p.id}"${isSelected ? ' selected' : ''}${isFull && !isSelected ? ' disabled' : ''}>${escapeHtml(p.role_name)} (${used}/${p.required_members})${isFull && !isSelected ? ' - Penuh' : ''}</option>`;
+    }).join('');
+}
+
 function renderRequestsList(requests) {
     const list = document.getElementById('tm-requests-list');
     const badge = document.getElementById('tab-requests-count');
+    const summary = document.getElementById('tm-requests-summary');
     if (badge) {
         badge.textContent = String(requests.length);
         badge.hidden = requests.length === 0;
     }
+    if (summary) summary.textContent = `${requests.length} Pending`;
     if (!list) return;
     if (requests.length === 0) {
-        list.innerHTML = '<div class="empty-card">Tidak ada permintaan bergabung yang menunggu keputusan.</div>';
+        list.innerHTML = '<div class="empty-card">Tidak ada lamaran baru yang menunggu seleksi awal.</div>';
         return;
     }
 
+    const isFinalized = Boolean(teamData?.recruitment_finalized_at);
     list.innerHTML = '';
     requests.forEach((req) => {
         const prof = req.profiles || {};
         const fullName = `${prof.first_name || ''} ${prof.last_name || ''}`.trim() || 'Mahasiswa';
+        const initials = getInitials(prof.first_name, prof.last_name);
+        const skills = (prof.profile_skills || []).map((ps) => ps.skills?.name).filter(Boolean);
         const card = document.createElement('div');
-        card.className = 'item-card';
+        card.className = 'cand-card';
         card.innerHTML = `
-            <div class="item-main">
-                <div class="item-title">${escapeHtml(fullName)}</div>
-                <p class="item-sub">Melamar posisi <strong>${escapeHtml(req.team_positions?.role_name || '-')}</strong></p>
-                ${req.message ? `<p class="item-sub">"${escapeHtml(req.message)}"</p>` : ''}
+            <div class="cand-top-row">
+                <div class="cand-header">
+                    <div class="cand-avatar">${escapeHtml(initials)}</div>
+                    <div>
+                        <div class="item-title">
+                            <span>${escapeHtml(fullName)}</span>
+                            <span class="source-badge is-applied">${escapeHtml(req.team_positions?.role_name || '-')}</span>
+                        </div>
+                        <div class="cand-meta">${escapeHtml(prof.university || 'Mahasiswa')} • ${escapeHtml(formatRelativeTime(req.created_at))}</div>
+                    </div>
+                </div>
             </div>
-            <div class="item-actions">
-                <button type="button" class="btn btn-danger-outline btn-sm" data-decline-req>Decline</button>
-                <button type="button" class="btn btn-primary btn-sm" data-approve-req>Approve</button>
+            ${req.message ? `<div class="cand-intro">"${escapeHtml(req.message)}"</div>` : ''}
+            ${skills.length > 0 ? `<div class="skill-chips" style="margin-top:0;">${skills.map((s) => `<span class="skill-chip">${escapeHtml(s)}</span>`).join('')}</div>` : ''}
+            <div class="cand-footer-actions">
+                <a href="../Talent/TalentProfile.html?id=${encodeURIComponent(req.applicant_id)}" class="btn btn-secondary btn-sm">View Profile</a>
+                <button type="button" class="btn btn-danger-outline btn-sm" data-reject-req${isFinalized ? ' disabled' : ''}>Reject</button>
+                <button type="button" class="btn btn-primary btn-sm" data-shortlist-req${isFinalized ? ' disabled' : ''}>Shortlist</button>
             </div>
         `;
-        card.querySelector('[data-approve-req]')?.addEventListener('click', () => {
-            openConfirmModal({
-                title: 'Setujui Lamaran?',
-                desc: `${fullName} akan bergabung sebagai ${req.team_positions?.role_name || 'anggota'}.`,
-                confirmLabel: 'Ya, Approve',
-                isDanger: false,
-                onConfirm: async () => {
-                    const { error } = await supabase.rpc('review_application', {
-                        p_application_id: req.id,
-                        p_decision: 'accepted',
-                    });
-                    if (error) throw error;
-                },
-            });
+        card.querySelector('[data-shortlist-req]')?.addEventListener('click', async (e) => {
+            const btn = e.currentTarget;
+            btn.disabled = true;
+            try {
+                const { error } = await supabase.rpc('screen_application', {
+                    p_application_id: req.id,
+                    p_decision: 'shortlist',
+                });
+                if (error) throw error;
+                showToast(true, `${fullName} berhasil dimasukkan ke Candidate Pool.`);
+                await loadAllTeamData();
+            } catch (err) {
+                showToast(false, err?.message || 'Gagal memasukkan kandidat ke Candidate Pool.');
+                btn.disabled = false;
+            }
         });
-        card.querySelector('[data-decline-req]')?.addEventListener('click', () => {
+        card.querySelector('[data-reject-req]')?.addEventListener('click', () => {
             openConfirmModal({
                 title: 'Tolak Lamaran?',
-                desc: `Lamaran ${fullName} akan ditolak.`,
-                confirmLabel: 'Ya, Decline',
+                desc: `Lamaran ${fullName} akan ditolak pada tahap seleksi awal.`,
+                confirmLabel: 'Ya, Reject',
                 isDanger: true,
                 onConfirm: async () => {
-                    const { error } = await supabase.rpc('review_application', {
+                    const { error } = await supabase.rpc('screen_application', {
                         p_application_id: req.id,
-                        p_decision: 'rejected',
+                        p_decision: 'reject',
                     });
                     if (error) throw error;
+                    showToast(true, `Lamaran ${fullName} telah ditolak.`);
                 },
             });
         });
         list.appendChild(card);
+    });
+}
+
+function renderCandidatePool() {
+    const list = document.getElementById('tm-pool-list');
+    const summary = document.getElementById('tm-pool-summary');
+    const searchQuery = (document.getElementById('tm-pool-search')?.value || '').trim().toLowerCase();
+    const allPoolMembers = membersData.filter((m) => !m.is_leader && m.member_status === 'waiting_assignment');
+    const poolMembers = searchQuery
+        ? allPoolMembers.filter((m) => {
+            const prof = m.profiles || {};
+            const name = `${prof.first_name || ''} ${prof.last_name || ''}`.trim().toLowerCase();
+            return name.includes(searchQuery);
+        })
+        : allPoolMembers;
+
+    if (summary) summary.textContent = `${allPoolMembers.length} Kandidat`;
+    if (!list) return;
+
+    if (allPoolMembers.length === 0) {
+        list.innerHTML = '<div class="empty-card">Candidate Pool masih kosong. Shortlist pelamar di atas atau undang kandidat.</div>';
+        return;
+    }
+    if (poolMembers.length === 0) {
+        list.innerHTML = '<div class="empty-card">Tidak ada kandidat di Candidate Pool yang cocok dengan pencarian.</div>';
+        return;
+    }
+
+    const isFinalized = Boolean(teamData?.recruitment_finalized_at);
+    list.innerHTML = '';
+    poolMembers.forEach((m) => {
+        const prof = m.profiles || {};
+        const fullName = `${prof.first_name || ''} ${prof.last_name || ''}`.trim() || 'Mahasiswa';
+        const initials = getInitials(prof.first_name, prof.last_name);
+        const skills = (prof.profile_skills || []).map((ps) => ps.skills?.name).filter(Boolean);
+        const relatedApp = allAppsData.find((a) => a.applicant_id === m.profile_id);
+        const preferredPosId = relatedApp?.position_id || null;
+        const sourceBadge = relatedApp
+            ? `<span class="source-badge is-applied">Applied: ${escapeHtml(relatedApp.team_positions?.role_name || '-')}</span>`
+            : '<span class="source-badge">Invited</span>';
+
+        const card = document.createElement('div');
+        card.className = 'cand-card';
+        if (!isFinalized) {
+            card.draggable = true;
+            card.dataset.profileId = m.profile_id;
+            card.addEventListener('dragstart', (e) => {
+                e.dataTransfer?.setData('text/plain', JSON.stringify({ profileId: m.profile_id, fullName }));
+                if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+            });
+        }
+        card.innerHTML = `
+            <div class="cand-top-row">
+                <div class="cand-header">
+                    <div class="cand-avatar">${escapeHtml(initials)}</div>
+                    <div>
+                        <div class="item-title">
+                            <span>${escapeHtml(fullName)}</span>
+                            ${sourceBadge}
+                        </div>
+                        <div class="cand-meta">${escapeHtml(prof.university || 'Mahasiswa')}</div>
+                    </div>
+                </div>
+                <a href="../Talent/TalentProfile.html?id=${encodeURIComponent(m.profile_id)}" class="btn btn-secondary btn-sm">Profile</a>
+            </div>
+            ${skills.length > 0 ? `<div class="skill-chips" style="margin-top:0;">${skills.map((s) => `<span class="skill-chip">${escapeHtml(s)}</span>`).join('')}</div>` : ''}
+            <div class="cand-footer-actions">
+                <select class="pool-role-select" aria-label="Pilih role draft untuk ${escapeHtml(fullName)}"${isFinalized ? ' disabled' : ''}>
+                    <option value="">-- Pilih Role Draft --</option>
+                    ${buildRoleSelectOptions(preferredPosId, m.profile_id)}
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" data-assign-draft${isFinalized ? ' disabled' : ''}>Assign to Role</button>
+            </div>
+        `;
+
+        card.querySelector('[data-assign-draft]')?.addEventListener('click', async (e) => {
+            const btn = e.currentTarget;
+            const posId = Number(card.querySelector('.pool-role-select')?.value);
+            if (!posId) {
+                showToast(false, 'Pilih role terlebih dahulu sebelum menempatkan ke Draft.');
+                return;
+            }
+            btn.disabled = true;
+            try {
+                const { error } = await supabase.rpc('update_draft_assignment', {
+                    p_team_id: teamId,
+                    p_profile_id: m.profile_id,
+                    p_position_id: posId,
+                });
+                if (error) throw error;
+                showToast(true, `${fullName} berhasil ditempatkan ke Draft Team Composition.`);
+                await loadAllTeamData();
+            } catch (err) {
+                showToast(false, err?.message || 'Gagal menempatkan kandidat ke Draft.');
+                btn.disabled = false;
+            }
+        });
+
+        list.appendChild(card);
+    });
+}
+
+function renderDraftComposition() {
+    const list = document.getElementById('tm-draft-list');
+    const pillsWrap = document.getElementById('tm-role-capacity-pills');
+    const summary = document.getElementById('tm-draft-summary');
+    const stageBadge = document.getElementById('tm-recruit-stage-badge');
+    const finalizeStatusPill = document.getElementById('tm-finalize-status-pill');
+    const finalizeSummary = document.getElementById('tm-finalize-summary');
+    const statTotal = document.getElementById('tm-stat-total');
+    const statSelected = document.getElementById('tm-stat-selected');
+    const statUnselected = document.getElementById('tm-stat-unselected');
+
+    const draftMembers = membersData.filter((m) => !m.is_leader && m.member_status === 'provisional');
+    const poolCount = membersData.filter((m) => !m.is_leader && m.member_status === 'waiting_assignment').length;
+    const pendingCount = allAppsData.filter((a) => a.status === 'pending').length;
+    const totalCandidates = draftMembers.length + poolCount + pendingCount;
+    const unselectedCount = poolCount + pendingCount;
+    const isFinalized = Boolean(teamData?.recruitment_finalized_at);
+
+    if (summary) summary.textContent = `${draftMembers.length} Draft`;
+    if (stageBadge) {
+        stageBadge.textContent = isFinalized ? 'Finalized' : 'In Progress';
+        stageBadge.classList.toggle('is-finalized', isFinalized);
+    }
+    if (finalizeStatusPill) {
+        finalizeStatusPill.textContent = isFinalized ? 'Finalized' : 'In Progress';
+        finalizeStatusPill.classList.toggle('is-finalized', isFinalized);
+    }
+    if (statTotal) statTotal.textContent = String(totalCandidates);
+    if (statSelected) statSelected.textContent = String(draftMembers.length);
+    if (statUnselected) statUnselected.textContent = String(unselectedCount);
+    if (finalizeSummary) {
+        finalizeSummary.textContent = isFinalized
+            ? 'Rekrutmen tim ini sudah difinalisasi. Seluruh anggota terpilih telah resmi bergabung.'
+            : 'Kandidat dalam Draft Team Composition akan resmi menjadi anggota tim setelah finalisasi.';
+    }
+    const finalizeBtn = document.getElementById('tm-finalize-btn');
+    if (finalizeBtn) {
+        finalizeBtn.disabled = isFinalized;
+        finalizeBtn.hidden = isFinalized;
+    }
+
+    if (pillsWrap) {
+        pillsWrap.innerHTML = positionsData.map((pos) => {
+            const counts = getRoleDraftCounts(pos.id);
+            const isFull = counts.total >= Number(pos.required_members);
+            return `<span class="role-cap-pill${isFull ? ' is-full' : ''}">${escapeHtml(pos.role_name)} ${counts.total}/${pos.required_members}</span>`;
+        }).join('');
+    }
+
+    if (!list) return;
+    if (positionsData.length === 0) {
+        list.innerHTML = '<div class="empty-card">Belum ada posisi yang dibuka.</div>';
+        return;
+    }
+
+    list.innerHTML = '';
+    positionsData.forEach((pos) => {
+        const counts = getRoleDraftCounts(pos.id);
+        const pct = Math.min(100, Math.round((counts.total / Math.max(1, Number(pos.required_members))) * 100));
+        const roleMembers = membersData.filter((m) => (
+            !m.is_leader
+            && Number(m.position_id) === Number(pos.id)
+            && (m.member_status === 'active' || m.member_status === 'provisional')
+        ));
+
+        const roleCard = document.createElement('div');
+        roleCard.className = 'draft-role-card';
+        roleCard.innerHTML = `
+            <div class="draft-role-head">
+                <span class="draft-role-title">${escapeHtml(pos.role_name)}</span>
+                <span class="count-pill">${counts.total}/${pos.required_members} Filled</span>
+            </div>
+            <div class="draft-progress-track"><div class="draft-progress-fill" style="width:${pct}%"></div></div>
+            <div class="draft-slot-list"></div>
+        `;
+
+        if (!isFinalized) {
+            roleCard.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                roleCard.classList.add('is-drag-over');
+            });
+            roleCard.addEventListener('dragleave', () => {
+                roleCard.classList.remove('is-drag-over');
+            });
+            roleCard.addEventListener('drop', async (e) => {
+                e.preventDefault();
+                roleCard.classList.remove('is-drag-over');
+                try {
+                    const payload = JSON.parse(e.dataTransfer?.getData('text/plain') || '{}');
+                    if (!payload.profileId) return;
+                    const { error } = await supabase.rpc('update_draft_assignment', {
+                        p_team_id: teamId,
+                        p_profile_id: payload.profileId,
+                        p_position_id: pos.id,
+                    });
+                    if (error) throw error;
+                    showToast(true, `${payload.fullName || 'Kandidat'} ditempatkan ke ${pos.role_name}.`);
+                    await loadAllTeamData();
+                } catch (err) {
+                    showToast(false, err?.message || 'Gagal menempatkan kandidat ke role ini.');
+                }
+            });
+        }
+
+        const slotList = roleCard.querySelector('.draft-slot-list');
+        if (roleMembers.length === 0) {
+            slotList.innerHTML = '<div class="draft-drop-hint">Drag kandidat dari Candidate Pool ke sini atau gunakan tombol Assign</div>';
+        } else {
+            roleMembers.forEach((m) => {
+                const prof = m.profiles || {};
+                const fullName = `${prof.first_name || ''} ${prof.last_name || ''}`.trim() || 'Mahasiswa';
+                const row = document.createElement('div');
+                row.className = 'draft-member-row';
+
+                if (m.member_status === 'active') {
+                    row.innerHTML = `
+                        <div class="draft-member-top">
+                            <strong>${escapeHtml(fullName)}</strong>
+                            <span class="role-badge is-member">Official Member</span>
+                        </div>
+                    `;
+                } else {
+                    row.innerHTML = `
+                        <div class="draft-member-top">
+                            <strong>${escapeHtml(fullName)}</strong>
+                            <span class="source-badge is-draft">Draft</span>
+                        </div>
+                        <div class="draft-member-controls">
+                            <select class="draft-change-select" aria-label="Ubah role ${escapeHtml(fullName)}"${isFinalized ? ' disabled' : ''}>
+                                ${buildRoleSelectOptions(pos.id, m.profile_id)}
+                            </select>
+                            <button type="button" class="btn btn-secondary btn-sm" data-change-draft${isFinalized ? ' disabled' : ''}>Change Role</button>
+                            <button type="button" class="btn btn-danger-outline btn-sm" data-return-pool${isFinalized ? ' disabled' : ''}>Return to Pool</button>
+                        </div>
+                    `;
+
+                    row.querySelector('[data-change-draft]')?.addEventListener('click', async (e) => {
+                        const btn = e.currentTarget;
+                        const newPosId = Number(row.querySelector('.draft-change-select')?.value);
+                        if (!newPosId || newPosId === Number(pos.id)) return;
+                        btn.disabled = true;
+                        try {
+                            const { error } = await supabase.rpc('update_draft_assignment', {
+                                p_team_id: teamId,
+                                p_profile_id: m.profile_id,
+                                p_position_id: newPosId,
+                            });
+                            if (error) throw error;
+                            showToast(true, `Role draft ${fullName} berhasil diubah.`);
+                            await loadAllTeamData();
+                        } catch (err) {
+                            showToast(false, err?.message || 'Gagal mengubah role draft.');
+                            btn.disabled = false;
+                        }
+                    });
+
+                    row.querySelector('[data-return-pool]')?.addEventListener('click', async (e) => {
+                        const btn = e.currentTarget;
+                        btn.disabled = true;
+                        try {
+                            const { error } = await supabase.rpc('update_draft_assignment', {
+                                p_team_id: teamId,
+                                p_profile_id: m.profile_id,
+                                p_position_id: null,
+                            });
+                            if (error) throw error;
+                            showToast(true, `${fullName} dikembalikan ke Candidate Pool.`);
+                            await loadAllTeamData();
+                        } catch (err) {
+                            showToast(false, err?.message || 'Gagal mengembalikan kandidat ke Candidate Pool.');
+                            btn.disabled = false;
+                        }
+                    });
+                }
+                slotList.appendChild(row);
+            });
+        }
+
+        list.appendChild(roleCard);
     });
 }
 
@@ -388,7 +777,7 @@ async function loadAllTeamData() {
             .from('teams')
             .select(`
                 id, created_by, name, description, competition_name, competition_category,
-                registration_link, resource_link, deadline, competition_deadline, application_deadline, status,
+                registration_link, resource_link, deadline, competition_deadline, application_deadline, status, recruitment_finalized_at,
                 team_goals ( id, goal_text, sort_order ),
                 team_positions ( id, role_name, description, required_members, position_skills ( skills ( id, name ) ) )
             `)
@@ -397,14 +786,13 @@ async function loadAllTeamData() {
         supabase.from('skills').select('id, name').eq('is_active', true).order('name', { ascending: true }),
         supabase
             .from('team_members')
-            .select('id, team_id, profile_id, position_id, is_leader, member_status, profiles ( id, first_name, last_name, university ), team_positions ( id, role_name )')
+            .select('id, team_id, profile_id, position_id, is_leader, member_status, profiles ( id, first_name, last_name, university, profile_skills ( skills ( id, name ) ) ), team_positions ( id, role_name )')
             .eq('team_id', teamId)
             .order('is_leader', { ascending: false }),
         supabase
             .from('applications')
-            .select('id, applicant_id, position_id, message, status, created_at, team_positions ( id, role_name ), profiles:applicant_id ( id, first_name, last_name )')
+            .select('id, applicant_id, position_id, message, status, created_at, team_positions ( id, role_name ), profiles:applicant_id ( id, first_name, last_name, university, profile_skills ( skills ( id, name ) ) )')
             .eq('team_id', teamId)
-            .eq('status', 'pending')
             .order('created_at', { ascending: false }),
         supabase.rpc('get_team_private_contact_for_leader', { p_team_id: teamId }),
     ]);
@@ -420,6 +808,7 @@ async function loadAllTeamData() {
     activeSkills = skillsRes.data || [];
     positionsData = (teamData.team_positions || []).slice().sort((a, b) => a.id - b.id);
     membersData = membersRes.data || [];
+    allAppsData = appsRes.data || [];
 
     const { data: capData } = await supabase.rpc('get_team_position_capacities', { p_team_ids: [teamId] });
     capMap.clear();
@@ -461,13 +850,157 @@ async function loadAllTeamData() {
 
     renderMembersList();
     renderPositionsList();
-    renderRequestsList(appsRes.data || []);
+    renderRequestsList(allAppsData.filter((a) => a.status === 'pending'));
+    renderCandidatePool();
+    renderDraftComposition();
+}
+
+function initHowItWorksModal() {
+    const triggerBtn = document.getElementById('tm-how-it-works-btn');
+    const backdrop = document.getElementById('tm-how-modal-backdrop');
+    const closeX = document.getElementById('tm-how-close-x');
+    const closeBtn = document.getElementById('tm-how-close-btn');
+    if (!triggerBtn || !backdrop) return;
+
+    const closeModal = () => {
+        backdrop.hidden = true;
+    };
+
+    triggerBtn.addEventListener('click', () => {
+        backdrop.hidden = false;
+    });
+    closeX?.addEventListener('click', closeModal);
+    closeBtn?.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !backdrop.hidden) closeModal();
+    });
+}
+
+function initFinalizeWorkflow() {
+    const triggerBtn = document.getElementById('tm-finalize-btn');
+    const reviewBackdrop = document.getElementById('tm-finalize-review-backdrop');
+    const reviewCloseX = document.getElementById('tm-fin-review-close-x');
+    const reviewCancel = document.getElementById('tm-fin-review-cancel');
+    const reviewNext = document.getElementById('tm-fin-review-next');
+
+    const confirmBackdrop = document.getElementById('tm-finalize-confirm-backdrop');
+    const confirmBack = document.getElementById('tm-fin-confirm-back');
+    const confirmSubmit = document.getElementById('tm-fin-confirm-submit');
+    const confirmErr = document.getElementById('tm-fin-confirm-error');
+
+    const successBackdrop = document.getElementById('tm-finalize-success-backdrop');
+    const successDone = document.getElementById('tm-fin-success-done');
+
+    if (!triggerBtn || !reviewBackdrop || !confirmBackdrop || !successBackdrop) return;
+
+    let isFinalizing = false;
+
+    const openReviewModal = () => {
+        if (teamData?.recruitment_finalized_at) return;
+        const draftMembers = membersData.filter((m) => !m.is_leader && m.member_status === 'provisional');
+        const poolCount = membersData.filter((m) => !m.is_leader && m.member_status === 'waiting_assignment').length;
+        const pendingCount = allAppsData.filter((a) => a.status === 'pending').length;
+
+        const selCountEl = document.getElementById('tm-fin-selected-count');
+        const rejCountEl = document.getElementById('tm-fin-rejected-count');
+        const selListEl = document.getElementById('tm-fin-selected-list');
+
+        if (selCountEl) selCountEl.textContent = String(draftMembers.length);
+        if (rejCountEl) rejCountEl.textContent = String(poolCount + pendingCount);
+        if (selListEl) {
+            if (draftMembers.length === 0) {
+                selListEl.innerHTML = '<li><span class="helper-text">Belum ada kandidat di Draft Team Composition.</span></li>';
+            } else {
+                selListEl.innerHTML = draftMembers.map((m) => {
+                    const prof = m.profiles || {};
+                    const name = `${prof.first_name || ''} ${prof.last_name || ''}`.trim() || 'Mahasiswa';
+                    const role = m.team_positions?.role_name || '-';
+                    return `<li><strong>${escapeHtml(name)}</strong><span class="source-badge is-applied">${escapeHtml(role)}</span></li>`;
+                }).join('');
+            }
+        }
+
+        reviewBackdrop.hidden = false;
+    };
+
+    triggerBtn.addEventListener('click', openReviewModal);
+    reviewCloseX?.addEventListener('click', () => { reviewBackdrop.hidden = true; });
+    reviewCancel?.addEventListener('click', () => { reviewBackdrop.hidden = true; });
+    reviewBackdrop.addEventListener('click', (e) => {
+        if (e.target === reviewBackdrop) reviewBackdrop.hidden = true;
+    });
+
+    // Step 1 -> Step 2 (NO RPC call here)
+    reviewNext?.addEventListener('click', () => {
+        reviewBackdrop.hidden = true;
+        if (confirmErr) confirmErr.hidden = true;
+        confirmBackdrop.hidden = false;
+    });
+
+    // Step 2 -> Go Back to Step 1
+    confirmBack?.addEventListener('click', () => {
+        if (isFinalizing) return;
+        confirmBackdrop.hidden = true;
+        reviewBackdrop.hidden = false;
+    });
+
+    // Step 2 -> Execute finalize_team_recruitment RPC
+    confirmSubmit?.addEventListener('click', async () => {
+        if (isFinalizing || teamData?.recruitment_finalized_at) return;
+        isFinalizing = true;
+        confirmSubmit.disabled = true;
+        if (confirmBack) confirmBack.disabled = true;
+        confirmSubmit.textContent = 'Finalizing...';
+        if (confirmErr) confirmErr.hidden = true;
+
+        try {
+            const { data: result, error: rpcErr } = await supabase.rpc('finalize_team_recruitment', {
+                p_team_id: teamId,
+            });
+            if (rpcErr) throw rpcErr;
+
+            // Non-blocking finalization email notification (server determines recipients from DB)
+            try {
+                await supabase.functions.invoke('notify-recruitment-finalized', {
+                    body: { team_id: teamId },
+                });
+            } catch (emailErr) {
+                console.warn('[TeamLab] Finalization email notification skipped/failed:', emailErr);
+            }
+
+            confirmBackdrop.hidden = true;
+            await loadAllTeamData();
+            successBackdrop.hidden = false;
+        } catch (err) {
+            if (confirmErr) {
+                confirmErr.textContent = err?.message || 'Gagal memfinalisasi rekrutmen.';
+                confirmErr.hidden = false;
+            }
+        } finally {
+            isFinalizing = false;
+            confirmSubmit.disabled = false;
+            if (confirmBack) confirmBack.disabled = false;
+            confirmSubmit.textContent = 'Yes, Finalize Recruitment';
+        }
+    });
+
+    successDone?.addEventListener('click', () => {
+        successBackdrop.hidden = true;
+    });
+    successBackdrop.addEventListener('click', (e) => {
+        if (e.target === successBackdrop) successBackdrop.hidden = true;
+    });
 }
 
 async function initTeamManagement() {
     initMobileBottomNav();
     initTabs();
     initConfirmModal();
+    initHowItWorksModal();
+    initFinalizeWorkflow();
 
     const catSelect = document.getElementById('tm-category');
     if (catSelect) {
@@ -508,6 +1041,10 @@ async function initTeamManagement() {
             errBox.hidden = false;
         }
     }
+
+    document.getElementById('tm-pool-search')?.addEventListener('input', () => {
+        renderCandidatePool();
+    });
 
     document.getElementById('tm-add-goal-btn')?.addEventListener('click', () => {
         if (goalsState.length < 7) {
