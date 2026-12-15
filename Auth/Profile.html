@@ -3,14 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile - TeamLab</title>
+    <title>My Profile - TeamLab</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="Auth Style/Profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Auth%20Style/Profile.css">
 </head>
 <body>
-    <!-- Halaman Profil Pengguna TeamLab -->
     <!-- NAVBAR -->
     <header class="site-header">
         <div class="nav-container">
@@ -26,6 +25,7 @@
 
             <nav class="nav-links" aria-label="Navigasi utama">
                 <a href="../Explore%20Teams/ExploreTeams.html" class="nav-link">Explore</a>
+                <a href="../Talent/Talent.html" class="nav-link">Talent</a>
                 <a href="../Create%20Team/CreateTeam.html" class="nav-link">Create Team</a>
                 <a href="../Dashboard/Dashboard.html" class="nav-link">Dashboard</a>
                 <a href="Profile.html" class="nav-link active" aria-current="page">Profile</a>
@@ -55,6 +55,7 @@
             <div class="mobile-nav-inner">
                 <div class="mobile-nav-content">
                     <a href="../Explore%20Teams/ExploreTeams.html" class="mobile-nav-link">Explore</a>
+                    <a href="../Talent/Talent.html" class="mobile-nav-link">Talent</a>
                     <a href="../Create%20Team/CreateTeam.html" class="mobile-nav-link">Create Team</a>
                     <a href="../Dashboard/Dashboard.html" class="mobile-nav-link">Dashboard</a>
                     <a href="Profile.html" class="mobile-nav-link active">Profile</a>
@@ -63,90 +64,239 @@
         </nav>
     </header>
 
-  <!-- KONTEN -->
-  <main class="container">
-
-    <!-- STATUS LOADING / ERROR / NOT FOUND -->
-    <div id="profile-status" class="profile-status status-loading" role="status" aria-live="polite">
-      <span class="status-spinner" aria-hidden="true"></span>
-      <span>Memuat data profil...</span>
-    </div>
-
-    <div id="profile-content" hidden>
-      <!-- HERO PROFIL -->
-      <section class="hero">
-        <div id="profile-avatar" class="avatar">--</div>
-
-        <div class="hero-info">
-          <h1 id="profile-full-name">Memuat...</h1>
-          <p id="profile-study-program" class="major">Belum diisi</p>
-          <p id="profile-university" class="campus">Belum diisi</p>
-          <div class="hero-meta">
-            <span class="meta-pill">Peran Utama: <strong id="profile-primary-role">Belum diisi</strong></span>
-            <span class="meta-pill">Skill Utama: <strong id="profile-primary-skill">Belum diisi</strong></span>
-          </div>
-          <p id="profile-bio" class="bio">Belum diisi</p>
+    <!-- KONTEN -->
+    <main class="container">
+        <div id="profile-status" class="profile-status status-loading" role="status" aria-live="polite">
+            <span class="status-spinner" aria-hidden="true"></span>
+            <span>Memuat data profil...</span>
         </div>
 
-        <div class="hero-actions">
-          <button type="button" class="btn-edit">✎ Edit Profile</button>
-          <button type="button" class="btn-logout" data-logout-btn>Logout</button>
-        </div>
+        <div id="profile-content" hidden>
+            <!-- PROFILE HEADER -->
+            <section class="hero">
+                <div class="hero-top">
+                    <div class="hero-identity">
+                        <div id="profile-avatar" class="avatar">--</div>
+                        <div class="hero-info">
+                            <h1 id="profile-full-name">Memuat...</h1>
+                            <div class="hero-badges">
+                                <span id="profile-university" class="uni-badge">Belum diisi</span>
+                            </div>
+                            <p id="profile-study-program" class="major">Belum diisi</p>
+                        </div>
+                    </div>
 
-        <div class="stats">
-          <div class="stat"><strong>-</strong><span>Competitions</span></div>
-          <div class="stat"><strong>-</strong><span>Wins</span></div>
-          <div class="stat"><strong>-</strong><span>Teams</span></div>
-        </div>
-      </section>
+                    <div class="hero-actions">
+                        <button type="button" id="open-edit-profile-btn" class="btn btn-primary btn-edit">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                            <span>Edit Profile</span>
+                        </button>
+                    </div>
+                </div>
 
-      <!-- GRID 2 KOLOM -->
-      <div class="grid">
+                <div class="stats stats-two">
+                    <div class="stat">
+                        <strong id="stat-teams">0</strong>
+                        <span>Teams</span>
+                    </div>
+                    <div class="stat">
+                        <strong id="stat-wins">0</strong>
+                        <span>Wins</span>
+                    </div>
+                </div>
+            </section>
 
-        <div class="col">
-          <section class="card">
-            <h2><span class="icon">📖</span> Skills</h2>
-            <div id="profile-skills-list" class="tags">
-              <p class="empty-state">Belum ada skill yang ditambahkan.</p>
+            <!-- ABOUT CARD -->
+            <section class="card">
+                <div class="card-head">
+                    <h2>About</h2>
+                </div>
+                <p id="profile-bio" class="bio">Belum diisi</p>
+                <div class="about-meta-grid">
+                    <div class="about-meta-item">
+                        <span class="about-meta-label">Peran Utama</span>
+                        <strong id="profile-primary-role">Belum diisi</strong>
+                    </div>
+                    <div class="about-meta-item">
+                        <span class="about-meta-label">Fokus Keahlian</span>
+                        <strong id="profile-primary-skill">Belum diisi</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GRID 2 KOLOM -->
+            <div class="grid">
+                <div class="col">
+                    <!-- SKILLS -->
+                    <section class="card">
+                        <div class="card-head">
+                            <h2 class="title-with-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                <span>Skills &amp; Expertise</span>
+                            </h2>
+                        </div>
+                        <div id="profile-skills-list" class="tags">
+                            <p class="empty-state">Belum ada skill yang ditambahkan.</p>
+                        </div>
+                    </section>
+
+                    <!-- TEAMS & PROJECTS -->
+                    <section class="card">
+                        <div class="card-head">
+                            <h2>Teams &amp; Projects</h2>
+                            <span id="profile-teams-count" class="count-pill">0 Tim</span>
+                        </div>
+                        <div id="profile-teams-list" class="stack-list">
+                            <p class="empty-state">Belum ada tim resmi yang diikuti.</p>
+                        </div>
+                        <div class="section-divider"></div>
+                        <h3 class="sub-heading">Projects</h3>
+                        <p class="empty-state">Belum ada proyek yang tersimpan di database.</p>
+                    </section>
+
+                    <!-- COMPETITION ACHIEVEMENTS -->
+                    <section class="card">
+                        <div class="card-head">
+                            <h2>Competition Achievements</h2>
+                            <span id="profile-ach-count" class="count-pill">0 Prestasi</span>
+                        </div>
+                        <div id="profile-achievements-list" class="stack-list">
+                            <p class="empty-state">Belum ada pencapaian kompetisi yang tercatat.</p>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col">
+                    <!-- PORTFOLIO LINKS -->
+                    <section class="card">
+                        <div class="card-head">
+                            <h2>Portfolio Links</h2>
+                        </div>
+                        <div class="links-stack">
+                            <a id="profile-github-link" class="link-item link-empty" aria-disabled="true">
+                                <span class="link-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                </span>
+                                <span class="link-label">GitHub</span>
+                                <span id="profile-github-status" class="ext">Belum diisi</span>
+                            </a>
+                            <a id="profile-linkedin-link" class="link-item link-empty" aria-disabled="true">
+                                <span class="link-icon in" aria-hidden="true">in</span>
+                                <span class="link-label">LinkedIn</span>
+                                <span id="profile-linkedin-status" class="ext">Belum diisi</span>
+                            </a>
+                            <a id="profile-portfolio-link" class="link-item link-empty" aria-disabled="true">
+                                <span class="link-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                </span>
+                                <span class="link-label">Personal Portfolio</span>
+                                <span id="profile-portfolio-status" class="ext">Belum diisi</span>
+                            </a>
+                        </div>
+                    </section>
+                </div>
             </div>
-          </section>
 
-          <section class="card">
-            <h2><span class="icon">👥</span> Teams &amp; Projects</h2>
-            <p class="empty-state">Belum ada tim atau proyek yang diikuti.</p>
-          </section>
+            <!-- ACCOUNT SETTINGS & LOGOUT (PALING BAWAH) -->
+            <section class="card account-card">
+                <div class="account-row">
+                    <div>
+                        <h2>Account Settings</h2>
+                        <p class="account-desc">Kelola sesi login akun TeamLab Anda pada perangkat ini.</p>
+                    </div>
+                    <button type="button" class="btn btn-danger-soft" data-logout-btn>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </section>
         </div>
+    </main>
 
-        <div class="col">
-          <section class="card">
-            <h2>Portfolio Links</h2>
-            <a id="profile-github-link" class="link-item link-empty" aria-disabled="true">
-              <span class="link-icon">🐙</span>
-              <span class="link-label">GitHub</span>
-              <span id="profile-github-status" class="ext">Belum diisi</span>
-            </a>
-            <a id="profile-linkedin-link" class="link-item link-empty" aria-disabled="true">
-              <span class="link-icon in">in</span>
-              <span class="link-label">LinkedIn</span>
-              <span id="profile-linkedin-status" class="ext">Belum diisi</span>
-            </a>
-            <a id="profile-portfolio-link" class="link-item link-empty" aria-disabled="true">
-              <span class="link-icon">🌐</span>
-              <span class="link-label">Portfolio</span>
-              <span id="profile-portfolio-status" class="ext">Belum diisi</span>
-            </a>
-          </section>
+    <!-- EDIT PROFILE MODAL -->
+    <div id="edit-profile-backdrop" class="modal-backdrop" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="edit-profile-title">
+            <div class="modal-header">
+                <h3 id="edit-profile-title">Edit Profile</h3>
+                <button type="button" id="edit-profile-close-x" class="modal-close-x" aria-label="Tutup modal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="edit-profile-form" class="modal-body" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="ep-first-name">Nama Depan <span class="req">*</span></label>
+                        <input type="text" id="ep-first-name" maxlength="80" required>
+                        <p id="err-ep-first-name" class="field-error" hidden></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="ep-last-name">Nama Belakang</label>
+                        <input type="text" id="ep-last-name" maxlength="80">
+                    </div>
+                    <div class="form-group">
+                        <label for="ep-university">Universitas / Instansi</label>
+                        <input type="text" id="ep-university" maxlength="120">
+                    </div>
+                    <div class="form-group">
+                        <label>Jurusan / Program Studi <span class="req">*</span></label>
+                        <div id="ep-major-dd" class="ep-sdd">
+                            <button type="button" id="ep-major-trigger" class="ep-sdd-trigger" aria-haspopup="listbox" aria-expanded="false">
+                                <span id="ep-major-label">Pilih Jurusan...</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div id="ep-major-panel" class="ep-sdd-panel" hidden>
+                                <div class="ep-sdd-search-wrap">
+                                    <input type="search" id="ep-major-search" class="ep-sdd-search" placeholder="Cari jurusan..." autocomplete="off">
+                                </div>
+                                <div id="ep-major-list" class="ep-sdd-list" role="listbox"></div>
+                            </div>
+                        </div>
+                        <p id="err-ep-study-program" class="field-error" hidden></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="ep-primary-role">Peran Utama <span class="req">*</span></label>
+                        <input type="text" id="ep-primary-role" maxlength="80" placeholder="mis. Frontend Developer" required>
+                        <p id="err-ep-primary-role" class="field-error" hidden></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="ep-primary-skill">Fokus Keahlian <span class="req">*</span></label>
+                        <input type="text" id="ep-primary-skill" maxlength="80" placeholder="mis. UI/UX & Web" required>
+                        <p id="err-ep-primary-skill" class="field-error" hidden></p>
+                    </div>
+                    <div class="form-group span-2">
+                        <label for="ep-bio">Bio Singkat</label>
+                        <textarea id="ep-bio" rows="3" maxlength="400" placeholder="Ceritakan singkat tentang diri Anda dan minat kompetisi..."></textarea>
+                    </div>
+                    <div class="form-group span-2">
+                        <label>Skills</label>
+                        <div id="ep-skills-picker" class="skills-picker-grid"></div>
+                    </div>
+                    <div class="form-group span-2">
+                        <label for="ep-github">GitHub URL</label>
+                        <input type="url" id="ep-github" placeholder="https://github.com/username">
+                    </div>
+                    <div class="form-group span-2">
+                        <label for="ep-linkedin">LinkedIn URL</label>
+                        <input type="url" id="ep-linkedin" placeholder="https://linkedin.com/in/username">
+                    </div>
+                    <div class="form-group span-2">
+                        <label for="ep-portfolio">Personal Portfolio URL</label>
+                        <input type="url" id="ep-portfolio" placeholder="https://portfolio.anda.com">
+                    </div>
+                </div>
+                <div id="ep-feedback" class="form-feedback" hidden></div>
+                <div class="modal-actions">
+                    <button type="button" id="ep-cancel-btn" class="btn btn-secondary">Batal</button>
+                    <button type="submit" id="ep-save-btn" class="btn btn-primary">Simpan Perubahan</button>
+                </div>
+            </form>
         </div>
-
-      </div>
     </div>
-  </main>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    © 2026 TeamLab. All rights reserved. Empowering collaborative team journeys.
-  </footer>
+    <footer class="footer">
+        © 2026 TeamLab. All rights reserved. Empowering collaborative team journeys.
+    </footer>
 
-  <script type="module" src="../js/profile.js"></script>
+    <script type="module" src="../js/profile.js"></script>
 </body>
 </html>

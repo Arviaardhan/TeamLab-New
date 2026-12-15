@@ -325,10 +325,15 @@ export async function loadCurrentUserProfile() {
         }
 
         const userId = session.user.id;
+        currentUserId = userId;
 
-        const [profileResult, skillsResult] = await Promise.all([
+        const [profileResult, skillsResult, officialTeams, masterSkillsRes, studyProgramsRes, achievements] = await Promise.all([
             fetchUserProfile(userId),
             fetchUserSkills(userId),
+            fetchUserOfficialTeams(userId),
+            supabase.from('skills').select('id, name').eq('is_active', true).order('name', { ascending: true }),
+            supabase.from('study_programs').select('id, name').order('name', { ascending: true }),
+            fetchUserAchievements(userId),
         ]);
 
         if (profileResult.error) {
@@ -352,11 +357,18 @@ export async function loadCurrentUserProfile() {
             console.error('[TeamLab Profile] Gagal mengambil skill pengguna:', skillsResult.error);
         }
 
+        currentProfileData = profileResult.profile;
+        allActiveSkills = masterSkillsRes?.data || [];
+        allStudyPrograms = studyProgramsRes?.data || [];
+        currentSkillIds = new Set((skillsResult.skills || []).map((s) => Number(s.id)).filter(Boolean));
+
         renderProfile(
             profileResult.profile,
             skillsResult.skills,
             Boolean(skillsResult.error)
         );
+        renderOfficialTeams(officialTeams);
+        renderProfileAchievements(achievements);
     } catch (err) {
         setProfileStatus(
             'error',
@@ -364,6 +376,387 @@ export async function loadCurrentUserProfile() {
         );
         console.error('[TeamLab Profile] Unexpected error saat memuat profil:', err);
     }
+}
+
+let currentUserId = null;
+let currentProfileData = null;
+let currentSkillIds = new Set();
+let allActiveSkills = [];
+let allStudyPrograms = [];
+
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+const ACHIEVEMENT_LABELS = {
+    juara_1: 'Juara 1',
+    juara_2: 'Runner-up / Juara 2',
+    juara_3: 'Juara 3',
+    top_3: 'Top 3',
+    top_5: 'Top 5',
+    top_10: 'Top 10',
+    finalist: 'Finalist',
+    participant: 'Participant',
+    other: 'Other',
+};
+
+function formatAchievementLabel(row) {
+    if (row.achievement_type === 'other' && row.custom_achievement_label) {
+        return row.custom_achievement_label;
+    }
+    return ACHIEVEMENT_LABELS[row.achievement_type] || row.achievement_type;
+}
+
+async function fetchUserAchievements(userId) {
+    const { data, error } = await supabase.rpc('get_profile_achievements', { p_profile_id: userId });
+    if (error) return [];
+    return data || [];
+}
+
+function renderProfileAchievements(achievements) {
+    const listEl = document.getElementById('profile-achievements-list');
+    const countPill = document.getElementById('profile-ach-count');
+    const statWins = document.getElementById('stat-wins');
+
+    const winsCount = achievements.filter((a) => a.achievement_type === 'juara_1').length;
+    if (statWins) statWins.textContent = String(winsCount);
+    if (countPill) countPill.textContent = `${achievements.length} Prestasi`;
+    if (!listEl) return;
+
+    if (achievements.length === 0) {
+        listEl.innerHTML = '<p class="empty-state">Belum ada pencapaian kompetisi yang tercatat.</p>';
+        return;
+    }
+
+    listEl.innerHTML = achievements.map((a) => {
+        const label = formatAchievementLabel(a);
+        const isWin = a.achievement_type === 'juara_1';
+        const dateText = a.competition_date ? ` • ${a.competition_date}` : '';
+        const proofHtml = a.proof_url
+            ? `<a href="${escapeHtml(a.proof_url)}" target="_blank" rel="noopener noreferrer" class="ext" style="margin-left:8px;">Bukti ↗</a>`
+            : '';
+        return `
+            <div class="team-row">
+                <div>
+                    <div class="team-row-title">${escapeHtml(a.competition_name)}</div>
+                    <div class="team-row-sub">${escapeHtml(a.team_name)} • ${escapeHtml(a.role_name)}${escapeHtml(dateText)}${proofHtml}</div>
+                </div>
+                <span class="status-pill ${isWin ? 'is-win' : 'is-completed'}">${escapeHtml(label)}</span>
+            </div>
+        `;
+    }).join('');
+}
+
+async function fetchUserOfficialTeams(userId) {
+    const { data, error } = await supabase
+        .from('team_members')
+        .select('id, team_id, is_leader, member_status, team_positions ( role_name ), teams ( id, name, competition_name, status )')
+        .eq('profile_id', userId)
+        .eq('member_status', 'active');
+    if (error) return [];
+    return (data || []).filter((m) => Boolean(m.teams));
+}
+
+function renderOfficialTeams(memberships) {
+    const listEl = document.getElementById('profile-teams-list');
+    const countPill = document.getElementById('profile-teams-count');
+    const statTeams = document.getElementById('stat-teams');
+
+    if (statTeams) statTeams.textContent = String(memberships.length);
+    if (countPill) countPill.textContent = `${memberships.length} Tim`;
+    if (!listEl) return;
+
+    if (memberships.length === 0) {
+        listEl.innerHTML = '<p class="empty-state">Belum ada tim resmi yang diikuti.</p>';
+        return;
+    }
+
+    listEl.innerHTML = memberships.map((m) => {
+        const tm = m.teams;
+        const roleText = m.is_leader ? 'Team Leader' : (m.team_positions?.role_name || 'Member');
+        const statusCls = tm.status === 'completed' ? 'is-completed' : (tm.status === 'open' ? 'is-active' : 'is-closed');
+        const statusLabel = tm.status === 'completed' ? 'Completed' : (tm.status === 'open' ? 'Active' : 'Closed');
+        return `
+            <a href="../Explore%20Teams/TeamDetail.html?id=${encodeURIComponent(tm.id)}" class="team-row">
+                <div>
+                    <div class="team-row-title">${escapeHtml(tm.name)}</div>
+                    <div class="team-row-sub">${escapeHtml(tm.competition_name)} • ${escapeHtml(roleText)}</div>
+                </div>
+                <span class="status-pill ${statusCls}">${statusLabel}</span>
+            </a>
+        `;
+    }).join('');
+}
+
+function renderEditSkillsPicker(selectedSet) {
+    const picker = document.getElementById('ep-skills-picker');
+    if (!picker) return;
+    picker.innerHTML = '';
+    allActiveSkills.forEach((s) => {
+        const sid = Number(s.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `skill-pick-btn${selectedSet.has(sid) ? ' is-selected' : ''}`;
+        btn.textContent = s.name;
+        btn.addEventListener('click', () => {
+            if (selectedSet.has(sid)) selectedSet.delete(sid);
+            else selectedSet.add(sid);
+            btn.classList.toggle('is-selected', selectedSet.has(sid));
+        });
+        picker.appendChild(btn);
+    });
+}
+
+function setFieldError(elId, msg) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.textContent = msg || '';
+    el.hidden = !msg;
+}
+
+function initEditProfileModal() {
+    const openBtn = document.getElementById('open-edit-profile-btn');
+    const backdrop = document.getElementById('edit-profile-backdrop');
+    const closeX = document.getElementById('edit-profile-close-x');
+    const cancelBtn = document.getElementById('ep-cancel-btn');
+    const form = document.getElementById('edit-profile-form');
+    const saveBtn = document.getElementById('ep-save-btn');
+    const feedbackEl = document.getElementById('ep-feedback');
+
+    const majorDd = document.getElementById('ep-major-dd');
+    const majorTrigger = document.getElementById('ep-major-trigger');
+    const majorLabel = document.getElementById('ep-major-label');
+    const majorPanel = document.getElementById('ep-major-panel');
+    const majorSearch = document.getElementById('ep-major-search');
+    const majorList = document.getElementById('ep-major-list');
+
+    if (!openBtn || !backdrop || !form) return;
+
+    let draftSkillSet = new Set();
+    let selectedMajorName = '';
+    let selectedMajorId = null;
+
+    const closeMajorDropdown = () => {
+        if (!majorDd || !majorPanel) return;
+        majorDd.classList.remove('is-open');
+        majorTrigger?.setAttribute('aria-expanded', 'false');
+        majorPanel.hidden = true;
+    };
+
+    const renderMajorList = () => {
+        if (!majorList) return;
+        const q = (majorSearch?.value || '').trim().toLowerCase();
+        const matched = q
+            ? allStudyPrograms.filter((sp) => sp.name.toLowerCase().includes(q))
+            : allStudyPrograms;
+        const shown = q ? matched : matched.slice(0, 6);
+
+        majorList.innerHTML = '';
+        if (shown.length === 0) {
+            majorList.innerHTML = '<div class="ep-sdd-empty">Jurusan tidak ditemukan.</div>';
+            return;
+        }
+        shown.forEach((sp) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `ep-sdd-option${selectedMajorName === sp.name ? ' is-selected' : ''}`;
+            btn.textContent = sp.name;
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                selectedMajorName = sp.name;
+                selectedMajorId = Number(sp.id);
+                if (majorLabel) majorLabel.textContent = sp.name;
+                setFieldError('err-ep-study-program', '');
+                closeMajorDropdown();
+            });
+            majorList.appendChild(btn);
+        });
+        if (!q && matched.length > 6) {
+            const hint = document.createElement('div');
+            hint.className = 'ep-sdd-hint';
+            hint.textContent = `Menampilkan 6 dari ${matched.length} jurusan. Ketik untuk mencari.`;
+            majorList.appendChild(hint);
+        }
+    };
+
+    majorTrigger?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !majorDd?.classList.contains('is-open');
+        if (willOpen) {
+            majorDd?.classList.add('is-open');
+            majorTrigger.setAttribute('aria-expanded', 'true');
+            if (majorPanel) majorPanel.hidden = false;
+            if (majorSearch) majorSearch.value = '';
+            renderMajorList();
+            majorSearch?.focus();
+        } else {
+            closeMajorDropdown();
+        }
+    });
+    majorPanel?.addEventListener('click', (e) => e.stopPropagation());
+    majorSearch?.addEventListener('input', renderMajorList);
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('#ep-major-dd')) closeMajorDropdown();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMajorDropdown();
+    });
+
+    // Clear inline errors on input
+    document.getElementById('ep-first-name')?.addEventListener('input', () => setFieldError('err-ep-first-name', ''));
+    document.getElementById('ep-primary-role')?.addEventListener('input', () => setFieldError('err-ep-primary-role', ''));
+    document.getElementById('ep-primary-skill')?.addEventListener('input', () => setFieldError('err-ep-primary-skill', ''));
+
+    const closeModal = () => {
+        closeMajorDropdown();
+        backdrop.hidden = true;
+    };
+
+    openBtn.addEventListener('click', () => {
+        if (!currentProfileData) return;
+        document.getElementById('ep-first-name').value = currentProfileData.first_name || '';
+        document.getElementById('ep-last-name').value = currentProfileData.last_name || '';
+        document.getElementById('ep-university').value = currentProfileData.university || '';
+        document.getElementById('ep-primary-role').value = currentProfileData.primary_role || '';
+        document.getElementById('ep-primary-skill').value = currentProfileData.primary_skill || '';
+        document.getElementById('ep-bio').value = currentProfileData.bio || '';
+        document.getElementById('ep-github').value = currentProfileData.github_url || '';
+        document.getElementById('ep-linkedin').value = currentProfileData.linkedin_url || '';
+        document.getElementById('ep-portfolio').value = currentProfileData.portfolio_url || '';
+
+        const matchedSp = allStudyPrograms.find((sp) => (
+            (currentProfileData.study_program_id && Number(sp.id) === Number(currentProfileData.study_program_id))
+            || (currentProfileData.study_program && sp.name.toLowerCase() === String(currentProfileData.study_program).trim().toLowerCase())
+        ));
+        selectedMajorName = matchedSp ? matchedSp.name : '';
+        selectedMajorId = matchedSp ? Number(matchedSp.id) : null;
+        if (majorLabel) majorLabel.textContent = selectedMajorName || 'Pilih Jurusan...';
+
+        setFieldError('err-ep-first-name', '');
+        setFieldError('err-ep-study-program', '');
+        setFieldError('err-ep-primary-role', '');
+        setFieldError('err-ep-primary-skill', '');
+        draftSkillSet = new Set(currentSkillIds);
+        renderEditSkillsPicker(draftSkillSet);
+        if (feedbackEl) feedbackEl.hidden = true;
+        backdrop.hidden = false;
+    });
+
+    closeX?.addEventListener('click', closeModal);
+    cancelBtn?.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop && !saveBtn?.disabled) closeModal();
+    });
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentUserId || !saveBtn || saveBtn.disabled) return;
+
+        const firstName = document.getElementById('ep-first-name').value.trim();
+        const lastName = document.getElementById('ep-last-name').value.trim();
+        const university = document.getElementById('ep-university').value.trim() || null;
+        const primaryRole = document.getElementById('ep-primary-role').value.trim();
+        const primarySkill = document.getElementById('ep-primary-skill').value.trim();
+        const bio = document.getElementById('ep-bio').value.trim() || null;
+
+        const rawGithub = document.getElementById('ep-github').value.trim();
+        const rawLinkedin = document.getElementById('ep-linkedin').value.trim();
+        const rawPortfolio = document.getElementById('ep-portfolio').value.trim();
+
+        const githubUrl = rawGithub ? normalizeExternalUrl(rawGithub) : null;
+        const linkedinUrl = rawLinkedin ? normalizeExternalUrl(rawLinkedin) : null;
+        const portfolioUrl = rawPortfolio ? normalizeExternalUrl(rawPortfolio) : null;
+
+        setFieldError('err-ep-first-name', '');
+        setFieldError('err-ep-study-program', '');
+        setFieldError('err-ep-primary-role', '');
+        setFieldError('err-ep-primary-skill', '');
+        if (feedbackEl) feedbackEl.hidden = true;
+
+        let hasError = false;
+        if (!firstName) {
+            setFieldError('err-ep-first-name', 'Nama depan wajib diisi.');
+            hasError = true;
+        }
+        const validMajor = allStudyPrograms.find((sp) => sp.name === selectedMajorName);
+        if (!validMajor) {
+            setFieldError('err-ep-study-program', 'Jurusan wajib dipilih.');
+            hasError = true;
+        }
+        if (!primaryRole) {
+            setFieldError('err-ep-primary-role', 'Peran Utama wajib diisi.');
+            hasError = true;
+        }
+        if (!primarySkill) {
+            setFieldError('err-ep-primary-skill', 'Fokus Keahlian wajib diisi.');
+            hasError = true;
+        }
+        if ((rawGithub && !githubUrl) || (rawLinkedin && !linkedinUrl) || (rawPortfolio && !portfolioUrl)) {
+            if (feedbackEl) {
+                feedbackEl.textContent = 'URL Portfolio/GitHub/LinkedIn harus diawali http:// atau https://';
+                feedbackEl.className = 'form-feedback is-error';
+                feedbackEl.hidden = false;
+            }
+            hasError = true;
+        }
+        if (hasError) return;
+
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Menyimpan...';
+
+        try {
+            const { error: updErr } = await supabase
+                .from('profiles')
+                .update({
+                    first_name: firstName,
+                    last_name: lastName || null,
+                    university,
+                    study_program: validMajor.name,
+                    study_program_id: Number(validMajor.id),
+                    primary_role: primaryRole,
+                    primary_skill: primarySkill,
+                    bio,
+                    github_url: githubUrl,
+                    linkedin_url: linkedinUrl,
+                    portfolio_url: portfolioUrl,
+                })
+                .eq('id', currentUserId);
+            if (updErr) throw updErr;
+
+            // Sync profile_skills
+            const toRemove = [...currentSkillIds].filter((id) => !draftSkillSet.has(id));
+            const toAdd = [...draftSkillSet].filter((id) => !currentSkillIds.has(id));
+            if (toRemove.length > 0) {
+                await supabase
+                    .from('profile_skills')
+                    .delete()
+                    .eq('profile_id', currentUserId)
+                    .in('skill_id', toRemove);
+            }
+            if (toAdd.length > 0) {
+                await supabase
+                    .from('profile_skills')
+                    .insert(toAdd.map((sid) => ({ profile_id: currentUserId, skill_id: sid })));
+            }
+
+            closeModal();
+            await loadCurrentUserProfile();
+        } catch (err) {
+            if (feedbackEl) {
+                feedbackEl.textContent = err?.message || 'Gagal menyimpan perubahan profil.';
+                feedbackEl.className = 'form-feedback is-error';
+                feedbackEl.hidden = false;
+            }
+        } finally {
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'Simpan Perubahan';
+        }
+    });
 }
 
 function initMobileNav() {
@@ -386,11 +779,13 @@ if (document.readyState === 'loading') {
         initMobileNav();
         initMobileBottomNav();
         initLogoutButtons(supabase);
+        initEditProfileModal();
         loadCurrentUserProfile();
     });
 } else {
     initMobileNav();
     initMobileBottomNav();
     initLogoutButtons(supabase);
+    initEditProfileModal();
     loadCurrentUserProfile();
 }

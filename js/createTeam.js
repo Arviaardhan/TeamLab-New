@@ -43,6 +43,7 @@ const wizardState = {
     positions: [
         { role_name: '', description: '', required_members: 1, skill_ids: [] },
     ],
+    sameInstitutionOnly: false,
     userUniversity: '',
 };
 
@@ -226,6 +227,7 @@ export function buildCreateTeamPayload(state) {
         p_competition_deadline: compDate || null,
         p_application_deadline: appDate || null,
         p_goals: (state.goals || []).map((g) => String(g || '').trim()).filter(Boolean),
+        p_same_institution_only: Boolean(state.sameInstitutionOnly),
     };
 }
 
@@ -536,6 +538,8 @@ function renderReviewSummary() {
     const container = document.getElementById('review-summary');
     if (!container) return;
 
+    wizardState.sameInstitutionOnly = document.querySelector('input[name="same_institution_only"]:checked')?.value === 'true';
+
     const goalsHtml = wizardState.goals
         .map((g) => g.trim())
         .filter(Boolean)
@@ -568,6 +572,7 @@ function renderReviewSummary() {
                 <div class="review-item"><span>Application Deadline</span><strong>${wizardState.applicationDeadline}</strong></div>
                 <div class="review-item"><span>Competition Link</span><strong>${wizardState.competitionLink || 'Tidak diisi'}</strong></div>
                 <div class="review-item"><span>WhatsApp Contact</span><strong>${maskPrivateUrl(wizardState.whatsappLink)}</strong></div>
+                <div class="review-item"><span>Batasan Instansi</span><strong>${wizardState.sameInstitutionOnly ? 'Hanya satu instansi' : 'Bebas lintas instansi'}</strong></div>
                 <div class="review-item span-2"><span>Guidebook / Resource Link</span><strong>${wizardState.resourceLink || 'Tidak diisi'}</strong></div>
             </div>
         </div>
@@ -647,6 +652,8 @@ async function handleCreateTeamSubmit(event) {
     }
 
     try {
+        const selectedSameInst = document.querySelector('input[name="same_institution_only"]:checked')?.value === 'true';
+        wizardState.sameInstitutionOnly = selectedSameInst;
         const payload = buildCreateTeamPayload(wizardState);
         const { data: teamId, error } = await supabase.rpc('create_team_with_leader', payload);
 

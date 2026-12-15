@@ -129,6 +129,25 @@
                             <input type="url" id="tm-wa-link" placeholder="https://chat.whatsapp.com/...">
                             <p class="helper-text">Hanya dapat dilihat oleh Ketua Tim dan anggota tim yang disetujui.</p>
                         </div>
+                        <div class="form-group span-2">
+                            <label>Batasan Instansi Tim</label>
+                            <div class="status-options-grid">
+                                <label class="status-option-card">
+                                    <input type="radio" name="tm-same-inst" value="false">
+                                    <div>
+                                        <strong>Bebas lintas instansi</strong>
+                                        <span>Mahasiswa dari berbagai universitas/instansi dapat melihat dan melamar.</span>
+                                    </div>
+                                </label>
+                                <label class="status-option-card">
+                                    <input type="radio" name="tm-same-inst" value="true">
+                                    <div>
+                                        <strong>Hanya satu instansi</strong>
+                                        <span>Hanya mahasiswa dari instansi yang sama dengan ketua tim yang dapat melihat, melamar, atau diundang.</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="section-divider"></div>
@@ -293,9 +312,10 @@
             <div id="panel-settings" class="tm-panel" hidden>
                 <div class="tm-card">
                     <h2>Status Rekrutmen Tim</h2>
-                    <p class="helper-text" style="margin-bottom: 16px;">
+                    <p class="helper-text" style="margin-bottom: 12px;">
                         Mengubah status rekrutmen tidak akan menghapus riwayat lamaran atau daftar anggota tim.
                     </p>
+                    <p id="tm-status-lock-note" class="form-feedback is-error" style="margin-top:0;margin-bottom:14px;" hidden></p>
                     <div class="status-options-grid">
                         <label class="status-option-card">
                             <input type="radio" name="tm-recruitment-status" value="open">
@@ -323,6 +343,64 @@
                     <div class="form-actions">
                         <button type="button" id="tm-save-status-btn" class="btn btn-primary">Simpan Status</button>
                     </div>
+                </div>
+
+                <!-- COMPETITION ACHIEVEMENT CARD (ONLY WHEN COMPLETED) -->
+                <div class="tm-card" style="margin-top: 20px;">
+                    <h2>Hasil &amp; Pencapaian Kompetisi</h2>
+                    <p id="tm-ach-locked-note" class="helper-text" style="margin-bottom: 14px;">
+                        Ubah status tim menjadi <strong>Completed</strong> terlebih dahulu untuk mencatat hasil kompetisi.
+                    </p>
+                    <form id="tm-ach-form" novalidate hidden>
+                        <div class="form-grid">
+                            <div class="form-group span-2">
+                                <label for="tm-ach-comp-name">Nama Kompetisi <span class="req">*</span></label>
+                                <input type="text" id="tm-ach-comp-name" maxlength="160" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tm-ach-type">Hasil / Pencapaian <span class="req">*</span></label>
+                                <select id="tm-ach-type" required>
+                                    <option value="juara_1">Juara 1 (Menambah Wins)</option>
+                                    <option value="juara_2">Runner-up / Juara 2</option>
+                                    <option value="juara_3">Juara 3</option>
+                                    <option value="top_3">Top 3</option>
+                                    <option value="top_5">Top 5</option>
+                                    <option value="top_10">Top 10</option>
+                                    <option value="finalist">Finalist</option>
+                                    <option value="participant">Participant</option>
+                                    <option value="other">Other / Custom Achievement</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="tm-ach-date">Tanggal Kompetisi <span class="req">*</span></label>
+                                <input type="date" id="tm-ach-date" required>
+                                <p id="tm-ach-date-hint" class="helper-text"></p>
+                            </div>
+                            <div id="tm-ach-custom-wrap" class="form-group span-2" hidden>
+                                <label for="tm-ach-custom">Label Pencapaian Kustom <span class="req">*</span></label>
+                                <input type="text" id="tm-ach-custom" maxlength="100" placeholder="mis. Best Innovation Award">
+                            </div>
+                            <div class="form-group span-2">
+                                <label for="tm-ach-proof">Tautan Bukti / Pengumuman <span class="req">*</span></label>
+                                <input type="url" id="tm-ach-proof" placeholder="https://..." required>
+                            </div>
+                        </div>
+                        <div id="tm-ach-feedback" class="form-feedback" hidden></div>
+                        <div class="form-actions">
+                            <button type="submit" id="tm-save-ach-btn" class="btn btn-primary">Simpan Pencapaian</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- DANGER ZONE: DELETE TEAM -->
+                <div class="tm-card" style="margin-top: 20px; border-color: var(--color-danger-border);">
+                    <div class="section-head" style="margin-bottom: 8px;">
+                        <h2 style="color: var(--color-danger);">Danger Zone</h2>
+                    </div>
+                    <p class="helper-text" style="margin-bottom: 14px;">
+                        Menghapus tim bersifat permanen dan akan menghapus seluruh data anggota, posisi, lamaran, serta riwayat pencapaian tim ini.
+                    </p>
+                    <button type="button" id="tm-delete-team-btn" class="btn btn-danger-outline">Delete Team</button>
                 </div>
             </div>
         </section>

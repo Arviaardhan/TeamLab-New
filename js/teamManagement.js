@@ -777,7 +777,7 @@ async function loadAllTeamData() {
             .from('teams')
             .select(`
                 id, created_by, name, description, competition_name, competition_category,
-                registration_link, resource_link, deadline, competition_deadline, application_deadline, status, recruitment_finalized_at,
+                registration_link, resource_link, deadline, competition_deadline, application_deadline, status, recruitment_finalized_at, same_institution_only,
                 team_goals ( id, goal_text, sort_order ),
                 team_positions ( id, role_name, description, required_members, position_skills ( skills ( id, name ) ) )
             `)
@@ -838,15 +838,99 @@ async function loadAllTeamData() {
     document.getElementById('tm-reg-link').value = teamData.registration_link || '';
     document.getElementById('tm-res-link').value = teamData.resource_link || '';
     document.getElementById('tm-wa-link').value = waRes.data || '';
+    const isSameInst = Boolean(teamData.same_institution_only);
+    const canEditSameInst = teamData.status === 'open' && !teamData.recruitment_finalized_at;
+    document.querySelectorAll('input[name="tm-same-inst"]').forEach((r) => {
+        r.checked = (r.value === 'true') === isSameInst;
+        r.disabled = !canEditSameInst;
+    });
 
     const goals = (teamData.team_goals || []).slice().sort((a, b) => a.sort_order - b.sort_order).map((g) => g.goal_text);
     goalsState = goals.length > 0 ? goals : [''];
     renderGoalsEditor();
 
-    // Populate Status Radio
+    const isCompleted = teamData.status === 'completed';
+    const now = new Date();
+    const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const isAppDeadlinePassed = Boolean(teamData.application_deadline && todayIso > teamData.application_deadline);
+
+    // Lock Team Information & Positions controls when Completed
+    const infoForm = document.getElementById('tm-info-form');
+    if (infoForm) {
+        infoForm.querySelectorAll('input, select, textarea, button').forEach((el) => {
+            el.disabled = isCompleted;
+        });
+    }
+    const newPosBtn = document.getElementById('tm-new-pos-btn');
+    if (newPosBtn) newPosBtn.disabled = isCompleted;
+
+    // Populate Status Radio with Completed final-state & application_deadline rules
+    const statusLockNote = document.getElementById('tm-status-lock-note');
+    const saveStatusBtn = document.getElementById('tm-save-status-btn');
     document.querySelectorAll('input[name="tm-recruitment-status"]').forEach((r) => {
         r.checked = r.value === teamData.status;
+        if (isCompleted) {
+            r.disabled = true;
+        } else if (r.value === 'open' && isAppDeadlinePassed) {
+            r.disabled = true;
+        } else {
+            r.disabled = false;
+        }
     });
+    if (saveStatusBtn) saveStatusBtn.disabled = isCompleted;
+    if (statusLockNote) {
+        if (isCompleted) {
+            statusLockNote.textContent = 'Status tim sudah Completed (Final). Informasi tim, anggota, posisi, dan rekrutmen terkunci permanen. Anda tetap dapat mencatat/memperbarui Hasil Kompetisi atau menghapus tim.';
+            statusLockNote.hidden = false;
+        } else if (isAppDeadlinePassed) {
+            statusLockNote.textContent = `Deadline lamaran (${teamData.application_deadline}) telah berakhir. Status Open tidak dapat dipilih lagi.`;
+            statusLockNote.hidden = false;
+        } else {
+            statusLockNote.hidden = true;
+        }
+    }
+
+    // Populate Competition Achievement form (only editable when status === 'completed')
+    const achLockedNote = document.getElementById('tm-ach-locked-note');
+    const achForm = document.getElementById('tm-ach-form');
+    const achDateInput = document.getElementById('tm-ach-date');
+    const achDateHint = document.getElementById('tm-ach-date-hint');
+    const achSaveBtn = document.getElementById('tm-save-ach-btn');
+    if (achLockedNote) achLockedNote.hidden = isCompleted;
+    if (achForm) {
+        achForm.hidden = !isCompleted;
+        if (isCompleted) {
+            const rawCompDeadline = teamData.competition_deadline
+                || (teamData.deadline ? String(teamData.deadline).slice(0, 10) : '');
+            if (rawCompDeadline && achDateInput) {
+                const [y, m, d] = rawCompDeadline.split('-').map(Number);
+                const minDt = new Date(Date.UTC(y, m - 1, d + 1));
+                const minIso = minDt.toISOString().slice(0, 10);
+                achDateInput.min = minIso;
+                achDateInput.disabled = false;
+                if (achSaveBtn) achSaveBtn.disabled = false;
+                if (achDateHint) achDateHint.textContent = `Harus setelah deadline lomba (${rawCompDeadline}), minimal ${minIso}.`;
+            } else if (achDateInput) {
+                achDateInput.removeAttribute('min');
+                achDateInput.disabled = true;
+                if (achSaveBtn) achSaveBtn.disabled = true;
+                if (achDateHint) achDateHint.textContent = 'Deadline lomba (Competition Deadline) belum diatur. Lengkapi di tab Team Information terlebih dahulu.';
+            }
+
+            const { data: achData } = await supabase
+                .from('team_achievements')
+                .select('competition_name, achievement_type, custom_achievement_label, competition_date, proof_url')
+                .eq('team_id', teamId)
+                .maybeSingle();
+            document.getElementById('tm-ach-comp-name').value = achData?.competition_name || teamData.competition_name || '';
+            document.getElementById('tm-ach-type').value = achData?.achievement_type || 'juara_1';
+            if (achDateInput) achDateInput.value = achData?.competition_date || '';
+            document.getElementById('tm-ach-custom').value = achData?.custom_achievement_label || '';
+            document.getElementById('tm-ach-proof').value = achData?.proof_url || '';
+            const customWrap = document.getElementById('tm-ach-custom-wrap');
+            if (customWrap) customWrap.hidden = (document.getElementById('tm-ach-type').value !== 'other');
+        }
+    }
 
     renderMembersList();
     renderPositionsList();
@@ -1071,6 +1155,7 @@ async function initTeamManagement() {
                 p_application_deadline: document.getElementById('tm-app-deadline').value || null,
                 p_goals: cleanGoals,
                 p_whatsapp_link: document.getElementById('tm-wa-link').value || null,
+                p_same_institution_only: document.querySelector('input[name="tm-same-inst"]:checked')?.value === 'true',
             });
             if (error) throw error;
             showFeedback('tm-info-feedback', true, 'Informasi tim berhasil diperbarui.');
@@ -1111,24 +1196,111 @@ async function initTeamManagement() {
         }
     });
 
-    document.getElementById('tm-save-status-btn')?.addEventListener('click', async () => {
-        const selected = document.querySelector('input[name="tm-recruitment-status"]:checked')?.value;
-        if (!selected) return;
-        const btn = document.getElementById('tm-save-status-btn');
+    document.getElementById('tm-ach-type')?.addEventListener('change', (e) => {
+        const customWrap = document.getElementById('tm-ach-custom-wrap');
+        if (customWrap) customWrap.hidden = e.target.value !== 'other';
+    });
+
+    document.getElementById('tm-ach-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('tm-save-ach-btn');
+        const rawCompDeadline = teamData?.competition_deadline
+            || (teamData?.deadline ? String(teamData.deadline).slice(0, 10) : '');
+        const compDate = (document.getElementById('tm-ach-date')?.value || '').trim();
+        const proofUrl = (document.getElementById('tm-ach-proof')?.value || '').trim();
+        const achType = document.getElementById('tm-ach-type').value;
+
+        if (!rawCompDeadline) {
+            showFeedback('tm-ach-feedback', false, 'Deadline lomba (Competition Deadline) belum diatur pada informasi tim.');
+            return;
+        }
+        if (!compDate) {
+            showFeedback('tm-ach-feedback', false, 'Tanggal kompetisi wajib diisi.');
+            return;
+        }
+        if (compDate <= rawCompDeadline) {
+            showFeedback('tm-ach-feedback', false, `Tanggal kompetisi harus setelah deadline lomba (${rawCompDeadline}).`);
+            return;
+        }
+        if (!proofUrl) {
+            showFeedback('tm-ach-feedback', false, 'Tautan bukti / pengumuman wajib diisi.');
+            return;
+        }
+        if (!/^https?:\/\//i.test(proofUrl)) {
+            showFeedback('tm-ach-feedback', false, 'Tautan bukti / pengumuman harus diawali http:// atau https://');
+            return;
+        }
+
         btn.disabled = true;
         try {
-            const { error } = await supabase.rpc('update_team_status', {
+            const { error } = await supabase.rpc('upsert_team_achievement', {
                 p_team_id: teamId,
-                p_status: selected,
+                p_competition_name: document.getElementById('tm-ach-comp-name').value,
+                p_achievement_type: achType,
+                p_custom_label: achType === 'other' ? document.getElementById('tm-ach-custom').value : null,
+                p_competition_date: compDate,
+                p_proof_url: proofUrl,
             });
             if (error) throw error;
-            showFeedback('tm-status-feedback', true, `Status rekrutmen diubah menjadi ${selected.toUpperCase()}.`);
+            showFeedback('tm-ach-feedback', true, 'Pencapaian kompetisi berhasil disimpan.');
             await loadAllTeamData();
         } catch (err) {
-            showFeedback('tm-status-feedback', false, err?.message || 'Gagal mengubah status.');
+            showFeedback('tm-ach-feedback', false, err?.message || 'Gagal menyimpan pencapaian.');
         } finally {
             btn.disabled = false;
         }
+    });
+
+    document.getElementById('tm-save-status-btn')?.addEventListener('click', async () => {
+        if (teamData?.status === 'completed') return;
+        const selected = document.querySelector('input[name="tm-recruitment-status"]:checked')?.value;
+        if (!selected || selected === teamData?.status) return;
+
+        const executeStatusUpdate = async () => {
+            const btn = document.getElementById('tm-save-status-btn');
+            if (btn) btn.disabled = true;
+            try {
+                const { error } = await supabase.rpc('update_team_status', {
+                    p_team_id: teamId,
+                    p_status: selected,
+                });
+                if (error) throw error;
+                showFeedback('tm-status-feedback', true, `Status rekrutmen diubah menjadi ${selected.toUpperCase()}.`);
+                await loadAllTeamData();
+            } catch (err) {
+                showFeedback('tm-status-feedback', false, err?.message || 'Gagal mengubah status.');
+                throw err;
+            } finally {
+                if (btn) btn.disabled = teamData?.status === 'completed';
+            }
+        };
+
+        if (selected === 'completed') {
+            openConfirmModal({
+                title: 'Tandai Tim Sebagai Completed?',
+                desc: 'Status Completed bersifat FINAL dan tidak dapat dibatalkan. Setelah Completed, seluruh pengeditan tim, anggota, posisi, dan rekrutmen akan dikunci permanen (kecuali pencatatan Hasil Kompetisi dan Delete Team).',
+                confirmLabel: 'Ya, Jadikan Completed',
+                isDanger: true,
+                onConfirm: executeStatusUpdate,
+            });
+            return;
+        }
+
+        await executeStatusUpdate().catch(() => {});
+    });
+
+    document.getElementById('tm-delete-team-btn')?.addEventListener('click', () => {
+        openConfirmModal({
+            title: 'Hapus Tim Secara Permanen?',
+            desc: `Tim "${teamData?.name || ''}" beserta seluruh data anggota, posisi, lamaran, dan pencapaian kompetisi akan dihapus permanen dan tidak dapat dikembalikan.`,
+            confirmLabel: 'Ya, Hapus Tim',
+            isDanger: true,
+            onConfirm: async () => {
+                const { error } = await supabase.rpc('delete_team', { p_team_id: teamId });
+                if (error) throw error;
+                window.location.replace('../Dashboard/Dashboard.html');
+            },
+        });
     });
 }
 

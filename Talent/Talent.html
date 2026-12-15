@@ -3,67 +3,177 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Talent - TeamLab</title>
-    <link rel="stylesheet" href="Talent Style/Talent.css">
+    <title>Explore Talent - TeamLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Talent%20Style/Talent.css">
 </head>
 <body>
-    <!-- Halaman Pencarian & Daftar Talent Mahasiswa (Talent) TeamLab -->
-    <header>
-        <h1>Explore Talent Mahasiswa</h1>
+    <!-- NAVBAR -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="../Explore%20Teams/ExploreTeams.html" class="brand" aria-label="TeamLab">
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="../Auth/Auth%20Style/assets/logo-teamlab.png" alt="">
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">Team<span>Lab</span></span>
+                    <span class="brand-tagline">Connect Skills, Build Teams</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="../Explore%20Teams/ExploreTeams.html" class="nav-link">Explore</a>
+                <a href="Talent.html" class="nav-link active" aria-current="page">Talent</a>
+                <a href="../Create%20Team/CreateTeam.html" class="nav-link">Create Team</a>
+                <a href="../Dashboard/Dashboard.html" class="nav-link">Dashboard</a>
+                <a href="../Auth/Profile.html" class="nav-link">Profile</a>
+            </nav>
+        </div>
     </header>
 
-    <main>
-        <!-- Bagian Pencarian dan Filter Talent -->
-        <section id="talent-search-filter">
-            <h2>Cari & Filter Talent</h2>
-            <!-- Input Pencarian berdasarkan Nama atau Skill -->
-            <div class="search-box">
-                <label for="search-talent">Cari Nama atau Skill:</label>
-                <input type="text" id="search-talent" placeholder="Cari nama mahasiswa atau skill...">
+    <main class="main-container">
+        <!-- PAGE HEADER -->
+        <section class="page-header">
+            <div>
+                <h1>Explore Talent</h1>
+                <p class="page-subtitle">Temukan mahasiswa berbakat untuk membangun tim kompetisi.</p>
             </div>
-
-            <!-- Filter berdasarkan Jurusan, Institusi, dan Skill -->
-            <div class="filter-box">
-                <label for="filter-major">Jurusan:</label>
-                <select id="filter-major">
-                    <option value="">Semua Jurusan</option>
-                </select>
-
-                <label for="filter-institution">Institusi / Universitas:</label>
-                <select id="filter-institution">
-                    <option value="">Semua Universitas</option>
-                </select>
-
-                <label for="filter-skill">Skill:</label>
-                <select id="filter-skill">
-                    <option value="">Semua Skill</option>
-                </select>
-            </div>
+            <span id="talent-count-pill" class="count-pill">Memuat talent...</span>
         </section>
 
-        <!-- Bagian Daftar Kartu Mahasiswa (Talent Cards) -->
-        <section id="talent-list">
-            <h2>Daftar Mahasiswa</h2>
-            <div class="talent-cards-container">
-                <!-- Contoh Struktur Kartu Mahasiswa -->
-                <article class="talent-card">
-                    <h3 class="talent-name">Nama Mahasiswa</h3>
-                    <p class="talent-university">Universitas / Institusi</p>
-                    <p class="talent-major">Jurusan</p>
-                    <div class="talent-skills">
-                        <span class="skill-tag">UI/UX Design</span>
-                        <span class="skill-tag">Frontend Development</span>
+        <!-- SEARCH & FILTER -->
+        <section class="filter-card" aria-label="Pencarian dan Filter Talent">
+            <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="search-talent" placeholder="Cari nama mahasiswa atau skill (mis. React, Figma, Python)..." autocomplete="off">
+            </div>
+
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label>Jurusan</label>
+                    <div id="dd-major" class="sdd" data-sdd="major">
+                        <button type="button" class="sdd-trigger" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="sdd-trigger-label">Semua Jurusan</span>
+                            <svg class="sdd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="sdd-panel" hidden>
+                            <div class="sdd-search-wrap">
+                                <input type="search" class="sdd-search" placeholder="Cari jurusan..." autocomplete="off">
+                            </div>
+                            <div class="sdd-list" role="listbox"></div>
+                        </div>
                     </div>
-                    <div class="talent-actions">
-                        <a href="TalentProfile.html" class="btn-view-profile">View Profile</a>
-                        <button type="button" class="btn-invite-team">Invite to Team</button>
+                </div>
+                <div class="filter-group">
+                    <label>Universitas</label>
+                    <div id="dd-institution" class="sdd" data-sdd="institution">
+                        <button type="button" class="sdd-trigger" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="sdd-trigger-label">Semua Universitas</span>
+                            <svg class="sdd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="sdd-panel" hidden>
+                            <div class="sdd-search-wrap">
+                                <input type="search" class="sdd-search" placeholder="Cari universitas..." autocomplete="off">
+                            </div>
+                            <div class="sdd-list" role="listbox"></div>
+                        </div>
                     </div>
-                </article>
+                </div>
+                <div class="filter-group">
+                    <label>Skill</label>
+                    <div id="dd-skill" class="sdd" data-sdd="skill">
+                        <button type="button" class="sdd-trigger" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="sdd-trigger-label">Semua Skill</span>
+                            <svg class="sdd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="sdd-panel" hidden>
+                            <div class="sdd-search-wrap">
+                                <input type="search" class="sdd-search" placeholder="Cari skill..." autocomplete="off">
+                            </div>
+                            <div class="sdd-list" role="listbox" aria-multiselectable="true"></div>
+                            <div class="sdd-footer">
+                                <button type="button" id="sdd-skill-clear" class="btn btn-secondary sdd-btn">Hapus Semua</button>
+                                <button type="button" id="sdd-skill-apply" class="btn btn-primary sdd-btn">Terapkan</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button type="button" id="reset-filter-btn" class="btn btn-secondary">Reset Filter</button>
+                </div>
+            </div>
+
+            <div id="selected-skills-chips" class="selected-skills-row" hidden></div>
+        </section>
+
+        <!-- STATUS STATES -->
+        <div id="talent-loading" class="status-banner" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Memuat daftar talent mahasiswa...</span>
+        </div>
+
+        <div id="talent-error" class="status-banner is-error" hidden></div>
+
+        <div id="talent-empty" class="empty-card" hidden>
+            Tidak ada mahasiswa yang cocok dengan pencarian atau filter saat ini.
+        </div>
+
+        <!-- TALENT GRID -->
+        <section id="talent-list" aria-label="Daftar Mahasiswa">
+            <div id="talent-grid" class="talent-grid"></div>
+            <div id="talent-load-more-wrap" class="load-more-wrap" hidden>
+                <button type="button" id="talent-load-more-btn" class="btn btn-secondary">Muat Lebih Banyak</button>
             </div>
         </section>
     </main>
 
-    <script src="../js/supabase.js"></script>
-    <script src="../js/talent.js"></script>
+    <!-- INVITE TO TEAM MODAL -->
+    <div id="invite-modal-backdrop" class="modal-backdrop" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="invite-modal-title">
+            <button type="button" id="invite-close-x" class="modal-close-x" aria-label="Tutup modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <h3 id="invite-modal-title">Invite to Team</h3>
+            <p class="modal-subtitle">Undang kandidat ke Candidate Pool tim Anda. Kandidat akan meninjau undangan sebelum masuk seleksi.</p>
+
+            <div class="invite-target-box">
+                <strong id="invite-target-name">-</strong>
+                <span id="invite-target-meta">-</span>
+            </div>
+
+            <div id="invite-no-teams" class="form-feedback is-error" hidden>
+                Anda belum memiliki tim dengan rekrutmen terbuka (Open). Buat tim terlebih dahulu untuk mengundang kandidat.
+            </div>
+
+            <form id="invite-form" novalidate>
+                <div class="form-group">
+                    <label for="invite-team-select">Pilih Tim <span class="req">*</span></label>
+                    <select id="invite-team-select" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="invite-position-select">Posisi yang Ditawarkan <span class="opt">(Opsional)</span></label>
+                    <select id="invite-position-select">
+                        <option value="">-- Pilih Posisi (Opsional) --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="invite-message">Pesan Undangan <span class="opt">(Opsional)</span></label>
+                    <textarea id="invite-message" rows="3" maxlength="300" placeholder="Tulis pesan singkat mengapa Anda tertarik mengundang kandidat ini..."></textarea>
+                </div>
+                <div id="invite-feedback" class="form-feedback" hidden></div>
+                <div class="modal-actions">
+                    <button type="button" id="invite-cancel-btn" class="btn btn-secondary">Batal</button>
+                    <button type="submit" id="invite-submit-btn" class="btn btn-primary">Kirim Undangan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="talent-toast" class="talent-toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="../js/talent.js"></script>
 </body>
 </html>
