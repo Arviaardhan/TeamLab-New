@@ -212,6 +212,7 @@ function renderExploreCards(teams) {
                         ${escapeHtml(university)}
                     </span>
                     <span class="meta-pill">${escapeHtml(team.competition_category)}</span>
+                    ${team.same_institution_only ? '<span class="meta-pill" style="background:#FEF3C7;color:#92400E;border-color:#FDE68A;">Khusus 1 Instansi</span>' : ''}
                     ${deadlineBadgeHtml}
                 </div>
                 <span class="card-posted">
@@ -258,7 +259,7 @@ async function initExploreTeamsPage() {
             .from('teams')
             .select(`
                 id, name, description, competition_name, competition_category,
-                registration_link, resource_link, deadline, competition_deadline, application_deadline, status, created_at,
+                registration_link, resource_link, deadline, competition_deadline, application_deadline, status, same_institution_only, created_at,
                 profiles:created_by ( id, first_name, last_name, university, study_program ),
                 team_positions (
                     id, role_name, description, required_members,

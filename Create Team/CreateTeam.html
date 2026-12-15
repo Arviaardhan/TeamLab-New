@@ -285,6 +285,27 @@
                                 placeholder="https://drive.google.com/...">
                             <p class="field-error" id="error-resource-link" role="alert" hidden></p>
                         </div>
+
+                        <div class="form-group span-2">
+                            <label>Batasan Instansi Tim <span class="req">*</span></label>
+                            <p class="helper-text" style="margin-bottom:8px;">Apakah lomba ini hanya memperbolehkan anggota dari instansi yang sama dengan ketua tim?</p>
+                            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+                                <label style="display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #E2E8F0;border-radius:10px;background:#F8FAFC;cursor:pointer;">
+                                    <input type="radio" name="same_institution_only" value="false" checked style="margin-top:3px;accent-color:#0F766E;">
+                                    <span>
+                                        <strong style="display:block;font-size:0.9rem;color:#0F172A;">Bebas lintas instansi</strong>
+                                        <small style="display:block;font-size:0.78rem;color:#64748B;margin-top:2px;">Mahasiswa dari berbagai universitas/instansi dapat melihat dan melamar ke tim ini.</small>
+                                    </span>
+                                </label>
+                                <label style="display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #E2E8F0;border-radius:10px;background:#F8FAFC;cursor:pointer;">
+                                    <input type="radio" name="same_institution_only" value="true" style="margin-top:3px;accent-color:#0F766E;">
+                                    <span>
+                                        <strong style="display:block;font-size:0.9rem;color:#0F172A;">Hanya satu instansi</strong>
+                                        <small style="display:block;font-size:0.78rem;color:#64748B;margin-top:2px;">Hanya mahasiswa dari instansi yang sama dengan ketua tim yang dapat melihat, melamar, atau diundang.</small>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="step-actions step-actions-end">

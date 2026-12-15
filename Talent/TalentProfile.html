@@ -4,77 +4,169 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Talent Profile - TeamLab</title>
-    <link rel="stylesheet" href="Talent Style/TalentProfile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Talent%20Style/TalentProfile.css">
 </head>
 <body>
-    <!-- Halaman Profil Lengkap Mahasiswa (Talent Profile) TeamLab -->
-    <header>
-        <h1>Profil Talent Mahasiswa</h1>
+    <!-- NAVBAR -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="../Explore%20Teams/ExploreTeams.html" class="brand" aria-label="TeamLab">
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="../Auth/Auth%20Style/assets/logo-teamlab.png" alt="">
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">Team<span>Lab</span></span>
+                    <span class="brand-tagline">Connect Skills, Build Teams</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="../Explore%20Teams/ExploreTeams.html" class="nav-link">Explore</a>
+                <a href="Talent.html" class="nav-link active" aria-current="page">Talent</a>
+                <a href="../Create%20Team/CreateTeam.html" class="nav-link">Create Team</a>
+                <a href="../Dashboard/Dashboard.html" class="nav-link">Dashboard</a>
+                <a href="../Auth/Profile.html" class="nav-link">Profile</a>
+            </nav>
+        </div>
     </header>
 
-    <main>
-        <!-- Informasi Utama & Tombol Aksi -->
-        <section id="talent-profile-header">
-            <div class="profile-identity">
-                <h2 class="talent-name">Nama Mahasiswa</h2>
-                <p class="talent-university">Universitas / Institusi</p>
-                <p class="talent-major">Jurusan</p>
-            </div>
+    <main class="main-container">
+        <a href="Talent.html" class="back-link">← Back to Explore Talent</a>
 
-            <!-- Tombol Aksi: Edit Profile (untuk pemilik profil) & Invite to Team (untuk pengguna lain) -->
-            <div class="profile-actions">
-                <a href="../Auth/Profile.html" id="btn-edit-profile" class="btn-edit-profile">Edit Profile</a>
-                <button type="button" id="btn-invite-to-team" class="btn-invite-team">Invite to Team</button>
-            </div>
-        </section>
+        <div id="tp-loading" class="status-banner" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Memuat profil mahasiswa...</span>
+        </div>
 
-        <!-- Daftar Skill Mahasiswa -->
-        <section id="talent-profile-skills">
-            <h3>Skill</h3>
-            <div class="skills-list">
-                <span class="skill-tag">HTML5</span>
-                <span class="skill-tag">CSS3</span>
-                <span class="skill-tag">JavaScript</span>
-            </div>
-        </section>
+        <div id="tp-error" class="status-banner is-error" hidden></div>
 
-        <!-- Deskripsi / About -->
-        <section id="talent-profile-about">
-            <h3>About</h3>
-            <p class="about-description">
-                Deskripsi singkat mengenai mahasiswa, minat lomba, dan fokus keahlian.
-            </p>
-        </section>
-
-        <!-- Statistik Tim dan Proyek -->
-        <section id="talent-profile-stats">
-            <h3>Statistik Tim & Proyek</h3>
-            <div class="stats-container">
-                <div class="stat-item">
-                    <span class="stat-label">Tim Diikuti:</span>
-                    <span class="stat-value">0</span>
+        <div id="tp-app" hidden>
+            <!-- PROFILE HEADER CARD -->
+            <section class="tp-card tp-header-card">
+                <div class="tp-header-top">
+                    <div class="tp-identity-wrap">
+                        <div id="tp-avatar-slot"></div>
+                        <div class="tp-identity-text">
+                            <h1 id="tp-name">-</h1>
+                            <div class="tp-badges-row">
+                                <span id="tp-university" class="tp-uni-badge">-</span>
+                            </div>
+                            <p id="tp-major" class="tp-major">-</p>
+                        </div>
+                    </div>
+                    <div class="tp-header-actions">
+                        <a href="../Auth/Profile.html" id="btn-edit-profile" class="btn btn-secondary" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                            <span>Edit Profile</span>
+                        </a>
+                        <button type="button" id="btn-invite-to-team" class="btn btn-primary" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                            <span>Invite to Team</span>
+                        </button>
+                    </div>
                 </div>
-                <div class="stat-item">
-                    <span class="stat-label">Proyek / Lomba Selesai:</span>
-                    <span class="stat-value">0</span>
-                </div>
-            </div>
-        </section>
 
-        <!-- Daftar Proyek atau Pengalaman -->
-        <section id="talent-profile-projects">
-            <h3>Proyek & Pengalaman</h3>
-            <div class="projects-list">
-                <article class="project-item">
-                    <h4 class="project-title">Judul Proyek / Pengalaman Lomba</h4>
-                    <p class="project-role">Peran / Role dalam Proyek</p>
-                    <p class="project-description">Deskripsi singkat proyek atau pengalaman lomba yang pernah diikuti.</p>
-                </article>
+                <div class="tp-stats-strip tp-stats-two">
+                    <div class="tp-stat-box">
+                        <strong id="tp-stat-teams">0</strong>
+                        <span>Teams</span>
+                    </div>
+                    <div class="tp-stat-box">
+                        <strong id="tp-stat-wins">0</strong>
+                        <span>Wins</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TWO-COLUMN: ABOUT & PROJECTS/PORTFOLIO -->
+            <div class="tp-two-col">
+                <section class="tp-card">
+                    <h2 class="tp-section-title">About</h2>
+                    <p id="tp-bio" class="tp-bio">-</p>
+                    <div class="about-meta-grid">
+                        <div class="about-meta-item">
+                            <span class="about-meta-label">Peran Utama</span>
+                            <strong id="tp-primary-role">Belum diisi</strong>
+                        </div>
+                        <div class="about-meta-item">
+                            <span class="about-meta-label">Fokus Keahlian</span>
+                            <strong id="tp-primary-skill">Belum diisi</strong>
+                        </div>
+                    </div>
+                    <div id="tp-links" class="tp-links-row" hidden></div>
+                </section>
+
+                <section class="tp-card">
+                    <h2 class="tp-section-title">Projects &amp; Portfolio</h2>
+                    <div id="tp-projects-list" class="tp-stack"></div>
+                </section>
             </div>
-        </section>
+
+            <!-- SKILLS & EXPERTISE -->
+            <section class="tp-card">
+                <h2 class="tp-section-title tp-title-with-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    <span>Skills &amp; Expertise</span>
+                </h2>
+                <div id="tp-skills-list" class="tp-skills-list"></div>
+            </section>
+
+            <!-- TEAMS JOINED -->
+            <section class="tp-card">
+                <h2 class="tp-section-title">Teams Joined</h2>
+                <div id="tp-teams-list" class="tp-stack"></div>
+            </section>
+
+            <!-- COMPETITION ACHIEVEMENTS -->
+            <section class="tp-card">
+                <h2 class="tp-section-title">Competition Achievements</h2>
+                <div id="tp-achievements-list" class="tp-stack"></div>
+            </section>
+        </div>
     </main>
 
-    <script src="../js/supabase.js"></script>
-    <script src="../js/talentProfile.js"></script>
+    <!-- INVITE TO TEAM MODAL -->
+    <div id="invite-modal-backdrop" class="modal-backdrop" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="invite-modal-title">
+            <button type="button" id="invite-close-x" class="modal-close-x" aria-label="Tutup modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <h3 id="invite-modal-title">Invite to Team</h3>
+            <p class="modal-subtitle">Undang kandidat ke Candidate Pool tim Anda.</p>
+
+            <div id="invite-no-teams" class="form-feedback is-error" hidden>
+                Anda belum memiliki tim dengan rekrutmen terbuka (Open).
+            </div>
+
+            <form id="invite-form" novalidate>
+                <div class="form-group">
+                    <label for="invite-team-select">Pilih Tim <span class="req">*</span></label>
+                    <select id="invite-team-select" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="invite-position-select">Posisi yang Ditawarkan <span class="opt">(Opsional)</span></label>
+                    <select id="invite-position-select">
+                        <option value="">-- Pilih Posisi (Opsional) --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="invite-message">Pesan Undangan <span class="opt">(Opsional)</span></label>
+                    <textarea id="invite-message" rows="3" maxlength="300" placeholder="Tulis pesan singkat untuk kandidat ini..."></textarea>
+                </div>
+                <div id="invite-feedback" class="form-feedback" hidden></div>
+                <div class="modal-actions">
+                    <button type="button" id="invite-cancel-btn" class="btn btn-secondary">Batal</button>
+                    <button type="submit" id="invite-submit-btn" class="btn btn-primary">Kirim Undangan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="tp-toast" class="tp-toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="../js/talentProfile.js"></script>
 </body>
 </html>
