@@ -11,6 +11,8 @@ const LOGIN_PAGE_URL = '../Auth/Login.html';
 
 let teamId = null;
 let currentUserId = null;
+let isLeaderView = false;
+let isMemberReadOnly = false;
 let teamData = null;
 let activeSkills = [];
 let positionsData = [];
@@ -239,12 +241,12 @@ function renderMembersList() {
         const card = document.createElement('div');
         card.className = 'item-card';
 
-        if (m.is_leader) {
+        if (m.is_leader || isMemberReadOnly) {
             card.innerHTML = `
                 <div class="item-main">
                     <div class="item-title">
                         <span>${escapeHtml(fullName)}</span>
-                        <span class="role-badge is-leader">Team Leader</span>
+                        <span class="role-badge ${m.is_leader ? 'is-leader' : 'is-member'}">${m.is_leader ? 'Team Leader' : 'Member'}</span>
                     </div>
                     <p class="item-sub">${escapeHtml(prof.university || 'Mahasiswa')} • ${escapeHtml(posName)}</p>
                 </div>
@@ -364,10 +366,11 @@ function renderPositionsList() {
                 <p class="item-sub">${escapeHtml(pos.description || '-')}</p>
                 <div class="skill-chips">${skills.map((s) => `<span class="skill-chip">${escapeHtml(s)}</span>`).join('')}</div>
             </div>
+            ${isMemberReadOnly ? '' : `
             <div class="item-actions">
                 <button type="button" class="btn btn-secondary btn-sm" data-edit-pos>Edit</button>
                 <button type="button" class="btn btn-danger-outline btn-sm" data-delete-pos>Hapus</button>
-            </div>
+            </div>`}
         `;
         card.querySelector('[data-edit-pos]')?.addEventListener('click', () => openPositionForm(pos));
         card.querySelector('[data-delete-pos]')?.addEventListener('click', () => {
@@ -800,15 +803,33 @@ async function loadAllTeamData() {
     if (teamRes.error || !teamRes.data) {
         throw new Error('Tim tidak ditemukan.');
     }
-    if (teamRes.data.created_by !== currentUserId) {
-        throw new Error('Akses ditolak. Hanya Ketua Tim yang dapat mengelola tim ini.');
+
+    const fetchedTeam = teamRes.data;
+    const fetchedMembers = membersRes.data || [];
+    isLeaderView = fetchedTeam.created_by === currentUserId;
+    const isOfficialActiveMember = Boolean(
+        !isLeaderView
+        && fetchedTeam.recruitment_finalized_at
+        && fetchedMembers.some((m) => m.profile_id === currentUserId && !m.is_leader && m.member_status === 'active'),
+    );
+    isMemberReadOnly = !isLeaderView && isOfficialActiveMember;
+
+    if (!isLeaderView && !isMemberReadOnly) {
+        throw new Error('Akses ditolak. Hanya Ketua Tim atau anggota resmi tim yang telah difinalisasi yang dapat membuka halaman ini.');
     }
 
-    teamData = teamRes.data;
+    // Ambil WhatsApp contact sesuai peran (leader atau active member finalized team)
+    let resolvedWaLink = waRes.data || '';
+    if (isMemberReadOnly) {
+        const { data: memberWa } = await supabase.rpc('get_team_private_contact_for_member', { p_team_id: teamId });
+        resolvedWaLink = memberWa || '';
+    }
+
+    teamData = fetchedTeam;
     activeSkills = skillsRes.data || [];
     positionsData = (teamData.team_positions || []).slice().sort((a, b) => a.id - b.id);
-    membersData = membersRes.data || [];
-    allAppsData = appsRes.data || [];
+    membersData = fetchedMembers;
+    allAppsData = isLeaderView ? (appsRes.data || []) : [];
 
     const { data: capData } = await supabase.rpc('get_team_position_capacities', { p_team_ids: [teamId] });
     capMap.clear();
@@ -837,7 +858,18 @@ async function loadAllTeamData() {
     document.getElementById('tm-comp-deadline').value = teamData.competition_deadline || '';
     document.getElementById('tm-reg-link').value = teamData.registration_link || '';
     document.getElementById('tm-res-link').value = teamData.resource_link || '';
-    document.getElementById('tm-wa-link').value = waRes.data || '';
+    document.getElementById('tm-wa-link').value = resolvedWaLink;
+    const waOpenLink = document.getElementById('tm-wa-open-link');
+    if (waOpenLink) {
+        if (resolvedWaLink) {
+            waOpenLink.href = resolvedWaLink;
+            waOpenLink.hidden = false;
+        } else {
+            waOpenLink.hidden = true;
+        }
+    }
+    const memberViewBadge = document.getElementById('tm-member-view-badge');
+    if (memberViewBadge) memberViewBadge.hidden = !isMemberReadOnly;
     const isSameInst = Boolean(teamData.same_institution_only);
     const canEditSameInst = teamData.status === 'open' && !teamData.recruitment_finalized_at;
     document.querySelectorAll('input[name="tm-same-inst"]').forEach((r) => {
@@ -854,15 +886,31 @@ async function loadAllTeamData() {
     const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     const isAppDeadlinePassed = Boolean(teamData.application_deadline && todayIso > teamData.application_deadline);
 
-    // Lock Team Information & Positions controls when Completed
+    // Lock Team Information, Positions, Settings & Delete controls when Completed OR Member Read-Only
+    const isReadOnlyMode = isCompleted || isMemberReadOnly;
     const infoForm = document.getElementById('tm-info-form');
     if (infoForm) {
         infoForm.querySelectorAll('input, select, textarea, button').forEach((el) => {
-            el.disabled = isCompleted;
+            el.disabled = isReadOnlyMode;
+            if (isMemberReadOnly && el.tagName === 'BUTTON') el.hidden = true;
         });
     }
     const newPosBtn = document.getElementById('tm-new-pos-btn');
-    if (newPosBtn) newPosBtn.disabled = isCompleted;
+    if (newPosBtn) {
+        newPosBtn.disabled = isReadOnlyMode;
+        newPosBtn.hidden = isMemberReadOnly;
+    }
+    const deleteTeamBtn = document.getElementById('tm-delete-team-btn');
+    if (deleteTeamBtn) {
+        deleteTeamBtn.closest('.tm-card').hidden = isMemberReadOnly;
+    }
+    const saveStatusBtnEl = document.getElementById('tm-save-status-btn');
+    if (saveStatusBtnEl && isMemberReadOnly) saveStatusBtnEl.hidden = true;
+    const saveAchBtnEl = document.getElementById('tm-save-ach-btn');
+    if (saveAchBtnEl && isMemberReadOnly) saveAchBtnEl.hidden = true;
+    if (isMemberReadOnly) {
+        document.getElementById('tm-ach-form')?.querySelectorAll('input, select').forEach((el) => { el.disabled = true; });
+    }
 
     // Populate Status Radio with Completed final-state & application_deadline rules
     const statusLockNote = document.getElementById('tm-status-lock-note');

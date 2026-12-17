@@ -366,7 +366,7 @@ function renderTeamsImIn(memberships, capMap) {
                 <span><strong>${currentMembers}/${maxCapacity}</strong> Anggota</span>
             </div>
             <div class="team-item-actions">
-                <a href="../Explore%20Teams/TeamDetail.html?id=${encodeURIComponent(team.id)}" class="btn btn-primary">Lihat Detail Tim</a>
+                <a href="${team.recruitment_finalized_at ? `../Team%20Management/TeamManagement.html?id=${encodeURIComponent(team.id)}` : `../Explore%20Teams/TeamDetail.html?id=${encodeURIComponent(team.id)}`}" class="btn btn-primary">Lihat Detail Tim</a>
                 <a href="../Talent/TalentProfile.html?id=${encodeURIComponent(team.created_by)}" class="btn btn-secondary">Profil Ketua</a>
             </div>
         `;
@@ -394,7 +394,7 @@ async function loadDashboardData() {
                 team_positions ( id, role_name ),
                 teams (
                     id, created_by, name, competition_name, competition_category, status,
-                    deadline, competition_deadline, application_deadline,
+                    deadline, competition_deadline, application_deadline, recruitment_finalized_at,
                     profiles:created_by ( id, first_name, last_name ),
                     team_positions ( id, required_members )
                 )

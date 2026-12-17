@@ -5,6 +5,7 @@
  */
 
 import { supabase } from './supabase.js';
+import { getLanguage, setLanguage, initI18n } from './i18n.js';
 
 const NAV_ICONS = {
     home: '<svg class="tl-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
@@ -46,6 +47,110 @@ function ensureBottomNavStyles() {
             width: 16px;
             height: 16px;
             flex-shrink: 0;
+        }
+        .tl-lang-dd {
+            position: relative;
+            flex-shrink: 0;
+            z-index: 140;
+        }
+        .tl-lang-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 12px;
+            border: 1px solid #E2E8F0;
+            border-radius: 999px;
+            background: #FFFFFF;
+            color: #0F172A;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+        }
+        .tl-lang-trigger:hover {
+            border-color: #CBD5E1;
+            background: #F8FAFC;
+        }
+        .tl-lang-dd.is-open .tl-lang-trigger {
+            border-color: #0F766E;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+        }
+        .tl-lang-globe {
+            width: 15px;
+            height: 15px;
+            color: #0F766E;
+            flex-shrink: 0;
+        }
+        .tl-lang-chevron {
+            width: 14px;
+            height: 14px;
+            color: #64748B;
+            transition: transform 0.18s ease;
+            flex-shrink: 0;
+        }
+        .tl-lang-dd.is-open .tl-lang-chevron {
+            transform: rotate(180deg);
+            color: #0F766E;
+        }
+        .tl-lang-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 196px;
+            padding: 6px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            box-shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.18);
+            z-index: 220;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            animation: tlLangFadeIn 0.15s ease-out;
+        }
+        .tl-lang-menu[hidden] {
+            display: none;
+        }
+        @keyframes tlLangFadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tl-lang-option {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #1E293B;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.12s ease, color 0.12s ease;
+        }
+        .tl-lang-option:hover {
+            background: #F1F5F9;
+        }
+        .tl-lang-option.is-active {
+            background: #F0FDFA;
+            color: #0F766E;
+            font-weight: 700;
+        }
+        .tl-lang-option-check {
+            width: 15px;
+            height: 15px;
+            color: #0F766E;
+            opacity: 0;
+            flex-shrink: 0;
+        }
+        .tl-lang-option.is-active .tl-lang-option-check {
+            opacity: 1;
         }
         .tl-bottom-nav {
             display: none;
@@ -165,6 +270,94 @@ function enhanceDesktopNavbar(prefix, activeKey) {
     });
 }
 
+function injectLanguageSwitcher() {
+    const headerContainer = document.querySelector('.site-header .nav-container, .site-header .navbar');
+    if (!headerContainer || headerContainer.querySelector('.tl-lang-dd')) return;
+
+    const dd = document.createElement('div');
+    dd.className = 'tl-lang-dd';
+
+    const renderState = (lang) => {
+        const code = lang === 'en' ? 'EN' : 'ID';
+        const codeEl = dd.querySelector('.tl-lang-code');
+        if (codeEl) codeEl.textContent = code;
+        dd.querySelectorAll('.tl-lang-option').forEach((btn) => {
+            const active = btn.getAttribute('data-lang') === lang;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-checked', String(active));
+        });
+    };
+
+    const currentLang = getLanguage();
+    dd.innerHTML = `
+        <button type="button" class="tl-lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Change language">
+            <svg class="tl-lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span class="tl-lang-code">${currentLang === 'en' ? 'EN' : 'ID'}</span>
+            <svg class="tl-lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="tl-lang-menu" role="menu" hidden>
+            <button type="button" class="tl-lang-option${currentLang === 'id' ? ' is-active' : ''}" data-lang="id" role="menuitemradio" aria-checked="${currentLang === 'id'}">
+                <span>Bahasa Indonesia (ID)</span>
+                <svg class="tl-lang-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button type="button" class="tl-lang-option${currentLang === 'en' ? ' is-active' : ''}" data-lang="en" role="menuitemradio" aria-checked="${currentLang === 'en'}">
+                <span>English (EN)</span>
+                <svg class="tl-lang-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+        </div>
+    `;
+
+    const trigger = dd.querySelector('.tl-lang-trigger');
+    const menu = dd.querySelector('.tl-lang-menu');
+
+    const closeMenu = () => {
+        dd.classList.remove('is-open');
+        trigger?.setAttribute('aria-expanded', 'false');
+        if (menu) menu.hidden = true;
+    };
+
+    trigger?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !dd.classList.contains('is-open');
+        if (willOpen) {
+            dd.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+            if (menu) menu.hidden = false;
+        } else {
+            closeMenu();
+        }
+    });
+
+    dd.querySelectorAll('.tl-lang-option').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const chosen = btn.getAttribute('data-lang');
+            if (chosen) {
+                setLanguage(chosen);
+                renderState(chosen);
+            }
+            closeMenu();
+        });
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.tl-lang-dd')) closeMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+    });
+    window.addEventListener('teamlab:languagechange', (e) => {
+        if (e.detail?.lang) renderState(e.detail.lang);
+    });
+
+    const navToggle = headerContainer.querySelector('#nav-toggle');
+    if (navToggle) {
+        headerContainer.insertBefore(dd, navToggle);
+    } else {
+        headerContainer.appendChild(dd);
+    }
+}
+
 export async function initMobileBottomNav() {
     if (typeof document === 'undefined') return;
     if (document.getElementById('tl-mobile-bottom-nav')) return;
@@ -175,6 +368,8 @@ export async function initMobileBottomNav() {
     const activeKey = detectActiveKey();
 
     enhanceDesktopNavbar(prefix, activeKey);
+    injectLanguageSwitcher();
+    initI18n();
 
     let isLoggedIn = false;
     try {
