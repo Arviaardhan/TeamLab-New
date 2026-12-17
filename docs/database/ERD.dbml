@@ -1,0 +1,185 @@
+// TeamLab Supabase PostgreSQL ERD (DBML)
+// Dapat diimpor langsung ke https://dbdiagram.io
+
+Table auth_users [note: 'Supabase Auth (auth.users)'] {
+  id uuid [pk]
+  email text
+}
+
+Table study_programs {
+  id bigint [pk, increment]
+  name text [not null, unique]
+  is_active boolean [not null, default: true]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}
+
+Table skills {
+  id bigint [pk, increment]
+  name text [not null, unique]
+  category text
+  is_active boolean [not null, default: true]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}
+
+Table study_program_skills {
+  study_program_id bigint [pk, ref: > study_programs.id]
+  skill_id bigint [pk, ref: > skills.id]
+}
+
+Table profiles {
+  id uuid [pk, ref: - auth_users.id]
+  first_name text
+  last_name text
+  university text
+  study_program text
+  study_program_id bigint [ref: > study_programs.id]
+  primary_skill text
+  primary_role text
+  bio text
+  github_url text
+  linkedin_url text
+  portfolio_url text
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}
+
+Table profile_skills {
+  profile_id uuid [pk, ref: > profiles.id]
+  skill_id bigint [pk, ref: > skills.id]
+}
+
+Table teams {
+  id bigint [pk, increment]
+  created_by uuid [not null, ref: > profiles.id]
+  name text [not null]
+  description text [not null]
+  competition_name text [not null]
+  competition_category text [not null]
+  registration_link text
+  resource_link text
+  deadline timestamptz
+  competition_deadline date
+  application_deadline date
+  status text [not null, default: 'open']
+  same_institution_only boolean [not null, default: false]
+  recruitment_finalized_at timestamptz
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}
+
+Table team_goals {
+  id bigint [pk, increment]
+  team_id bigint [not null, ref: > teams.id]
+  goal_text text [not null]
+  sort_order smallint [not null]
+}
+
+Table team_private_contacts {
+  team_id bigint [pk, ref: - teams.id]
+  whatsapp_link text [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}
+
+Table team_positions {
+  id bigint [pk, increment]
+  team_id bigint [not null, ref: > teams.id]
+  role_name text [not null]
+  description text
+  required_members integer [not null]
+}
+
+Table position_skills {
+  position_id bigint [pk, ref: > team_positions.id]
+  skill_id bigint [pk, ref: > skills.id]
+}
+
+Table team_members {
+  id bigint [pk, increment]
+  team_id bigint [not null, ref: > teams.id]
+  profile_id uuid [not null, ref: > profiles.id]
+  position_id bigint [ref: > team_positions.id]
+  is_leader boolean [not null, default: false]
+  member_status text [not null]
+  finalized_at timestamptz
+}
+
+Table applications {
+  id bigint [pk, increment]
+  team_id bigint [not null, ref: > teams.id]
+  position_id bigint [not null, ref: > team_positions.id]
+  applicant_id uuid [not null, ref: > profiles.id]
+  message text
+  status text [not null, default: 'pending']
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}
+
+Table team_invitations {
+  id bigint [pk, increment]
+  team_id bigint [not null, ref: > teams.id]
+  inviter_id uuid [not null, ref: > profiles.id]
+  invitee_id uuid [not null, ref: > profiles.id]
+  suggested_position_id bigint [ref: > team_positions.id]
+  message text
+  status text [not null, default: 'pending']
+  created_at timestamptz [not null]
+  responded_at timestamptz
+}
+
+Table team_achievements {
+  id bigint [pk, increment]
+  team_id bigint [not null, unique, ref: - teams.id]
+  competition_name text [not null]
+  achievement_type text [not null]
+  custom_achievement_label text
+  competition_date date
+  proof_url text
+  recorded_by uuid [not null, ref: > profiles.id]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+}
+
+Table notifications {
+  id bigint [pk, increment]
+  user_id uuid [not null]
+  type text [not null]
+  title text [not null]
+  message text [not null]
+  related_team_id bigint [ref: > teams.id]
+  related_application_id bigint [ref: > applications.id]
+  action_url text
+  is_read boolean [not null, default: false]
+  read_at timestamptz
+  created_at timestamptz [not null]
+}
+
+Table email_notification_logs {
+  id bigint [pk, increment]
+  application_id bigint [not null, ref: > applications.id]
+  event_type text [not null]
+  recipient_user_id uuid [not null]
+  status text [not null]
+  provider_message_id text
+  error_message text
+  attempt_count integer [not null, default: 1]
+  created_at timestamptz [not null]
+  sent_at timestamptz
+  updated_at timestamptz [not null]
+}
+
+Table recruitment_email_logs {
+  id bigint [pk, increment]
+  team_id bigint [not null, ref: > teams.id]
+  recipient_user_id uuid [not null, ref: > profiles.id]
+  event_type text [not null]
+  status text [not null]
+  provider_message_id text
+  error_message text
+  attempt_count integer [not null, default: 1]
+  created_at timestamptz [not null]
+  sent_at timestamptz
+  updated_at timestamptz [not null]
+}
